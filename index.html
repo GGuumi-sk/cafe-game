@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF3E2">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 <title>오늘도 오픈! 두뇌 카페 · 카페 알바로 인지기능 연습</title>
 <meta name="description" content="카페 알바 한 판으로 작업기억·처리속도·주의력을 가볍게 연습하는 일상 두뇌 워밍업 놀이. 난이도 하·중·상, 회원가입 없이 무료로 바로 플레이할 수 있습니다.">
+<link rel="canonical" href="https://gguumi-sk.github.io/cafe-game/">
 <style>
   :root{
     --cream:#FFF7EC; --cream2:#FCEACF; --paper:#FFFDF9;
@@ -263,6 +265,19 @@
   .foot-nav .sep{color:var(--ink3);font-size:12px;line-height:1}
   .foot-note{font-size:11px;color:var(--ink3);text-align:center;line-height:1.6;margin-top:4px}
 
+  /* ---------- intro box (시작 화면 하단 정적 소개 · 크롤러와 첫 방문자용) ---------- */
+  .intro-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:var(--shadow-s);text-align:left}
+  .intro-box h2{font-size:16.5px;letter-spacing:-.02em;margin-bottom:8px;color:var(--ink)}
+  .intro-box h3{font-size:13px;color:var(--caramel3);margin:13px 0 6px;letter-spacing:-.01em}
+  .intro-box p{font-size:13px;line-height:1.78;color:var(--ink2);margin:0 0 8px;word-break:keep-all}
+  .intro-box p b{color:var(--ink);font-weight:800}
+  .intro-box p a{color:var(--caramel2);font-weight:800;text-decoration:underline;text-decoration-color:rgba(201,138,75,.45);text-underline-offset:3px}
+  .intro-box p a:hover{color:var(--caramel3);text-decoration-color:var(--caramel)}
+  .intro-box ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .intro-box li{font-size:12.5px;line-height:1.6;color:var(--ink2);background:#FFF6EA;border-radius:11px;padding:8px 11px;word-break:keep-all}
+  .intro-box li b{color:var(--ink);font-weight:800;margin-right:4px}
+  .intro-note{font-size:11.5px;color:var(--ink3);line-height:1.65;margin:10px 0 0;border-top:1px dashed var(--line2);padding-top:9px;word-break:keep-all}
+
   /* ---------- overlay / toast ---------- */
   .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(59,42,32,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   .overlay[hidden]{display:none}
@@ -418,6 +433,19 @@
         <p class="tiny">아이폰 '파일' 앱 미리보기에서는 게임이 실행되지 않아요. Safari로 열어 주세요. 마음이 많이 힘든 날에는 정신건강상담전화 1577-0199, 자살예방상담 109로 연락해 주세요.</p>
 
         <!-- 광고 슬롯: 시작 화면 하단 — 광고 스크립트를 이 자리에 넣으세요. 방문자에게 빈 박스가 보이지 않도록 지금은 주석으로만 자리를 비워 둡니다. -->
+
+        <section class="intro-box" aria-labelledby="introTitle">
+          <h2 id="introTitle">오늘도 오픈! 두뇌 카페 소개</h2>
+          <p>두뇌 카페는 카페 알바의 하루를 흉내 낸 <b>짧은 두뇌 워밍업 놀이</b>입니다. 손님이 말한 주문을 기억해 포스에 담고, 레시피를 보며 제한시간 안에 음료를 만들고, 만들던 도중 찾아온 돌발 주문을 응대한 뒤 하던 잔으로 돌아옵니다. 한 판은 2~4분이고, 회원가입이나 앱 설치 없이 브라우저에서 바로 시작합니다.</p>
+          <h3>한 판에 담긴 세 가지 훈련 영역</h3>
+          <ul>
+            <li><b>작업기억</b> 방금 들은 주문과 옵션을 잠깐 머리에 담아 두고 그대로 입력합니다.</li>
+            <li><b>처리속도</b> 레시피 순서를 따라가며 제한시간 안에 음료를 완성합니다.</li>
+            <li><b>주의력</b> 하던 일이 끊겨도 어디까지 했는지 확인하고 다시 이어 갑니다.</li>
+          </ul>
+          <p>난이도는 하·중·상 세 단계이고, 점수는 오늘의 컨디션을 보는 참고로만 씁니다. 각 영역이 일상에서 하는 역할과 난이도별 활용법, 하루 5~10분 루틴은 <a href="https://gguumi-sk.github.io/cafe-game/guide.html">훈련 가이드</a>에, 서비스 취지와 문의 방법은 <a href="https://gguumi-sk.github.io/cafe-game/about.html">서비스 소개 및 문의</a>에 정리해 두었습니다.</p>
+          <p class="intro-note">이 게임은 병원 진료나 전문가 상담을 대체하지 않는 <b>일상 놀이</b>이며, 질병을 진단하거나 치료하는 의료기기가 아닙니다. 점수와 기록은 저장하지 않습니다.</p>
+        </section>
 
         <nav class="foot-nav" aria-label="사이트 안내">
           <a href="https://gguumi-sk.github.io/cafe-game/guide.html">훈련 가이드</a>
