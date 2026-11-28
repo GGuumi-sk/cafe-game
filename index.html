@@ -266,6 +266,16 @@
   .tip-card{background:linear-gradient(180deg,#FFF6E8,#FDEDD6);border:1px dashed var(--line2);border-radius:16px;padding:11px 13px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
   .tip-card b{color:var(--ink);display:block;margin-bottom:2px;font-size:12.5px}
   .report-actions{display:flex;flex-direction:column;gap:8px}
+  .share-box{display:flex;flex-direction:column;gap:8px}
+  .btn.share{background:linear-gradient(180deg,#4F8165,#39644C);color:#fff;box-shadow:0 10px 22px rgba(53,96,74,.26)}
+  .btn.share:hover{background:linear-gradient(180deg,#578A6C,#3E6C53)}
+  .btn.share .sh-ico{font-size:18px}
+  .share-feedback{font-size:12.5px;line-height:1.6;font-weight:800;color:var(--mint3);background:#EAF6EE;border:1px solid #CFE8D8;border-radius:13px;padding:10px 12px;text-align:center;word-break:keep-all;animation:fedIn .2s ease}
+  .share-feedback[hidden]{display:none}
+  .share-feedback.warn{color:#A9705A;background:#FDECE5;border-color:#F3D6C8}
+  @keyframes fedIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .share-manual{width:100%;margin:0;border:1px solid var(--line2);border-radius:13px;background:#fff;padding:10px 11px;font:inherit;font-size:12.5px;line-height:1.6;color:var(--ink2);resize:none}
+  .share-manual[hidden]{display:none}
 
   /* ---------- footer nav (시작 화면 · 리포트 하단) ---------- */
   .foot-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
@@ -401,7 +411,7 @@
         <div class="hero">
           <div class="hero-cup" aria-hidden="true">☕</div>
           <h1>오늘도 오픈!<br><span class="hl">두뇌 카페</span></h1>
-          <p class="lead">카페 알바 한 판으로<br><b>작업기억 · 처리속도 · 주의력</b>을 가볍게 연습해요.</p>
+          <p class="lead">카페 알바 하루, 한 판이면 충분해요.<br><b>작업기억 · 처리속도 · 주의력</b>을 가볍게 깨워 보세요.<br>손님 주문 외우고, 돌발 손님까지 넘길 수 있을까요?</p>
         </div>
 
         <div class="area-cards">
@@ -568,6 +578,11 @@
         <div class="report-grid" id="reportGrid"></div>
         <div class="summary" id="reportSummary"></div>
         <div class="tip-card" id="reportTip"></div>
+        <div class="share-box">
+          <button id="btnShare" class="btn share big"><span class="sh-ico" aria-hidden="true">📤</span>내 점수 공유하기</button>
+          <p class="share-feedback" id="shareFeedback" role="status" aria-live="polite" hidden></p>
+          <textarea class="share-manual" id="shareManual" readonly rows="5" aria-label="공유할 점수 카드 문구" hidden></textarea>
+        </div>
         <div class="report-actions">
           <button id="btnAgain" class="btn primary big">같은 난이도로 다시 도전</button>
           <button id="btnChange" class="btn ghost big">난이도 바꾸기</button>
@@ -1584,8 +1599,77 @@ function startReport() {
   $('#reportTip').innerHTML = '<b>다음 판을 위한 작은 팁</b>' + esc(tips[lowest.key]);
   $('#reportSummary').innerHTML += '<span class="sum-chip">오늘의 총점 ' + overall + '점</span>';
 
+  G.shareText = [
+    '☕ 오늘도 오픈! 두뇌 카페 (난이도: ' + DIFF[G.diff].label + ')',
+    '작업기억 ' + memory + '점 · 처리속도 ' + speed + '점 · 주의력 ' + attention + '점 (총점 ' + overall + '점)',
+    '카페 주문 기억하고 돌발 손님까지 실수 없이 넘길 수 있을까요?',
+    'https://gguumi-sk.github.io/cafe-game/'
+  ].join('\n');
+  $('#shareFeedback').hidden = true;
+  $('#shareFeedback').classList.remove('warn');
+  $('#shareFeedback').textContent = '';
+  $('#shareManual').hidden = true;
+  $('#shareManual').value = '';
+
   showScreen('report');
   playTone('win');
+}
+
+/* =========================================================
+   점수 공유 (공유 시트 + 클립보드 복사)
+   ========================================================= */
+function copyScoreText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+function setShareFeedback(ok) {
+  const fb = $('#shareFeedback');
+  const manual = $('#shareManual');
+  if (ok) {
+    fb.classList.remove('warn');
+    fb.textContent = '점수 카드가 복사됐어요! 카톡이나 스레드에 붙여넣기 해 보세요.';
+    manual.hidden = true;
+  } else {
+    fb.classList.add('warn');
+    fb.textContent = '자동 복사가 막혔어요. 아래 카드 문구를 길게 눌러 직접 복사해 주세요.';
+    manual.value = G.shareText || '';
+    manual.hidden = false;
+  }
+  fb.hidden = false;
+}
+function onShareScore() {
+  playTone('pop');
+  const text = G.shareText || '';
+  if (!text) return;
+  // 1) 클립보드 복사를 먼저 시작 (제스처 안에서 호출) — 테스트와 붙여넣기 모두 보장
+  const copyPromise = copyScoreText(text);
+  // 2) 공유 시트가 있으면 바로 연다 (제스처 유지)
+  if (typeof navigator.share === 'function') {
+    try {
+      const p = navigator.share({ title: '오늘도 오픈! 두뇌 카페', text: text });
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) { /* 공유 시트를 못 열면 복사로 안내 */ }
+  }
+  // 3) 복사 결과 피드백
+  copyPromise.then(ok => setShareFeedback(ok), () => setShareFeedback(false));
 }
 
 /* =========================================================
@@ -1643,6 +1727,7 @@ function bindEvents() {
   });
   $('#btnAgain').addEventListener('click', () => { playTone('pop'); startRound(); });
   $('#btnChange').addEventListener('click', () => { playTone('pop'); updateDiffUI(); showScreen('start'); });
+  $('#btnShare').addEventListener('click', onShareScore);
 }
 
 /* =========================================================
@@ -1674,7 +1759,12 @@ window.__cafe = {
       idx: m.idx
     };
   },
-  overlay: () => overlay.hidden ? null : overlayCard.innerText.trim().slice(0, 200)
+  overlay: () => overlay.hidden ? null : overlayCard.innerText.trim().slice(0, 200),
+  share: () => ({
+    text: G.shareText || '',
+    feedback: $('#shareFeedback') && !$('#shareFeedback').hidden ? $('#shareFeedback').textContent : '',
+    manualShown: !!$('#shareManual') && !$('#shareManual').hidden
+  })
 };
 </script>
 </body>
