@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF3E2">
+<title>오늘도 오픈! 두뇌 카페 · 카페 알바로 인지기능 연습</title>
+<style>
+  :root{
+    --cream:#FFF7EC; --cream2:#FCEACF; --paper:#FFFDF9;
+    --ink:#3B2A20; --ink2:#7C6453; --ink3:#A78E7B;
+    --line:#EFDCC4; --line2:#E4CDB1;
+    --caramel:#C98A4B; --caramel2:#A96B2E; --caramel3:#8C5622;
+    --mint:#8CBF9F; --mint2:#5C9374; --mint3:#3F7358;
+    --rose:#E3A28C; --gold:#F2C879;
+    --shadow:0 14px 34px rgba(96,64,38,.14);
+    --shadow-s:0 4px 14px rgba(96,64,38,.10);
+    --r:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(900px 460px at 50% -8%, #FFF1DC 0%, rgba(255,241,220,0) 62%),
+      radial-gradient(700px 500px at 110% 100%, #F7E7D0 0%, rgba(247,231,208,0) 60%),
+      var(--cream);
+    -webkit-text-size-adjust:100%;
+    -webkit-tap-highlight-color:transparent;
+    overflow-x:hidden;
+  }
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+  button:focus-visible{outline:3px solid rgba(201,138,75,.55);outline-offset:2px}
+  h1,h2,h3,p{margin:0}
+  #app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:0 12px max(12px, env(safe-area-inset-bottom))}
+
+  /* ---------- top bar ---------- */
+  .topbar{height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+  .brand-mini{display:flex;align-items:center;gap:7px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:var(--caramel3)}
+  .brand-mini .bean{font-size:18px}
+  .top-right{display:flex;align-items:center;gap:7px}
+  .icon-btn{width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);font-size:16px;display:grid;place-items:center}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--caramel3);background:#FFF0DA;border:1px solid #F2D9B7;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .chip.soft{color:var(--mint3);background:#EAF6EE;border-color:#CFE8D8}
+  .chip.dark{color:#fff;background:var(--caramel);border-color:var(--caramel)}
+
+  main{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column;gap:12px}
+  .screen.is-active{display:flex;animation:screenIn .28s ease both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .screen.scrolly{overflow-y:auto;overflow-x:hidden;padding-bottom:6px}
+  .muted{color:var(--ink2);font-size:13px}
+  .tiny{color:var(--ink3);font-size:11.5px;line-height:1.6}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px;transition:transform .07s ease, box-shadow .15s ease, background .15s ease;white-space:nowrap}
+  .btn:active{transform:translateY(1px) scale(.997)}
+  .btn.primary{background:linear-gradient(180deg,#D89A5B,#B0722F);color:#fff;box-shadow:0 9px 20px rgba(176,114,47,.28)}
+  .btn.primary:hover{background:linear-gradient(180deg,#DEA268,#B87833)}
+  .btn.primary:disabled{opacity:.45;box-shadow:none;cursor:default;transform:none}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+  .btn.big{width:100%;padding:15px;font-size:16.5px;border-radius:16px}
+  .btn.tiny-btn{padding:8px 11px;font-size:12.5px;border-radius:11px}
+
+  /* ---------- start screen ---------- */
+  #screen-start{overflow-y:auto;overflow-x:hidden}
+  .start-wrap{display:flex;flex-direction:column;gap:16px;padding:4px 2px 2px;max-width:820px;width:100%;margin:0 auto}
+  .hero{text-align:center;padding:6px 0 2px}
+  .hero-cup{font-size:44px;line-height:1;filter:drop-shadow(0 8px 14px rgba(150,100,50,.28));animation:steam 3.4s ease-in-out infinite}
+  @keyframes steam{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .hero h1{font-size:clamp(28px,7.2vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;margin-top:6px}
+  .hero h1 .hl{color:var(--caramel3);position:relative}
+  .hero h1 .hl::after{content:"";position:absolute;left:2%;right:2%;bottom:-4px;height:8px;background:linear-gradient(90deg,rgba(242,200,121,.65),rgba(242,200,121,.15));border-radius:99px;z-index:-1}
+  .lead{margin-top:10px;color:var(--ink2);font-size:14.5px;line-height:1.7}
+  .lead b{color:var(--ink);font-weight:800}
+  .area-cards{display:grid;grid-template-columns:1fr;gap:9px}
+  .area-card{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--shadow-s)}
+  .ac-ico{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#FFF1DE;font-size:19px}
+  .area-card:nth-child(2) .ac-ico{background:#EAF6EE}
+  .area-card:nth-child(3) .ac-ico{background:#FDECE5}
+  .area-card b{display:block;font-size:14.5px;letter-spacing:-.01em}
+  .area-card p{color:var(--ink2);font-size:12.5px;margin-top:1px;line-height:1.45}
+  .diff-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--shadow-s)}
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+  .sec-title>span:first-child{font-weight:900;font-size:14.5px}
+  .diff-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .diff-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px;border-radius:14px;border:1.5px solid var(--line);background:#FFFCF7;transition:all .15s ease}
+  .diff-btn b{font-size:20px;font-weight:900;color:var(--caramel3)}
+  .diff-btn span{font-size:11px;color:var(--ink2);line-height:1.3;text-align:center}
+  .diff-btn.is-on{background:linear-gradient(180deg,#FFF3E2,#FCE7CB);border-color:var(--caramel);box-shadow:0 6px 14px rgba(201,138,75,.22)}
+  .diff-btn.is-on b{color:var(--caramel2)}
+  .safety{color:var(--ink2);font-size:12px;line-height:1.65;text-align:center;background:rgba(255,255,255,.55);border:1px dashed var(--line2);border-radius:14px;padding:10px 12px}
+  .safety b{color:var(--ink)}
+  details.tips{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:2px 13px}
+  details.tips summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--ink2);padding:11px 0;list-style:none}
+  details.tips summary::-webkit-details-marker{display:none}
+  details.tips summary::after{content:"＋";float:right;color:var(--caramel)}
+  details.tips[open] summary::after{content:"－"}
+  details.tips ol{margin:0 0 12px;padding-left:18px;color:var(--ink2);font-size:12.5px;line-height:1.75}
+  details.tips li b{color:var(--ink)}
+
+  /* ---------- cafe screen ---------- */
+  #screen-cafe{position:relative}
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cafe-scene{position:relative;flex:1 1 auto;min-height:250px;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+    background:
+      linear-gradient(180deg,#FFF6E8 0%,#FDEBD2 62%,#F6DBB7 62%,#EFCEA2 100%);
+    box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:flex-end;padding:14px 12px 72px}
+  .scene-deco{position:absolute;inset:0;pointer-events:none;opacity:.9}
+  .deco-shelf{display:none}
+  .deco-machine{position:absolute;right:9%;bottom:86px;font-size:34px;filter:drop-shadow(0 4px 6px rgba(120,80,40,.2))}
+  .deco-plant{position:absolute;left:7%;bottom:82px;font-size:30px;filter:drop-shadow(0 4px 6px rgba(120,80,40,.18))}
+  .menu-board{position:absolute;left:12px;right:12px;top:12px;background:linear-gradient(180deg,#5B4232,#4A3428);border-radius:14px;padding:9px 12px;color:#F7E7D0;box-shadow:0 8px 18px rgba(80,50,25,.22)}
+  .mb-title{font-size:11px;font-weight:900;letter-spacing:.12em;color:#E7C79B;text-align:center;margin-bottom:5px}
+  .mb-list{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#EADCC7}
+  .mb-list span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mb-list b{color:#F2C879;font-weight:800;margin-left:3px}
+  .wall-frame{position:absolute;left:9%;top:27%;width:46px;height:56px;border-radius:6px;background:#F7E3C4;border:4px solid #B98A5C;box-shadow:0 6px 12px rgba(110,70,35,.14);display:grid;place-items:center;font-size:20px;opacity:.85}
+  .wall-shelf{position:absolute;right:8%;top:36%;width:38%;display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:5px;opacity:.9}
+  .wall-shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:linear-gradient(90deg,#D6AA79,#C79A6A);box-shadow:0 4px 8px rgba(110,70,35,.12)}
+  .wall-shelf span{font-size:17px;line-height:1;filter:drop-shadow(0 2px 2px rgba(110,70,35,.18))}
+  .speech-area{position:relative;display:flex;align-items:flex-end;gap:9px;width:100%;margin:0;z-index:2}
+  .cust-wrap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .cust-face{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:29px;background:linear-gradient(180deg,#FFF7EC,#F6E2C6);border:2px solid #E9CFA8;box-shadow:0 6px 14px rgba(120,80,40,.18)}
+  .cust-shadow{width:34px;height:6px;border-radius:50%;background:rgba(120,80,40,.16)}
+  .bubble{position:relative;flex:1 1 auto;min-width:0;background:#fff;border:1.5px solid var(--line2);border-radius:18px 18px 18px 6px;padding:11px 13px;box-shadow:0 10px 24px rgba(120,80,40,.14);transition:opacity .22s ease, transform .22s ease}
+  .bubble.hide{opacity:0;transform:translateY(6px) scale(.98)}
+  .bubble-name{font-size:11.5px;font-weight:800;color:var(--caramel);margin-bottom:4px}
+  .bubble-line{font-size:16.5px;line-height:1.55;font-weight:700;letter-spacing:-.01em;margin:2px 0;animation:lineIn .3s ease both}
+  .bubble-line + .bubble-line{margin-top:3px}
+  @keyframes lineIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .bubble-line.dim{color:var(--ink3);font-weight:600;font-size:13px}
+  .counter-bar{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,#C99A67,#A6764A 70%,#8E6138);box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+  .counter-bar::after{content:"☕      🧁      🥐";position:absolute;left:0;right:0;top:12px;text-align:center;font-size:15px;opacity:.5;letter-spacing:14px}
+  .listen-foot{display:flex;flex-direction:column;gap:8px}
+  .timebar{height:9px;border-radius:99px;background:#F0DFC8;overflow:hidden;border:1px solid #E7D2B6}
+  .timebar-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#E5B877,#C98A4B)}
+  .listen-note{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .listen-tip{text-align:center;color:var(--ink3);font-size:11.5px}
+
+  /* ---------- POS ---------- */
+  #screen-pos{gap:9px}
+  .pos-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pos-title{display:flex;align-items:center;gap:8px;min-width:0}
+  .pos-title .muted{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pos-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;padding-bottom:2px}
+  .ticket-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-s);padding:9px 11px;flex:0 0 auto}
+  .ticket-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+  .ticket-head b{font-size:13.5px}
+  .ticket-list{max-height:25vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+  .ticket-empty{color:var(--ink3);font-size:12.5px;text-align:center;padding:10px 6px;line-height:1.55}
+  .ticket-empty span{font-size:11.5px}
+  .ticket-row{display:flex;align-items:center;gap:8px;background:#FFF8ED;border:1.5px solid var(--line);border-radius:12px;padding:8px 9px;cursor:pointer}
+  .ticket-row.sel{border-color:var(--caramel);background:#FFF1DC;box-shadow:0 3px 10px rgba(201,138,75,.18)}
+  .tr-idx{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:var(--caramel);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .tr-main{flex:1 1 auto;min-width:0}
+  .tr-main b{display:block;font-size:13.5px;line-height:1.3}
+  .tr-main span{display:block;font-size:11.5px;color:var(--ink2);margin-top:1px;line-height:1.3;word-break:keep-all}
+  .tr-x{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--ink3);font-size:12px;display:grid;place-items:center}
+  .pos-right{display:flex;flex-direction:column;gap:9px;min-width:0;flex:1 1 auto}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .menu-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:9px 10px;text-align:left;transition:all .12s ease;min-height:52px}
+  .menu-btn:active{transform:scale(.985);background:#FFF6EA}
+  .mb-emoji{font-size:18px;flex:0 0 auto}
+  .mb-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .opt-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 11px;box-shadow:var(--shadow-s);min-height:104px;flex:1 1 auto}
+  .opt-head{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+  .opt-head b{font-size:13px}
+  .opt-head span{font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px}
+  .chip-row + .chip-row{margin-top:7px}
+  .chip-row.need{animation:needFlash .5s ease 2}
+  @keyframes needFlash{0%,100%{background:transparent}50%{background:#FDE7DA}}
+  .chip-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--ink2);transition:all .12s ease}
+  .chip-btn.on{background:linear-gradient(180deg,#D89A5B,#C0803C);border-color:var(--caramel2);color:#fff;box-shadow:0 3px 9px rgba(176,114,47,.25)}
+  .chip-btn:disabled{opacity:.42}
+  .opt-empty{color:var(--ink3);font-size:12px;line-height:1.5;padding:6px 0}
+  .pos-coach{font-size:12.5px;color:var(--caramel3);font-weight:700;min-height:17px;padding:0 2px}
+  .pos-foot{flex:0 0 auto;padding-top:2px}
+  .pos-foot .hint-line{text-align:center;font-size:11.5px;color:var(--ink3);margin-top:6px}
+
+  /* ---------- make ---------- */
+  #screen-make{gap:8px}
+  .queue-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .q-chip{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .q-chip.now{background:var(--caramel);border-color:var(--caramel2);color:#fff}
+  .q-chip.done{color:var(--mint3);background:#EAF6EE;border-color:#CFE8D8}
+  .recipe-band{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:9px 10px;box-shadow:var(--shadow-s)}
+  .recipe-head{display:flex;align-items:baseline;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+  .recipe-head b{font-size:12px;color:var(--caramel3);letter-spacing:.02em}
+  .recipe-name{font-size:14px;font-weight:900;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recipe-steps{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding-bottom:3px;scrollbar-width:thin}
+  .rstep{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:66px;max-width:92px;padding:7px 6px;border-radius:12px;border:1.5px solid var(--line);background:#FFFCF8;transition:all .15s ease}
+  .rs-num{font-size:10px;font-weight:900;color:var(--ink3)}
+  .rs-ico{font-size:17px;line-height:1.1}
+  .rs-label{font-size:11px;font-weight:800;color:var(--ink2);text-align:center;line-height:1.2;word-break:keep-all}
+  .rstep.now{border-color:var(--caramel);background:#FFF1DC;box-shadow:0 0 0 3px rgba(201,138,75,.15);transform:translateY(-1px)}
+  .rstep.now .rs-label{color:var(--caramel3)}
+  .rstep.done{background:#EFF8F2;border-color:#CFE8D8}
+  .rstep.done .rs-label{color:var(--mint3)}
+  .rstep.done .rs-ico{opacity:.75}
+  .make-timer{position:relative;height:22px;border-radius:99px;background:#F0DFC8;border:1px solid #E7D2B6;overflow:hidden;flex:0 0 auto}
+  .make-timer-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#9FCBAE,#7FB693);border-radius:99px;transition:background .3s ease}
+  .make-timer-fill.warn{background:linear-gradient(90deg,#F0C078,#E0A94F)}
+  .make-timer-fill.over{background:linear-gradient(90deg,#E9A98F,#DE8E70)}
+  #makeClock{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:900;color:#5C4636;background:rgba(255,255,255,.6);padding:1px 6px;border-radius:99px}
+  .make-stage{display:flex;align-items:center;gap:14px;padding:18px 14px;flex:1 1 auto;max-height:214px;min-height:132px;justify-content:center;position:relative;
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-s)}
+  .make-stage::before{content:"제조대";position:absolute;left:13px;top:9px;font-size:10px;font-weight:900;color:var(--ink3);letter-spacing:.1em}
+  .cup{position:relative;width:76px;height:100px;flex:0 0 auto;border:4px solid var(--caramel3);border-radius:9px 9px 24px 24px;background:#fff;overflow:hidden;box-shadow:inset 0 -6px 12px rgba(120,80,40,.1)}
+  .cup::before{content:"";position:absolute;left:6px;right:6px;top:9px;height:2px;background:rgba(140,100,60,.18);border-radius:2px}
+  .cup-fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#C9975F,#8C5A2E);transition:height .3s ease}
+  .cup-label{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;opacity:.9}
+  .coach{flex:1 1 auto;font-size:13.5px;line-height:1.55;color:var(--ink2);font-weight:700;background:rgba(255,255,255,.66);border:1px dashed var(--line2);border-radius:13px;padding:11px 12px;min-height:52px;display:flex;align-items:center}
+  .coach.pop{animation:coachPop .3s ease}
+  @keyframes coachPop{from{transform:scale(.985);background:#FFF4E4}to{transform:none}}
+  .ing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:auto}
+  .ing-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:5px 3px;transition:all .1s ease}
+  .ing-btn:active{transform:scale(.96);background:#FFF3E2;border-color:var(--caramel)}
+  .ing-btn .ib-ico{font-size:16px;line-height:1.1}
+  .ing-btn .ib-label{font-size:10.5px;font-weight:800;color:var(--ink2);text-align:center;line-height:1.15;word-break:keep-all}
+  .ing-btn.shake{animation:shake .28s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .ing-btn.hit{animation:hit .22s ease}
+  @keyframes hit{0%{transform:scale(1)}45%{transform:scale(.93);background:#FFF0D9;border-color:var(--caramel)}100%{transform:scale(1)}}
+
+  /* ---------- report ---------- */
+  #screen-report{overflow-y:auto;overflow-x:hidden}
+  .report-wrap{display:flex;flex-direction:column;gap:13px;max-width:860px;width:100%;margin:0 auto;padding:2px}
+  .report-hero{text-align:center;padding:6px 0 2px}
+  .stamp{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(180deg,#FFF6E8,#F6E2C6);border:2px solid #E9CFA8;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 18px rgba(120,80,40,.16)}
+  .report-hero h1{font-size:clamp(22px,5.6vw,30px);letter-spacing:-.03em;font-weight:900}
+  .report-hero p{margin-top:6px;font-size:12.5px;color:var(--ink2)}
+  .report-grid{display:grid;grid-template-columns:1fr;gap:9px}
+  .score-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:12px 13px;box-shadow:var(--shadow-s);display:flex;gap:11px;align-items:flex-start}
+  .sc-ico{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#FFF1DE;display:grid;place-items:center;font-size:19px}
+  .sc-body{flex:1 1 auto;min-width:0}
+  .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .sc-top b{font-size:14.5px;letter-spacing:-.01em}
+  .sc-top .sc-val{font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--caramel3)}
+  .sc-top .sc-val small{font-size:11px;font-weight:800;color:var(--ink3);margin-left:1px}
+  .bar{height:7px;border-radius:99px;background:#F1E1CC;overflow:hidden;margin:6px 0 6px}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#A6CFB5,#7FB693);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .score-card.mid .bar-fill{background:linear-gradient(90deg,#E7C489,#D3A45E)}
+  .score-card.low .bar-fill{background:linear-gradient(90deg,#EDBCA9,#DFA189)}
+  .score-card.low .sc-val{color:#A9705A}
+  .sc-desc{font-size:11.5px;color:var(--ink3);margin-top:1px}
+  .sc-comment{font-size:12.5px;line-height:1.55;color:var(--ink2);margin-top:5px}
+  .summary{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .sum-chip{font-size:11.5px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+  .tip-card{background:linear-gradient(180deg,#FFF6E8,#FDEDD6);border:1px dashed var(--line2);border-radius:16px;padding:11px 13px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+  .tip-card b{color:var(--ink);display:block;margin-bottom:2px;font-size:12.5px}
+  .report-actions{display:flex;flex-direction:column;gap:8px}
+
+  /* ---------- overlay / toast ---------- */
+  .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(59,42,32,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .overlay[hidden]{display:none}
+  .overlay-card{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:var(--paper);border-radius:22px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(50,30,15,.3);text-align:center;animation:cardIn .26s cubic-bezier(.2,.9,.3,1.05) both;border:1px solid var(--line)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+  .overlay-card h2{font-size:19px;letter-spacing:-.02em;margin-bottom:7px}
+  .overlay-card p{font-size:13px;line-height:1.6;color:var(--ink2)}
+  .overlay-card p b{color:var(--ink)}
+  .ov-bell{font-size:40px;line-height:1;margin-bottom:6px;animation:bell 1s ease infinite}
+  @keyframes bell{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg)}30%{transform:rotate(10deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(3deg)}}
+  .ov-head{font-size:12px;font-weight:900;color:var(--caramel);letter-spacing:.04em;margin-bottom:6px}
+  .ov-score{font-size:14.5px;font-weight:800;margin:2px 0 8px}
+  .ov-score b{font-size:21px;color:var(--caramel3);letter-spacing:-.02em}
+  .coach-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+  .coach-list li{font-size:12.5px;line-height:1.5;color:var(--ink2);background:#FFF6EA;border-radius:11px;padding:8px 10px}
+  .coach-list li::before{content:"🌱 ";font-size:12px}
+  .ov-note{font-size:12.5px;line-height:1.6;color:var(--ink2);background:#F2F8F4;border-radius:12px;padding:9px 11px;margin-bottom:12px}
+  .ov-quiet{font-size:12px;color:var(--ink3);line-height:1.55;margin-top:6px}
+  .overlay-card .btn{margin-top:4px}
+  .hint-text{font-size:14.5px;line-height:1.65;font-weight:700;color:var(--ink);background:#FFF3E2;border-radius:13px;padding:12px;margin:4px 0 8px;text-align:left}
+  .ov-actions{display:flex;flex-direction:column;gap:7px}
+
+  .toast{position:fixed;left:50%;bottom:max(20px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:rgba(59,42,32,.94);color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.28);max-width:88vw;text-align:center;animation:toastIn .22s ease}
+  .toast[hidden]{display:none}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  .noscript-card{max-width:600px;margin:40px auto;padding:22px;background:#fff;border:1px solid var(--line);border-radius:18px;line-height:1.7;font-size:14px}
+  .noscript-card h2{font-size:18px;margin-bottom:8px}
+  .noscript-card p{margin:8px 0;color:#6b5445}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+
+  /* 짧은 화면(작은 폰) 대응 */
+  @media (max-height:720px){
+    .make-stage{min-height:96px;max-height:150px;padding:12px 12px}
+    .cup{width:58px;height:74px;border-width:3px}
+    .cup-label{font-size:17px}
+    .ing-btn{min-height:43px;padding:3px 2px}
+    .ing-btn .ib-ico{font-size:14px}
+    .ing-btn .ib-label{font-size:10px}
+    .rstep{min-width:58px;padding:5px 5px}
+    .rs-ico{font-size:15px}
+    .cafe-scene{min-height:190px;padding-bottom:66px}
+    .bubble-line{font-size:15.5px}
+    .counter-bar{height:50px}
+    .coach{min-height:42px;font-size:12.5px;padding:8px 10px}
+  }
+
+  /* ---------- desktop ---------- */
+  @media (min-width:640px){
+    .area-cards{grid-template-columns:repeat(3,1fr)}
+    .area-card{flex-direction:column;align-items:flex-start;gap:8px}
+    .report-grid{grid-template-columns:1fr 1fr}
+    .report-grid .score-card:first-child{grid-column:1 / -1}
+    .report-actions{flex-direction:row}
+    .report-actions .btn{flex:1}
+  }
+  @media (min-width:900px){
+    #app{padding:0 22px 18px}
+    #screen-make{max-width:940px;margin:0 auto;width:100%}
+    .ing-grid{margin-top:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+    .ing-btn{min-height:58px}
+    .ing-btn .ib-label{font-size:11.5px}
+    .make-stage{max-height:184px;min-height:156px}
+    .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .pos-body{flex-direction:row;gap:12px;align-items:stretch}
+    .ticket-box{flex:0 0 330px;display:flex;flex-direction:column}
+    .ticket-list{max-height:none;flex:1 1 auto}
+    .pos-right{flex:1 1 auto}
+    .cafe-scene{min-height:340px}
+    .bubble-line{font-size:19px}
+    .menu-board{left:20px;right:20px;top:18px}
+    .mb-list{font-size:11.5px}
+    .overlay-card{max-width:470px;padding:24px 24px 20px}
+    .overlay-card h2{font-size:21px}
+    .report-grid{grid-template-columns:repeat(3,1fr)}
+    .report-grid .score-card:first-child{grid-column:auto}
+    .score-card{flex-direction:column;align-items:flex-start;gap:8px}
+    .sc-body{width:100%}
+    .start-wrap{gap:18px}
+    .diff-row{max-width:520px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <div class="noscript-card">
+    <h2>이 게임은 JavaScript가 필요해요</h2>
+    <p>아이폰 '파일' 앱의 미리보기(QuickLook) 화면에서는 게임이 실행되지 않아요. <b>Safari</b>나 <b>Chrome</b>으로 이 파일을 열면 바로 플레이할 수 있어요.</p>
+    <p><b>오늘도 오픈! 두뇌 카페</b>는 카페 알바 하루를 체험하며 <b>작업기억(주문 기억)</b>, <b>처리속도(제한시간 제조)</b>, <b>주의력(돌발 주문 전환)</b>을 가볍게 연습하는 두뇌 워밍업 놀이예요. 점수는 오늘의 컨디션을 보는 참고일 뿐, 병원 검사나 전문가 상담을 대신하지 않아요.</p>
+  </div>
+</noscript>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand-mini"><span class="bean">☕</span><span>두뇌 카페</span></div>
+    <div class="top-right">
+      <span class="chip" id="topStage">준비</span>
+      <button id="btnSound" class="icon-btn" aria-label="효과음 켜기/끄기" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- ================= START ================= -->
+    <section id="screen-start" class="screen is-active scrolly">
+      <div class="start-wrap">
+        <div class="hero">
+          <div class="hero-cup" aria-hidden="true">☕</div>
+          <h1>오늘도 오픈!<br><span class="hl">두뇌 카페</span></h1>
+          <p class="lead">카페 알바 한 판으로<br><b>작업기억 · 처리속도 · 주의력</b>을 가볍게 연습해요.</p>
+        </div>
+
+        <div class="area-cards">
+          <div class="area-card">
+            <span class="ac-ico">🧠</span>
+            <div><b>작업기억</b><p>손님이 말한 주문과 옵션을 기억해 포스에 담기</p></div>
+          </div>
+          <div class="area-card">
+            <span class="ac-ico">⚡</span>
+            <div><b>처리속도</b><p>레시피를 보며 제한시간 안에 음료 완성하기</p></div>
+          </div>
+          <div class="area-card">
+            <span class="ac-ico">🔔</span>
+            <div><b>주의력</b><p>제조 중 돌발 주문 응대 후 만들던 잔으로 복귀</p></div>
+          </div>
+        </div>
+
+        <div class="diff-box">
+          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">음료 1~2잔 · 커스텀 1개 이하 · 돌발 1회</span></div>
+          <div class="diff-row" role="radiogroup" aria-label="난이도 선택">
+            <button class="diff-btn is-on" data-diff="easy" role="radio" aria-checked="true"><b>하</b><span>천천히 익숙해지기</span></button>
+            <button class="diff-btn" data-diff="mid" role="radio" aria-checked="false"><b>중</b><span>한 주문에 2~3잔</span></button>
+            <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false"><b>상</b><span>3~4잔 · 잦은 돌발</span></button>
+          </div>
+        </div>
+
+        <button id="btnStart" class="btn primary big">카페 오픈하기</button>
+
+        <p class="safety">이 게임은 병원 검사나 전문가 상담을 대신하지 않는 <b>일상 두뇌 워밍업 놀이</b>예요. 점수는 오늘의 컨디션을 보는 참고로만 가볍게 봐 주세요.</p>
+
+        <details class="tips">
+          <summary>처음이신가요? 30초 안내</summary>
+          <ol>
+            <li><b>주문 듣기</b> — 손님이 메뉴와 옵션을 말해요. 말풍선이 사라지기 전에 기억해 두세요.</li>
+            <li><b>포스 입력</b> — 화면 가득 뜬 포스에 메뉴를 누르고, 온도와 옵션을 골라 담은 뒤 '주문 접수'를 눌러요. 어려우면 힌트를 한 번 볼 수 있어요(점수에 살짝 반영).</li>
+            <li><b>음료 제조</b> — 위에 뜬 레시피 순서대로 재료를 눌러요. 순서를 틀려도 괜찮아요, 부드럽게 다시 안내해 드려요.</li>
+            <li><b>돌발 손님</b> — 만들던 도중 카운터에 손님이 오면 주문을 받고, 만들던 단계로 돌아와 마저 완성해요.</li>
+          </ol>
+        </details>
+
+        <p class="tiny">아이폰 '파일' 앱 미리보기에서는 게임이 실행되지 않아요. Safari로 열어 주세요. 마음이 많이 힘든 날에는 정신건강상담전화 1577-0199, 자살예방상담 109로 연락해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- ================= CAFE (listen) ================= -->
+    <section id="screen-cafe" class="screen">
+      <div class="row-between">
+        <span class="chip" id="custChip">손님 1 / 3</span>
+        <span class="chip soft" id="cafeMode">주문 듣는 중</span>
+      </div>
+      <div class="cafe-scene">
+        <div class="menu-board" aria-hidden="true">
+          <div class="mb-title">TODAY'S MENU</div>
+          <div class="mb-list"><span>아메리카노 <b>3,000</b></span><span>카페라떼 <b>4,000</b></span><span>자몽에이드 <b>5,000</b></span></div>
+        </div>
+        <div class="scene-deco" aria-hidden="true">
+          <span class="wall-frame">🌿</span>
+          <span class="wall-shelf"><span>🍵</span><span>☕</span><span>🧁</span></span>
+          <span class="deco-machine">☕</span>
+          <span class="deco-plant">🪴</span>
+        </div>
+        <div class="speech-area">
+          <div class="cust-wrap"><div class="cust-face" id="custFace">🧑</div><div class="cust-shadow"></div></div>
+          <div class="bubble" id="bubble">
+            <div class="bubble-name" id="bubbleName">손님</div>
+            <div class="bubble-lines" id="bubbleLines"></div>
+          </div>
+        </div>
+        <div class="counter-bar" aria-hidden="true"></div>
+      </div>
+      <div class="listen-foot">
+        <div class="timebar"><div class="timebar-fill" id="listenBar"></div></div>
+        <div class="listen-note"><span class="muted" id="listenNote">말풍선은 잠시 뒤 저절로 사라져요</span><span class="muted" id="listenCount"></span></div>
+        <p class="tiny listen-tip">💡 메뉴 → 온도 → 옵션 순서로 마음속에 한 번 되뇌어 보세요.</p>
+        <button id="btnHeard" class="btn primary big" disabled>다 들었어요 →</button>
+      </div>
+    </section>
+
+    <!-- ================= POS ================= -->
+    <section id="screen-pos" class="screen">
+      <div class="pos-top">
+        <div class="pos-title"><span class="chip" id="posChip">주문 접수</span><span class="muted" id="posHintText">기억한 주문을 포스에 담아 주세요</span></div>
+        <button id="btnHint" class="btn ghost tiny-btn">힌트 살짝 보기 (1회)</button>
+      </div>
+      <div class="pos-body">
+        <div class="ticket-box">
+          <div class="ticket-head"><b>담은 주문</b><span class="muted" id="ticketCount">0잔</span></div>
+          <div class="ticket-list" id="ticketList"></div>
+        </div>
+        <div class="pos-right">
+          <div class="menu-grid" id="menuGrid"></div>
+          <div class="opt-box" id="optBox">
+            <div class="opt-head"><b>옵션</b><span id="optTarget">음료를 먼저 골라 주세요</span></div>
+            <div class="chip-row" id="tempRow"></div>
+            <div class="chip-row" id="optRow"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pos-foot">
+        <div class="pos-coach" id="posCoach"></div>
+        <button id="btnSubmit" class="btn primary big">주문 접수</button>
+        <p class="hint-line">담은 음료를 누르면 옵션을 고칠 수 있어요 · 최대 4잔</p>
+      </div>
+    </section>
+
+    <!-- ================= MAKE ================= -->
+    <section id="screen-make" class="screen">
+      <div class="row-between">
+        <span class="chip" id="makeChip">제조 1 / 3</span>
+        <span class="chip soft" id="makeCust">손님 1</span>
+      </div>
+      <div class="queue-row" id="makeQueue"></div>
+      <div class="recipe-band">
+        <div class="recipe-head"><b>레시피</b><span class="recipe-name" id="recipeName">아이스 아메리카노</span></div>
+        <div class="recipe-steps" id="recipeSteps"></div>
+      </div>
+      <div class="make-timer"><div class="make-timer-fill" id="makeBar"></div><span id="makeClock">0.0s</span></div>
+      <div class="make-stage">
+        <div class="cup" aria-hidden="true"><div class="cup-fill" id="cupFill"></div><div class="cup-label" id="cupLabel">☕</div></div>
+        <div class="coach" id="coach" aria-live="polite">레시피 순서대로 재료를 눌러 주세요</div>
+      </div>
+      <div class="ing-grid" id="ingGrid"></div>
+    </section>
+
+    <!-- ================= REPORT ================= -->
+    <section id="screen-report" class="screen scrolly">
+      <div class="report-wrap">
+        <div class="report-hero">
+          <div class="stamp">☕</div>
+          <h1 id="reportTitle">오늘의 근무 마무리</h1>
+          <p id="reportSub"></p>
+        </div>
+        <div class="report-grid" id="reportGrid"></div>
+        <div class="summary" id="reportSummary"></div>
+        <div class="tip-card" id="reportTip"></div>
+        <div class="report-actions">
+          <button id="btnAgain" class="btn primary big">같은 난이도로 다시 도전</button>
+          <button id="btnChange" class="btn ghost big">난이도 바꾸기</button>
+        </div>
+        <p class="safety">점수는 연습 기록일 뿐, 실력이나 건강을 판정하지 않아요. 오늘의 컨디션과 함께 가볍게 봐 주세요.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" hidden aria-hidden="true">
+  <div class="overlay-card" id="overlayCard"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   기본 도구
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(0, i); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* =========================================================
+   데이터
+   ========================================================= */
+const MENUS = [
+  { id: 'americano',     name: '아메리카노', kind: 'americano', shots: 2, emoji: '🫘' },
+  { id: 'latte',         name: '카페라떼',   kind: 'latte',     shots: 1, emoji: '🥛' },
+  { id: 'vanilla_latte', name: '바닐라라떼', kind: 'latte',     shots: 1, baseVanilla: true, emoji: '🍦' },
+  { id: 'cappuccino',    name: '카푸치노',   kind: 'latte',     shots: 1, emoji: '☕' },
+  { id: 'choco_latte',   name: '초코라떼',   kind: 'choco',     shots: 1, emoji: '🍫' },
+  { id: 'green_latte',   name: '녹차라떼',   kind: 'green',     shots: 0, emoji: '🍵' },
+  { id: 'ade',           name: '자몽에이드', kind: 'ade',       shots: 0, emoji: '🍊' },
+  { id: 'tea',           name: '캐모마일',   kind: 'tea',       shots: 0, emoji: '🌼' }
+];
+const MENU_BY = Object.fromEntries(MENUS.map(m => [m.id, m]));
+
+const OPTS = {
+  shotPlus:  { label: '샷 추가',      phrase: '샷 추가' },
+  shotMinus: { label: '샷 빼기',      phrase: '샷 빼고' },
+  mild:      { label: '연하게',       phrase: '연하게' },
+  oat:       { label: '오트밀크',     phrase: '오트밀크로' },
+  soy:       { label: '두유',         phrase: '두유로' },
+  vanilla:   { label: '바닐라시럽',   phrase: '바닐라 시럽 추가' },
+  hazelnut:  { label: '헤이즐넛시럽', phrase: '헤이즐넛 시럽 추가' },
+  whip:      { label: '휘핑크림',     phrase: '휘핑크림 올리고' },
+  iceLess:   { label: '얼음 적게',    phrase: '얼음 적게' }
+};
+const OPT_ORDER = ['shotPlus', 'shotMinus', 'mild', 'oat', 'soy', 'vanilla', 'hazelnut', 'whip', 'iceLess'];
+const CONFLICT = { oat: ['soy'], soy: ['oat'], shotPlus: ['shotMinus'], shotMinus: ['shotPlus'] };
+
+const ING = {
+  ice:        { label: '얼음',        emoji: '🧊' },
+  hotwater:   { label: '뜨거운 물',   emoji: '🫖' },
+  coldwater:  { label: '찬물',        emoji: '💧' },
+  espresso:   { label: '에스프레소',  emoji: '☕' },
+  milk:       { label: '우유',        emoji: '🥛' },
+  oat:        { label: '오트밀크',    emoji: '🌾' },
+  soy:        { label: '두유',        emoji: '🫘' },
+  vanilla:    { label: '바닐라시럽',  emoji: '🍯' },
+  hazelnut:   { label: '헤이즐넛시럽', emoji: '🌰' },
+  choco:      { label: '초코소스',    emoji: '🍫' },
+  whip:       { label: '휘핑크림',    emoji: '🍦' },
+  green:      { label: '녹차파우더',  emoji: '🍃' },
+  grapefruit: { label: '자몽청',      emoji: '🍊' },
+  teabag:     { label: '티백',        emoji: '🍂' }
+};
+const ING_ORDER = ['ice', 'hotwater', 'coldwater', 'espresso', 'milk', 'oat', 'soy', 'vanilla', 'hazelnut', 'choco', 'whip', 'green', 'grapefruit', 'teabag'];
+
+const DIFF = {
+  easy: {
+    key: 'easy', label: '하', customers: 2, drinks: [1, 2], customs: [1, 1],
+    displayBase: 6500, displayPerLine: 3000, makeBase: 7000, makePerStep: 3800,
+    interrupts: 1, intDrinks: [1, 1], intCustoms: [1, 1],
+    desc: '음료 1~2잔 · 커스텀 1개 이하 · 돌발 1회'
+  },
+  mid: {
+    key: 'mid', label: '중', customers: 3, drinks: [2, 3], customs: [2, 3],
+    displayBase: 4800, displayPerLine: 2300, makeBase: 5500, makePerStep: 3000,
+    interrupts: 2, intDrinks: [1, 2], intCustoms: [1, 2],
+    desc: '음료 2~3잔 · 커스텀 2~3개 · 돌발 2회'
+  },
+  hard: {
+    key: 'hard', label: '상', customers: 3, drinks: [3, 4], customs: [3, 4],
+    displayBase: 3600, displayPerLine: 1500, makeBase: 4500, makePerStep: 2400,
+    interrupts: 3, intDrinks: [2, 2], intCustoms: [2, 3],
+    desc: '음료 3~4잔 · 복잡한 커스텀 · 잦은 돌발 3회'
+  }
+};
+
+/* =========================================================
+   상태
+   ========================================================= */
+function blankStats() {
+  return {
+    memSum: 0, memN: 0, memExact: 0, memDrinks: 0,
+    timeRatios: [], secs: [],
+    recipeCorrect: 0, recipeWrong: 0,
+    seqHits: 0, seqTotal: 0,
+    interrupts: 0, intAcc: [], resumes: 0, resumeOk: 0,
+    drinksDone: 0, autoFinished: 0, hints: 0, memHints: 0, intHints: 0
+  };
+}
+const G = {
+  diff: 'easy',
+  screen: 'start',
+  soundOn: true,
+  customers: [],
+  custIdx: 0,
+  interruptPlan: [],
+  stats: blankStats(),
+  making: null,
+  bubble: null
+};
+const POS = { lines: [], sel: -1, order: null, mode: 'customer', locked: false, hintLeft: 0 };
+
+/* =========================================================
+   화면 요소
+   ========================================================= */
+const overlay = $('#overlay');
+const overlayCard = $('#overlayCard');
+const toastEl = $('#toast');
+const topStage = $('#topStage');
+
+/* =========================================================
+   사운드 (외부 파일 없이 WebAudio)
+   ========================================================= */
+let actx = null;
+function ensureAudio() {
+  if (!actx) {
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+  }
+  if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+}
+function playTone(kind) {
+  if (!G.soundOn || !actx) return;
+  const bank = {
+    good: [[660, 0.07]],
+    soft: [[300, 0.13]],
+    done: [[660, 0.08], [880, 0.12], [1046, 0.16]],
+    bell: [[880, 0.1], [1320, 0.13]],
+    pop: [[520, 0.05]],
+    win: [[523, 0.1], [659, 0.1], [784, 0.14], [1046, 0.22]]
+  };
+  const notes = bank[kind] || [[600, 0.06]];
+  const t0 = actx.currentTime;
+  notes.forEach((n, i) => {
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = 'sine';
+    o.frequency.value = n[0];
+    const st = t0 + i * 0.085;
+    const vol = kind === 'soft' ? 0.022 : 0.045;
+    g.gain.setValueAtTime(0.0001, st);
+    g.gain.exponentialRampToValueAtTime(vol, st + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, st + n[1]);
+    o.connect(g).connect(actx.destination);
+    o.start(st);
+    o.stop(st + n[1] + 0.03);
+  });
+}
+
+/* =========================================================
+   화면 전환 / 오버레이 / 토스트
+   ========================================================= */
+function showScreen(id) {
+  $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === 'screen-' + id));
+  G.screen = id;
+  const map = { start: '준비', cafe: '주문 듣기', pos: '포스', make: '제조', report: '마무리' };
+  topStage.textContent = map[id] || '';
+  document.body.dataset.screen = id;
+  const el = $('#screen-' + id);
+  if (el) el.scrollTop = 0;
+}
+function showOverlay(html, kind) {
+  overlayCard.className = 'overlay-card ' + (kind || '');
+  overlayCard.innerHTML = html;
+  overlay.hidden = false;
+  overlay.setAttribute('aria-hidden', 'false');
+  playTone('pop');
+}
+function hideOverlay() {
+  overlay.hidden = true;
+  overlay.setAttribute('aria-hidden', 'true');
+  overlayCard.innerHTML = '';
+}
+let toastT = null;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { toastEl.hidden = true; }, 1500);
+}
+
+/* =========================================================
+   주문 생성
+   ========================================================= */
+function availableOpts(menu, temp) {
+  const out = [];
+  switch (menu.kind) {
+    case 'americano': out.push('shotPlus', 'shotMinus', 'mild', 'vanilla', 'hazelnut'); break;
+    case 'latte': out.push('shotPlus', 'shotMinus', 'mild', 'oat', 'soy', 'hazelnut', 'whip'); if (!menu.baseVanilla) out.push('vanilla'); break;
+    case 'choco': out.push('shotPlus', 'shotMinus', 'mild', 'oat', 'soy', 'hazelnut', 'whip'); break;
+    case 'green': out.push('mild', 'oat', 'soy', 'vanilla', 'hazelnut', 'whip'); break;
+    case 'tea': out.push('mild'); break;
+    case 'ade': break;
+  }
+  if (temp === 'ICE') out.push('iceLess');
+  return out;
+}
+function defaultTemp(menu) {
+  if (menu.kind === 'ade') return 'ICE';
+  if (menu.kind === 'tea') return Math.random() < 0.5 ? 'HOT' : 'ICE';
+  return Math.random() < 0.28 ? 'HOT' : 'ICE';
+}
+function generateOrder(level, kind) {
+  const d = DIFF[level];
+  const n = kind === 'interrupt' ? rnd(d.intDrinks[0], d.intDrinks[1]) : rnd(d.drinks[0], d.drinks[1]);
+  const target = kind === 'interrupt' ? rnd(d.intCustoms[0], d.intCustoms[1]) : rnd(d.customs[0], d.customs[1]);
+  const menus = shuffle(MENUS).slice(0, n);
+  const drinks = menus.map(m => ({ menuId: m.id, temp: defaultTemp(m), opts: {} }));
+  let guard = 0, placed = 0;
+  while (placed < target && guard++ < 400) {
+    const drink = pick(drinks);
+    const menu = MENU_BY[drink.menuId];
+    const avail = availableOpts(menu, drink.temp).filter(o =>
+      !drink.opts[o] && !(CONFLICT[o] || []).some(k => drink.opts[k])
+    );
+    if (!avail.length) continue;
+    drink.opts[pick(avail)] = true;
+    placed++;
+  }
+  return { drinks, text: orderText(drinks), level };
+}
+function drinkPhrase(d) {
+  const m = MENU_BY[d.menuId];
+  const bits = [];
+  if (m.kind !== 'ade') bits.push(d.temp === 'HOT' ? '따뜻한' : '아이스');
+  bits.push(m.name);
+  OPT_ORDER.forEach(k => { if (d.opts[k]) bits.push(OPTS[k].phrase); });
+  return bits.join(' ');
+}
+function orderText(drinks) {
+  const phrases = drinks.map(drinkPhrase);
+  if (phrases.length === 1) return phrases[0] + ' 주세요.';
+  const head = phrases.slice(0, -1).map(p => p + ' 주시고요,').join(' ');
+  return head + ' ' + phrases[phrases.length - 1] + ' 주세요.';
+}
+function describeSpec(s) {
+  const m = MENU_BY[s.menuId];
+  const bits = [];
+  if (m.kind !== 'ade') bits.push(s.temp === 'HOT' ? '따뜻한' : '아이스');
+  bits.push(m.name);
+  const ops = OPT_ORDER.filter(k => s.opts && s.opts[k]).map(k => OPTS[k].label);
+  return bits.join(' ') + (ops.length ? ' · ' + ops.join(', ') : '');
+}
+
+/* =========================================================
+   레시피
+   ========================================================= */
+function buildRecipe(d) {
+  const m = MENU_BY[d.menuId];
+  const steps = [];
+  if (d.temp === 'HOT') steps.push({ ing: 'hotwater', label: '컵 데우기' });
+  if (d.temp === 'ICE') steps.push({ ing: 'ice', label: d.opts.iceLess ? '얼음 적게' : '얼음 담기' });
+
+  let shots = clamp(m.shots + (d.opts.shotPlus ? 1 : 0) - (d.opts.shotMinus ? 1 : 0), 0, 3);
+  for (let i = 0; i < shots; i++) {
+    steps.push({ ing: 'espresso', label: shots > 1 ? '에스프레소 ' + (i + 1) + '샷' : '에스프레소 1샷' });
+  }
+
+  if (m.kind === 'americano' || m.kind === 'tea') {
+    const w = d.temp === 'ICE' ? 'coldwater' : 'hotwater';
+    if (m.kind === 'tea') steps.push({ ing: 'teabag', label: '티백 넣기' });
+    steps.push({ ing: w, label: d.temp === 'ICE' ? '찬물' : '뜨거운 물' });
+    if (d.opts.mild) steps.push({ ing: w, label: '물 조금 더' });
+  }
+  if (m.kind === 'ade') {
+    steps.push({ ing: 'coldwater', label: '찬물' });
+    steps.push({ ing: 'grapefruit', label: '자몽청' });
+  }
+  if (m.kind === 'green') steps.push({ ing: 'green', label: '녹차파우더' });
+  if (m.kind === 'choco') steps.push({ ing: 'choco', label: '초코소스' });
+
+  if (m.kind === 'latte' || m.kind === 'green' || m.kind === 'choco') {
+    const milkIng = d.opts.oat ? 'oat' : (d.opts.soy ? 'soy' : 'milk');
+    const milkLabel = d.opts.oat ? '오트밀크' : (d.opts.soy ? '두유' : '우유');
+    steps.push({ ing: milkIng, label: milkLabel });
+    if (d.opts.mild) steps.push({ ing: milkIng, label: milkLabel + ' 조금 더' });
+  }
+  if (m.baseVanilla) steps.push({ ing: 'vanilla', label: '바닐라시럽' });
+  if (d.opts.vanilla) steps.push({ ing: 'vanilla', label: '바닐라시럽' });
+  if (d.opts.hazelnut) steps.push({ ing: 'hazelnut', label: '헤이즐넛시럽' });
+  if (d.opts.whip) steps.push({ ing: 'whip', label: '휘핑크림' });
+  return steps;
+}
+function makeLimit(steps) {
+  const d = DIFF[G.diff];
+  return d.makeBase + d.makePerStep * steps;
+}
+
+/* =========================================================
+   채점 도구
+   ========================================================= */
+function optSim(a, b) {
+  const ka = Object.keys(a || {}).filter(k => a[k]);
+  const kb = Object.keys(b || {}).filter(k => b[k]);
+  const uni = new Set([...ka, ...kb]);
+  if (!uni.size) return 1;
+  const inter = ka.filter(k => b && b[k]).length;
+  return inter / uni.size;
+}
+function matchScore(a, s) {
+  if (!s || a.menuId !== s.menuId) return 0;
+  return 0.4 + 0.2 * (a.temp === s.temp ? 1 : 0) + 0.4 * optSim(a.opts, s.opts);
+}
+function scoreMemory(actual, submitted) {
+  const used = new Array(submitted.length).fill(false);
+  let total = 0, exact = 0;
+  for (const a of actual) {
+    let bi = -1, bs = 0;
+    submitted.forEach((s, i) => {
+      if (used[i]) return;
+      const sc = matchScore(a, s);
+      if (sc > bs) { bs = sc; bi = i; }
+    });
+    if (bi >= 0) { used[bi] = true; total += bs; if (bs >= 0.999) exact++; }
+  }
+  const extra = used.filter(u => !u).length;
+  const denom = Math.max(actual.length, submitted.length, 1);
+  const acc = clamp((total - extra * 0.3) / denom, 0, 1);
+  return { acc, exact, extra };
+}
+function coachNotes(actual, submitted) {
+  const used = new Array(submitted.length).fill(false);
+  const notes = [];
+  actual.forEach(a => {
+    let bi = -1, bs = 0;
+    submitted.forEach((s, i) => {
+      if (used[i]) return;
+      const sc = matchScore(a, s);
+      if (sc > bs) { bs = sc; bi = i; }
+    });
+    if (bi >= 0) {
+      used[bi] = true;
+      if (bs < 0.999) notes.push('‘' + describeSpec(a) + '’를 ‘' + describeSpec(submitted[bi]) + '’로 담았어요.');
+    } else {
+      notes.push('‘' + describeSpec(a) + '’가 빠졌어요.');
+    }
+  });
+  submitted.forEach((s, i) => { if (!used[i]) notes.push('주문에 없던 ‘' + describeSpec(s) + '’를 담았어요.'); });
+  return notes.slice(0, 3);
+}
+
+/* =========================================================
+   시작 화면
+   ========================================================= */
+function updateDiffUI() {
+  $$('.diff-btn').forEach(b => {
+    const on = b.dataset.diff === G.diff;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  $('#diffHint').textContent = DIFF[G.diff].desc;
+}
+
+/* =========================================================
+   라운드
+   ========================================================= */
+function distributeInterrupts(n, c) {
+  const arr = new Array(c).fill(0);
+  for (let i = 0; i < n; i++) arr[Math.floor(i * c / n)]++;
+  return arr;
+}
+function startRound() {
+  G.stats = blankStats();
+  G.custIdx = 0;
+  G.making = null;
+  G.bubble = null;
+  G.customers = Array.from({ length: DIFF[G.diff].customers }, () => ({
+    order: generateOrder(G.diff, 'customer'),
+    accepted: null
+  }));
+  G.interruptPlan = distributeInterrupts(DIFF[G.diff].interrupts, DIFF[G.diff].customers);
+  $('#custFace').textContent = pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
+  $('#cafeMode').textContent = '주문 듣는 중';
+  updateCustChip();
+  showScreen('cafe');
+  showBubble(G.customers[0].order, 'customer');
+}
+function updateCustChip() {
+  $('#custChip').textContent = '손님 ' + (G.custIdx + 1) + ' / ' + G.customers.length;
+}
+
+/* =========================================================
+   말풍선
+   ========================================================= */
+let bubbleTimers = [];
+function clearBubbleTimers() {
+  bubbleTimers.forEach(clearTimeout);
+  bubbleTimers = [];
+}
+function showBubble(order, mode) {
+  clearBubbleTimers();
+  const bubbleEl = $('#bubble');
+  bubbleEl.classList.remove('hide');
+  $('#bubbleLines').innerHTML = '';
+  $('#bubbleName').textContent = mode === 'interrupt' ? '돌발 손님' : '손님';
+  $('#btnHeard').disabled = true;
+  $('#listenNote').textContent = '말풍선은 잠시 뒤 저절로 사라져요';
+  $('#listenCount').textContent = '';
+  const bar = $('#listenBar');
+  bar.style.transition = 'none';
+  bar.style.width = '100%';
+
+  const lines = order.text.split(/(?<=\.)\s+/).filter(Boolean);
+  G.bubble = { active: true, mode: mode, order: order, lines: lines.length };
+
+  let i = 0;
+  const revealNext = () => {
+    if (!G.bubble || !G.bubble.active) return;
+    const el = document.createElement('div');
+    el.className = 'bubble-line';
+    el.textContent = lines[i];
+    $('#bubbleLines').appendChild(el);
+    i++;
+    if (i < lines.length) {
+      bubbleTimers.push(setTimeout(revealNext, 240));
+    } else {
+      startListenCountdown(lines.length);
+    }
+  };
+  revealNext();
+}
+function startListenCountdown(lineCount) {
+  if (!G.bubble || !G.bubble.active) return;
+  const d = DIFF[G.diff];
+  const dur = d.displayBase + d.displayPerLine * lineCount;
+  G.bubble.dur = dur;
+  $('#btnHeard').disabled = false;
+  $('#listenCount').textContent = '주문 ' + lineCount + '문장';
+  const bar = $('#listenBar');
+  bar.style.transition = 'none';
+  bar.style.width = '100%';
+  void bar.offsetWidth;
+  bar.style.transition = 'width ' + dur + 'ms linear';
+  bar.style.width = '0%';
+  bubbleTimers.push(setTimeout(() => finishListen(), dur));
+}
+function finishListen() {
+  if (!G.bubble || !G.bubble.active) return;
+  G.bubble.active = false;
+  clearBubbleTimers();
+  $('#btnHeard').disabled = true;
+  $('#bubble').classList.add('hide');
+  const mode = G.bubble.mode;
+  const order = G.bubble.order;
+  bubbleTimers.push(setTimeout(() => {
+    $('#bubbleLines').innerHTML = '';
+    if (mode === 'customer') openPos(order, 'customer');
+    else openPos(order, 'interrupt');
+  }, 260));
+}
+
+/* =========================================================
+   POS
+   ========================================================= */
+function openPos(order, mode) {
+  POS.order = order;
+  POS.mode = mode;
+  POS.lines = [];
+  POS.sel = -1;
+  POS.locked = false;
+  POS.hintLeft = 1;
+  $('#posChip').textContent = mode === 'interrupt' ? '돌발 주문 접수' : '주문 접수';
+  $('#posHintText').textContent = mode === 'interrupt'
+    ? '카운터 손님이 말한 주문을 담아 주세요'
+    : '기억한 주문을 포스에 담아 주세요';
+  const hb = $('#btnHint');
+  hb.disabled = false;
+  hb.textContent = '힌트 살짝 보기 (1회)';
+  $('#posCoach').textContent = '';
+  renderPos();
+  showScreen('pos');
+}
+function renderPos() {
+  renderTicket();
+  renderOptions();
+  $('#btnSubmit').disabled = POS.lines.length === 0;
+}
+function renderTicket() {
+  const list = $('#ticketList');
+  $('#ticketCount').textContent = POS.lines.length + '잔';
+  if (!POS.lines.length) {
+    list.innerHTML = '<div class="ticket-empty">아직 담은 음료가 없어요.<br><span>아래 메뉴를 눌러 주문을 담아 보세요.</span></div>';
+    return;
+  }
+  list.innerHTML = POS.lines.map((l, i) => {
+    const m = MENU_BY[l.menuId];
+    const tempTxt = m.kind === 'ade' ? '' : (l.temp === 'HOT' ? '따뜻한 ' : (l.temp === 'ICE' ? '아이스 ' : '온도 미선택 · '));
+    const ops = OPT_ORDER.filter(k => l.opts[k]).map(k => OPTS[k].label);
+    return '<div class="ticket-row' + (i === POS.sel ? ' sel' : '') + '" data-line="' + i + '">' +
+      '<span class="tr-idx">' + (i + 1) + '</span>' +
+      '<div class="tr-main"><b>' + esc(tempTxt + m.name) + '</b>' +
+      (ops.length ? '<span>' + esc(ops.join(' · ')) + '</span>' : '<span>옵션 없음</span>') +
+      '</div>' +
+      '<button class="tr-x" data-remove="' + i + '" aria-label="' + esc(m.name) + ' 삭제">✕</button>' +
+      '</div>';
+  }).join('');
+}
+function renderOptions() {
+  const tempRow = $('#tempRow');
+  const optRow = $('#optRow');
+  const target = $('#optTarget');
+  if (POS.sel < 0 || !POS.lines[POS.sel]) {
+    target.textContent = '음료를 먼저 골라 주세요';
+    tempRow.innerHTML = '';
+    optRow.innerHTML = '<span class="opt-empty">메뉴를 누르면 온도와 옵션이 열려요.</span>';
+    return;
+  }
+  const line = POS.lines[POS.sel];
+  const menu = MENU_BY[line.menuId];
+  target.textContent = (POS.sel + 1) + '번 · ' + menu.name;
+
+  if (menu.kind === 'ade') {
+    tempRow.innerHTML = '<span class="opt-empty">자몽에이드는 아이스로만 만들어요.</span>';
+  } else {
+    tempRow.innerHTML = ['HOT', 'ICE'].map(t =>
+      '<button class="chip-btn' + (line.temp === t ? ' on' : '') + '" data-temp="' + t + '">' + (t === 'HOT' ? 'HOT 따뜻하게' : 'ICE 차갑게') + '</button>'
+    ).join('');
+  }
+
+  const avail = availableOpts(menu, line.temp);
+  if (!avail.length) {
+    optRow.innerHTML = '<span class="opt-empty">이 음료는 추가 옵션이 없어요.</span>';
+    return;
+  }
+  optRow.innerHTML = avail.map(o =>
+    '<button class="chip-btn' + (line.opts[o] ? ' on' : '') + '" data-opt="' + o + '">' + esc(OPTS[o].label) + '</button>'
+  ).join('');
+}
+function addMenu(menuId) {
+  if (POS.locked) return;
+  if (POS.lines.length >= 4) {
+    $('#posCoach').textContent = '한 주문에는 4잔까지 담을 수 있어요. 손님 주문을 다시 떠올려 볼까요?';
+    playTone('soft');
+    return;
+  }
+  const menu = MENU_BY[menuId];
+  POS.lines.push({ menuId: menuId, temp: menu.kind === 'ade' ? 'ICE' : null, opts: {} });
+  POS.sel = POS.lines.length - 1;
+  $('#posCoach').textContent = '';
+  playTone('pop');
+  renderPos();
+}
+function removeLine(i) {
+  if (POS.locked) return;
+  POS.lines.splice(i, 1);
+  POS.sel = Math.min(POS.sel, POS.lines.length - 1);
+  renderPos();
+}
+function setTemp(t) {
+  const line = POS.lines[POS.sel];
+  if (!line) return;
+  line.temp = t;
+  if (t === 'HOT') delete line.opts.iceLess;
+  playTone('pop');
+  renderPos();
+}
+function toggleOpt(o) {
+  const line = POS.lines[POS.sel];
+  if (!line) return;
+  if (line.opts[o]) delete line.opts[o];
+  else {
+    (CONFLICT[o] || []).forEach(k => { delete line.opts[k]; });
+    line.opts[o] = true;
+  }
+  playTone('pop');
+  renderPos();
+}
+function posCoach(msg) { $('#posCoach').textContent = msg; }
+function posSubmit() {
+  if (POS.locked) return;
+  if (!POS.lines.length) { posCoach('메뉴를 먼저 담아 주세요.'); return; }
+  const miss = POS.lines.findIndex(l => !l.temp);
+  if (miss >= 0) {
+    POS.sel = miss;
+    renderPos();
+    const tr = $('#tempRow');
+    tr.classList.remove('need');
+    void tr.offsetWidth;
+    tr.classList.add('need');
+    posCoach('온도(HOT/ICE)도 함께 담아야 주문이 접수돼요.');
+    playTone('soft');
+    return;
+  }
+  POS.locked = true;
+  const lines = POS.lines.map(l => ({ menuId: l.menuId, temp: l.temp, opts: Object.assign({}, l.opts) }));
+  const order = POS.order;
+  const mode = POS.mode;
+  const res = scoreMemory(order.drinks, lines);
+
+  if (mode === 'customer') {
+    G.stats.memSum += res.acc;
+    G.stats.memN += 1;
+    G.stats.memExact += res.exact;
+    G.stats.memDrinks += order.drinks.length;
+    const n = Math.max(order.drinks.length, lines.length);
+    for (let i = 0; i < n; i++) {
+      G.stats.seqTotal++;
+      if (order.drinks[i] && lines[i] && order.drinks[i].menuId === lines[i].menuId) G.stats.seqHits++;
+    }
+    showMemoryFeedback(order, lines, res);
+  } else {
+    showInterruptFeedback(order, lines, res);
+  }
+}
+
+/* =========================================================
+   주문 피드백 → 제조 시작
+   ========================================================= */
+function memoryPraise(actual, exact) {
+  if (exact === actual.length) return '손님 주문을 하나도 빠짐없이 담았어요. 기억력이 아주 반짝였어요!';
+  if (exact > 0) return '기억한 부분이 있었어요. 다음 잔은 온도와 옵션까지 천천히 한 번 더 떠올려 봐요.';
+  return '괜찮아요, 주문은 끝까지 들을 수 있었으니까요. 다음 손님은 메뉴부터 하나씩 떠올려 봐요.';
+}
+function showMemoryFeedback(order, lines, res) {
+  const notes = coachNotes(order.drinks, lines);
+  const listHtml = notes.length
+    ? '<ul class="coach-list">' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>'
+    : '';
+  showOverlay(
+    '<div class="ov-head">주문 접수 완료</div>' +
+    '<div class="ov-score">정확히 기억한 잔 <b>' + res.exact + '</b> / ' + order.drinks.length + '</div>' +
+    listHtml +
+    '<div class="ov-note">' + esc(memoryPraise(order.drinks, res.exact)) + '</div>' +
+    '<button class="btn primary big" id="ovGo">음료 만들기 시작</button>',
+    'memory'
+  );
+  $('#ovGo').onclick = () => {
+    hideOverlay();
+    startCustomerMaking(lines);
+  };
+}
+function startCustomerMaking(lines) {
+  G.customers[G.custIdx].accepted = lines;
+  G.making = {
+    queue: lines,
+    idx: 0,
+    custIdx: G.custIdx,
+    drink: null,
+    interruptDrinkIdx: null,
+    interruptAtStep: 1
+  };
+  if (G.interruptPlan[G.custIdx] > 0) {
+    G.making.interruptDrinkIdx = rnd(0, lines.length - 1);
+  }
+  showScreen('make');
+  setupDrink();
+}
+
+/* =========================================================
+   제조
+   ========================================================= */
+function setupDrink() {
+  const m = G.making;
+  if (!m) return;
+  const spec = m.queue[m.idx];
+  const recipe = buildRecipe(spec);
+  const interruptPending = m.interruptDrinkIdx === m.idx;
+  const now = performance.now();
+  m.drink = {
+    spec: spec,
+    recipe: recipe,
+    step: 0,
+    done: false,
+    paused: false,
+    extended: false,
+    limitMul: 1,
+    limit: makeLimit(recipe.length),
+    elapsed: 0,
+    resumeAt: now,
+    interrupted: false,
+    returned: false,
+    pendingAcc: 0,
+    wrong: 0,
+    interruptPending: interruptPending,
+    interruptAtStep: m.interruptAtStep
+  };
+  $('#makeChip').textContent = '제조 ' + (m.idx + 1) + ' / ' + m.queue.length;
+  $('#cupLabel').textContent = MENU_BY[spec.menuId].emoji;
+  $('#makeCust').textContent = '손님 ' + (m.custIdx + 1);
+  $('#makeBar').style.width = '0%';
+  $('#makeBar').className = 'make-timer-fill';
+  $('#makeClock').textContent = '0.0s';
+  $('#cupFill').style.height = '0%';
+  setCoach('레시피 순서대로 재료를 눌러 주세요. 순서를 틀려도 괜찮아요!');
+  renderMake();
+  if (interruptPending) playTone('pop');
+}
+function renderMake() {
+  const m = G.making;
+  if (!m || !m.drink) return;
+  const d = m.drink;
+  $('#recipeName').textContent = describeSpec(d.spec);
+  $('#recipeSteps').innerHTML = d.recipe.map((s, i) => {
+    const cls = i < d.step ? 'done' : (i === d.step ? 'now' : 'todo');
+    return '<div class="rstep ' + cls + '"><span class="rs-num">' + (i + 1) + '</span>' +
+      '<span class="rs-ico">' + (ING[s.ing] ? ING[s.ing].emoji : '•') + '</span>' +
+      '<span class="rs-label">' + esc(s.label) + '</span></div>';
+  }).join('');
+  const nowEl = $('#recipeSteps').querySelector('.rstep.now');
+  if (nowEl) {
+    const box = $('#recipeSteps');
+    box.scrollLeft = Math.max(0, nowEl.offsetLeft - 10);
+  }
+  $('#cupFill').style.height = Math.round(100 * d.step / Math.max(1, d.recipe.length)) + '%';
+  $('#makeQueue').innerHTML = m.queue.map((q, i) => {
+    const cls = i < m.idx ? 'done' : (i === m.idx ? 'now' : '');
+    return '<span class="q-chip ' + cls + '">' + (i + 1) + '. ' + esc(MENU_BY[q.menuId].name) + '</span>';
+  }).join('');
+}
+function setCoach(msg) {
+  const c = $('#coach');
+  c.textContent = msg;
+  c.classList.remove('pop');
+  void c.offsetWidth;
+  c.classList.add('pop');
+}
+function tapIngredient(ing) {
+  const d = G.making && G.making.drink;
+  if (!d || d.done || d.paused) return;
+  const btn = document.querySelector('.ing-btn[data-ing="' + ing + '"]');
+  const next = d.recipe[d.step];
+  if (next && next.ing === ing) {
+    d.step++;
+    G.stats.recipeCorrect++;
+    playTone('good');
+    if (btn) {
+      btn.classList.remove('hit');
+      void btn.offsetWidth;
+      btn.classList.add('hit');
+    }
+    if (d.step >= d.recipe.length) { finishDrink(false); return; }
+    renderMake();
+    if (d.interruptPending && d.step >= d.interruptAtStep) {
+      d.interruptPending = false;
+      openInterrupt();
+      return;
+    }
+    setCoach('좋아요! 이제 ‘' + d.recipe[d.step].label + '’ 차례예요.');
+  } else {
+    d.wrong++;
+    G.stats.recipeWrong++;
+    playTone('soft');
+    if (btn) {
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+    }
+    const later = d.recipe.slice(d.step).some(s => s.ing === ing);
+    if (next && later) setCoach('지금은 ‘' + next.label + '’ 차례예요. 레시피 순서를 천천히 다시 볼까요?');
+    else if (next) setCoach('이번 음료에는 ‘' + (ING[ing] ? ING[ing].label : ing) + '’이(가) 들어가지 않아요. 레시피를 다시 볼까요?');
+  }
+}
+let rafId = null;
+function loop() {
+  rafId = requestAnimationFrame(loop);
+  const d = G.making && G.making.drink;
+  if (!d || d.done || d.paused) return;
+  const used = d.elapsed + (performance.now() - d.resumeAt);
+  d.used = used;
+  const total = d.limit * d.limitMul;
+  const ratio = used / total;
+  const bar = $('#makeBar');
+  bar.style.width = Math.min(100, ratio * 100) + '%';
+  bar.className = 'make-timer-fill' + (ratio > 0.95 ? ' over' : (ratio > 0.7 ? ' warn' : ''));
+  $('#makeClock').textContent = (used / 1000).toFixed(1) + 's';
+  if (ratio >= 1) handleTimeout();
+}
+function handleTimeout() {
+  const d = G.making && G.making.drink;
+  if (!d || d.done) return;
+  if (!d.extended) {
+    d.extended = true;
+    d.limitMul = 1.5;
+    setCoach('시간이 살짝 넘었어요. 괜찮아요, 조금 더 드릴게요!');
+    playTone('soft');
+  } else {
+    d.auto = true;
+    d.step = d.recipe.length;
+    finishDrink(true);
+  }
+}
+function finishDrink(auto) {
+  const m = G.making;
+  const d = m && m.drink;
+  if (!d || d.done) return;
+  d.done = true;
+  const used = d.elapsed + (d.paused ? 0 : (performance.now() - d.resumeAt));
+  const sec = used / 1000;
+  const ratio = used / (d.limit * d.limitMul);
+  G.stats.timeRatios.push(clamp(ratio, 0.05, 1.5));
+  G.stats.secs.push(sec);
+  G.stats.drinksDone++;
+  if (auto) G.stats.autoFinished++;
+  if (d.interrupted) {
+    G.stats.resumeOk++;
+    G.stats.intAcc.push(clamp((d.pendingAcc || 0) * 0.7 + 0.3, 0, 1));
+  }
+  $('#cupFill').style.height = '100%';
+  playTone('done');
+  setCoach('☕ ' + MENU_BY[d.spec.menuId].name + ' 완성! (' + sec.toFixed(1) + '초)');
+  toast('☕ ' + describeSpec(d.spec) + ' 완성!');
+  const token = m;
+  setTimeout(() => { if (G.making === token) nextDrink(); }, auto ? 1100 : 850);
+}
+function nextDrink() {
+  const m = G.making;
+  if (!m) return;
+  m.idx++;
+  if (m.idx >= m.queue.length) { endCustomerMaking(); return; }
+  setupDrink();
+}
+function endCustomerMaking() {
+  const m = G.making;
+  if (!m) return;
+  G.making = null;
+  const next = m.custIdx + 1;
+  if (next >= G.customers.length) { startReport(); return; }
+  G.custIdx = next;
+  $('#custFace').textContent = pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
+  $('#cafeMode').textContent = '주문 듣는 중';
+  updateCustChip();
+  showScreen('cafe');
+  showBubble(G.customers[next].order, 'customer');
+}
+
+/* =========================================================
+   돌발 인터럽트
+   ========================================================= */
+function openInterrupt() {
+  const d = G.making && G.making.drink;
+  if (!d) return;
+  d.paused = true;
+  d.elapsed += performance.now() - d.resumeAt;
+  d.interrupted = true;
+  G.stats.interrupts++;
+  playTone('bell');
+  const nextLabel = d.recipe[d.step] ? d.recipe[d.step].label : '마지막';
+  showOverlay(
+    '<div class="ov-bell">🔔</div>' +
+    '<h2>딩동! 새 손님이 왔어요</h2>' +
+    '<p>만들던 <b>' + esc(describeSpec(d.spec)) + '</b>는 <b>‘' + esc(nextLabel) + '’</b> 단계에서 잠깐 멈춰 두었어요.</p>' +
+    '<p class="ov-quiet">손님 주문을 받고 다시 돌아와 마저 완성해요.</p>' +
+    '<button class="btn primary big" id="ovCounter">카운터로 가기</button>',
+    'alert'
+  );
+  $('#ovCounter').onclick = () => {
+    hideOverlay();
+    const order = generateOrder(G.diff, 'interrupt');
+    $('#cafeMode').textContent = '돌발 손님 응대';
+    $('#custChip').textContent = '돌발 손님';
+    $('#custFace').textContent = '🧑‍🦱';
+    showScreen('cafe');
+    showBubble(order, 'interrupt');
+  };
+}
+function showInterruptFeedback(order, lines, res) {
+  const d = G.making && G.making.drink;
+  d.pendingAcc = res.acc;
+  playTone('done');
+  showOverlay(
+    '<div class="ov-head">돌발 주문 접수 완료</div>' +
+    '<div class="ov-score">정확히 담은 잔 <b>' + res.exact + '</b> / ' + order.drinks.length + '</div>' +
+    '<p class="ov-quiet">만들던 음료는 <b>‘' + esc(d.recipe[d.step] ? d.recipe[d.step].label : '마지막') + '’</b> 단계에서 그대로 기다리고 있어요.</p>' +
+    '<button class="btn primary big" id="ovBack">만들던 음료로 돌아가기</button>',
+    'return'
+  );
+  $('#ovBack').onclick = () => {
+    hideOverlay();
+    G.stats.resumes++;
+    d.returned = true;
+    d.paused = false;
+    d.resumeAt = performance.now();
+    showScreen('make');
+    renderMake();
+    setCoach('돌아왔어요! ‘' + (d.recipe[d.step] ? d.recipe[d.step].label : '마지막') + '’부터 이어서 만들어 볼까요?');
+  };
+}
+
+/* =========================================================
+   힌트
+   ========================================================= */
+function showHint() {
+  if (POS.locked || POS.hintLeft <= 0) return;
+  POS.hintLeft--;
+  G.stats.hints++;
+  if (POS.mode === 'customer') G.stats.memHints++; else G.stats.intHints++;
+  const hb = $('#btnHint');
+  hb.disabled = true;
+  hb.textContent = '힌트 사용함';
+  showOverlay(
+    '<div class="ov-head">손님이 한 말</div>' +
+    '<p class="hint-text">' + esc(POS.order.text) + '</p>' +
+    '<p class="ov-quiet">힌트는 점수에 조금 반영돼요.</p>' +
+    '<button class="btn ghost big" id="ovHintClose">닫고 포스로 돌아가기</button>',
+    'hint'
+  );
+  const t = setTimeout(() => {
+    if (!overlay.hidden && overlayCard.classList.contains('hint')) hideOverlay();
+  }, 9000);
+  $('#ovHintClose').onclick = () => { clearTimeout(t); hideOverlay(); };
+}
+
+/* =========================================================
+   리포트
+   ========================================================= */
+function areaComment(key, val) {
+  const lines = {
+    memory: [
+      '주문을 거의 그대로 기억했어요. 손님이 깜짝 놀랄 정확함이었어요!',
+      '기억한 주문이 대체로 잘 맞았어요. 온도나 옵션 하나만 더 챙기면 완벽해요.',
+      '주문을 들으면서 메뉴 → 온도 → 옵션 순서로 마음속에 한 번 되뇌어 보면 훨씬 잘 남아요.'
+    ],
+    speed: [
+      '레시피가 손에 붙은 속도였어요. 물 흐르듯 만들었네요!',
+      '제한시간 안에서 안정적으로 만들었어요. 다음엔 첫 단계에서 망설임을 줄여 봐요.',
+      '빠르기보다 순서가 먼저예요. 오늘 충분히 해냈으니 다음 판에서 조금씩 빨라져요.'
+    ],
+    attention: [
+      '돌발 손님을 응대하고 만들던 단계로 척 돌아왔어요. 전환의 달인이네요!',
+      '돌발 주문을 잘 처리했어요. 돌아온 뒤 첫 단계만 한 번 더 확인해 봐요.',
+      '돌발 손님이 와도 만들던 음료는 멈춰 있어요. 돌아와서 몇 번째 단계였는지만 확인하면 돼요.'
+    ]
+  };
+  const idx = val >= 85 ? 0 : (val >= 65 ? 1 : 2);
+  return lines[key][idx];
+}
+function startReport() {
+  G.making = null;
+  const s = G.stats;
+  const memAcc = s.memN ? s.memSum / s.memN : 0;
+  const memory = Math.round(clamp(memAcc * 100 - s.memHints * 7, 5, 100));
+  const avgRatio = s.timeRatios.length ? s.timeRatios.reduce((a, b) => a + b, 0) / s.timeRatios.length : 1;
+  const speed = Math.round(clamp(112 - avgRatio * 70, 20, 100));
+  const resumeRate = s.interrupts ? s.resumeOk / s.interrupts : 1;
+  const attentionBase = s.intAcc.length
+    ? (s.intAcc.reduce((a, b) => a + b, 0) / s.intAcc.length) * 100
+    : 70 + 20 * resumeRate;
+  const attention = Math.round(clamp(attentionBase - s.intHints * 7, 5, 100));
+  const overall = Math.round(memory * 0.4 + speed * 0.3 + attention * 0.3);
+
+  const avgSec = s.secs.length ? s.secs.reduce((a, b) => a + b, 0) / s.secs.length : 0;
+
+  const areas = [
+    { key: 'memory', ico: '🧠', name: '작업기억', val: memory, desc: '주문과 옵션을 기억해 포스에 담기' },
+    { key: 'speed', ico: '⚡', name: '처리속도', val: speed, desc: '제한시간 안에 레시피대로 제조' },
+    { key: 'attention', ico: '🔔', name: '주의력', val: attention, desc: '돌발 주문 응대 후 만들던 잔으로 복귀' }
+  ];
+
+  $('#reportGrid').innerHTML = areas.map(a => {
+    const tier = a.val >= 85 ? '' : (a.val >= 65 ? ' mid' : ' low');
+    return '<div class="score-card' + tier + '">' +
+      '<div class="sc-ico">' + a.ico + '</div>' +
+      '<div class="sc-body">' +
+        '<div class="sc-top"><b>' + a.name + '</b><span class="sc-val">' + a.val + '<small>점</small></span></div>' +
+        '<div class="bar"><div class="bar-fill" style="width:' + a.val + '%"></div></div>' +
+        '<div class="sc-desc">' + a.desc + '</div>' +
+        '<div class="sc-comment">' + areaComment(a.key, a.val) + '</div>' +
+      '</div></div>';
+  }).join('');
+
+  const title = overall >= 85 ? '오늘 카페, 완벽했어요!'
+    : overall >= 70 ? '오늘도 한 판 잘 마쳤어요!'
+    : overall >= 50 ? '끝까지 해냈어요, 그게 제일 중요해요!'
+    : '오늘도 문을 연 것부터 칭찬이에요!';
+  $('#reportTitle').textContent = title;
+  $('#reportSub').textContent = DIFF[G.diff].label + ' 난이도 · 손님 ' + G.customers.length + '명 · ' + s.drinksDone + '잔 제조 · 두뇌 워밍업 기록';
+
+  const chips = [
+    '⏱ 평균 제조 ' + avgSec.toFixed(1) + '초',
+    '🔔 돌발 ' + s.interrupts + '회 중 ' + s.resumeOk + '회 복귀',
+    '☕ ' + s.drinksDone + '잔 완성',
+    '💡 힌트 ' + s.hints + '회'
+  ];
+  if (s.autoFinished) chips.push('🌿 시간 넉넉히 ' + s.autoFinished + '잔');
+  $('#reportSummary').innerHTML = chips.map(c => '<span class="sum-chip">' + esc(c) + '</span>').join('');
+
+  const lowest = areas.slice().sort((a, b) => a.val - b.val)[0];
+  const tips = {
+    memory: '주문을 들을 때 메뉴 → 온도 → 옵션 순서로 마음속에 한 번 되뇌고, 포스에서는 메뉴부터 차례대로 담아 보세요.',
+    speed: '레시피 첫 단계를 미리 보고 손가락을 준비하면 훨씬 빨라져요. 급할수록 한 단계씩 또박또박!',
+    attention: '돌발 손님이 오면 한 번 깊게 숨 쉬고, 돌아와서 지금 몇 번째 단계였는지 먼저 확인해 보세요.'
+  };
+  $('#reportTip').innerHTML = '<b>다음 판을 위한 작은 팁</b>' + esc(tips[lowest.key]);
+  $('#reportSummary').innerHTML += '<span class="sum-chip">오늘의 총점 ' + overall + '점</span>';
+
+  showScreen('report');
+  playTone('win');
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+function buildMenuGrid() {
+  $('#menuGrid').innerHTML = MENUS.map(m =>
+    '<button class="menu-btn" data-menu="' + m.id + '"><span class="mb-emoji">' + m.emoji + '</span><span class="mb-name">' + esc(m.name) + '</span></button>'
+  ).join('');
+}
+function buildIngGrid() {
+  $('#ingGrid').innerHTML = ING_ORDER.map(k =>
+    '<button class="ing-btn" data-ing="' + k + '"><span class="ib-ico">' + ING[k].emoji + '</span><span class="ib-label">' + esc(ING[k].label) + '</span></button>'
+  ).join('');
+}
+function bindEvents() {
+  $$('.diff-btn').forEach(b => {
+    b.addEventListener('click', () => { G.diff = b.dataset.diff; updateDiffUI(); playTone('pop'); });
+  });
+  $('#btnStart').addEventListener('click', () => {
+    ensureAudio();
+    playTone('pop');
+    startRound();
+  });
+  $('#btnHeard').addEventListener('click', () => finishListen());
+  $('#btnSound').addEventListener('click', () => {
+    G.soundOn = !G.soundOn;
+    $('#btnSound').textContent = G.soundOn ? '🔊' : '🔇';
+    $('#btnSound').setAttribute('aria-pressed', G.soundOn ? 'true' : 'false');
+    if (G.soundOn) ensureAudio();
+  });
+  $('#menuGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-menu]');
+    if (b) addMenu(b.dataset.menu);
+  });
+  $('#tempRow').addEventListener('click', e => {
+    const b = e.target.closest('[data-temp]');
+    if (b && !b.disabled) setTemp(b.dataset.temp);
+  });
+  $('#optRow').addEventListener('click', e => {
+    const b = e.target.closest('[data-opt]');
+    if (b) toggleOpt(b.dataset.opt);
+  });
+  $('#ticketList').addEventListener('click', e => {
+    const x = e.target.closest('[data-remove]');
+    if (x) { e.stopPropagation(); removeLine(parseInt(x.dataset.remove, 10)); return; }
+    const row = e.target.closest('[data-line]');
+    if (row) { POS.sel = parseInt(row.dataset.line, 10); renderPos(); }
+  });
+  $('#btnHint').addEventListener('click', showHint);
+  $('#btnSubmit').addEventListener('click', posSubmit);
+  $('#ingGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-ing]');
+    if (b) tapIngredient(b.dataset.ing);
+  });
+  $('#btnAgain').addEventListener('click', () => { playTone('pop'); startRound(); });
+  $('#btnChange').addEventListener('click', () => { playTone('pop'); updateDiffUI(); showScreen('start'); });
+}
+
+/* =========================================================
+   초기화
+   ========================================================= */
+buildMenuGrid();
+buildIngGrid();
+bindEvents();
+updateDiffUI();
+showScreen('start');
+rafId = requestAnimationFrame(loop);
+
+/* 테스트/디버그용 읽기 전용 상태 */
+window.__cafe = {
+  screen: () => G.screen,
+  state: () => G,
+  pos: () => POS,
+  recipe: () => {
+    const m = G.making;
+    if (!m || !m.drink || m.drink.done) return null;
+    const d = m.drink;
+    return {
+      name: describeSpec(d.spec),
+      step: d.step,
+      total: d.recipe.length,
+      recipe: d.recipe.map(s => ({ ing: s.ing, label: s.label })),
+      paused: d.paused,
+      custIdx: m.custIdx,
+      idx: m.idx
+    };
+  },
+  overlay: () => overlay.hidden ? null : overlayCard.innerText.trim().slice(0, 200)
+};
+</script>
+</body>
+</html>
