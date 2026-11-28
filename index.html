@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF3E2">
 <title>오늘도 오픈! 두뇌 카페 · 카페 알바로 인지기능 연습</title>
+<meta name="description" content="카페 알바 한 판으로 작업기억·처리속도·주의력을 가볍게 연습하는 일상 두뇌 워밍업 놀이. 난이도 하·중·상, 회원가입 없이 무료로 바로 플레이할 수 있습니다.">
 <style>
   :root{
     --cream:#FFF7EC; --cream2:#FCEACF; --paper:#FFFDF9;
@@ -254,6 +255,14 @@
   .tip-card b{color:var(--ink);display:block;margin-bottom:2px;font-size:12.5px}
   .report-actions{display:flex;flex-direction:column;gap:8px}
 
+  /* ---------- footer nav (시작 화면 · 리포트 하단) ---------- */
+  .foot-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+  .foot-nav a{font-size:12px;font-weight:800;color:var(--ink2);text-decoration:none;padding:6px 8px;border-radius:9px;white-space:nowrap;line-height:1.3}
+  .foot-nav a:hover{color:var(--caramel3);background:#FFF0DA}
+  .foot-nav a:focus-visible{outline:3px solid rgba(201,138,75,.55);outline-offset:1px}
+  .foot-nav .sep{color:var(--ink3);font-size:12px;line-height:1}
+  .foot-note{font-size:11px;color:var(--ink3);text-align:center;line-height:1.6;margin-top:4px}
+
   /* ---------- overlay / toast ---------- */
   .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(59,42,32,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   .overlay[hidden]{display:none}
@@ -407,6 +416,17 @@
         </details>
 
         <p class="tiny">아이폰 '파일' 앱 미리보기에서는 게임이 실행되지 않아요. Safari로 열어 주세요. 마음이 많이 힘든 날에는 정신건강상담전화 1577-0199, 자살예방상담 109로 연락해 주세요.</p>
+
+        <!-- 광고 슬롯: 시작 화면 하단 — 광고 스크립트를 이 자리에 넣으세요. 방문자에게 빈 박스가 보이지 않도록 지금은 주석으로만 자리를 비워 둡니다. -->
+
+        <nav class="foot-nav" aria-label="사이트 안내">
+          <a href="https://gguumi-sk.github.io/cafe-game/guide.html">훈련 가이드</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://gguumi-sk.github.io/cafe-game/about.html">서비스 소개 및 문의</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://gguumi-sk.github.io/cafe-game/privacy.html">개인정보처리방침</a>
+        </nav>
+        <p class="foot-note">두뇌 카페 · 일상 두뇌 워밍업 놀이</p>
       </div>
     </section>
 
@@ -506,6 +526,17 @@
           <button id="btnChange" class="btn ghost big">난이도 바꾸기</button>
         </div>
         <p class="safety">점수는 연습 기록일 뿐, 실력이나 건강을 판정하지 않아요. 오늘의 컨디션과 함께 가볍게 봐 주세요.</p>
+
+        <!-- 광고 슬롯: 결과 리포트 하단 — 광고 스크립트를 이 자리에 넣으세요. 방문자에게 빈 박스가 보이지 않도록 지금은 주석으로만 자리를 비워 둡니다. -->
+
+        <nav class="foot-nav" aria-label="사이트 안내">
+          <a href="https://gguumi-sk.github.io/cafe-game/guide.html">훈련 가이드</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://gguumi-sk.github.io/cafe-game/about.html">서비스 소개 및 문의</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://gguumi-sk.github.io/cafe-game/privacy.html">개인정보처리방침</a>
+        </nav>
+        <p class="foot-note">두뇌 카페 · 일상 두뇌 워밍업 놀이</p>
       </div>
     </section>
   </main>
