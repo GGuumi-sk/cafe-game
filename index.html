@@ -94,7 +94,17 @@
   .area-card:nth-child(2) .ac-ico{background:#EAF6EE}
   .area-card:nth-child(3) .ac-ico{background:#FDECE5}
   .area-card b{display:block;font-size:14.5px;letter-spacing:-.01em}
-  .area-card p{color:var(--ink2);font-size:12.5px;margin-top:1px;line-height:1.45}
+  .area-card p{color:var(--ink2);font-size:12.5px;margin-top:2px;line-height:1.5;word-break:keep-all}
+  .area-card p b{color:var(--caramel3);font-weight:800}
+  .reco-box{background:linear-gradient(180deg,#FFF8EC,#FFFDF9);border:1px solid var(--line);border-radius:18px;padding:14px 14px 13px;box-shadow:var(--shadow-s);text-align:left}
+  .reco-box h2{font-size:14.5px;letter-spacing:-.02em;color:var(--ink);margin:0 0 9px}
+  .reco-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .reco-list li{display:flex;align-items:flex-start;gap:9px;background:#FFFDF9;border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+  .reco-list .r-ico{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border-radius:9px;background:#FFF1DE;font-size:14px}
+  .reco-list li:nth-child(2) .r-ico{background:#EAF6EE}
+  .reco-list li:nth-child(3) .r-ico{background:#FDECE5}
+  .reco-list b{display:block;font-size:13px;color:var(--ink);line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+  .reco-list p{font-size:11.5px;color:var(--ink2);line-height:1.55;margin:2px 0 0;word-break:keep-all}
   .diff-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--shadow-s)}
   .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
   .sec-title>span:first-child{font-weight:900;font-size:14.5px}
@@ -483,15 +493,15 @@
         <div class="area-cards">
           <div class="area-card">
             <span class="ac-ico">🧠</span>
-            <div><b>작업기억</b><p>손님이 말한 주문과 옵션을 기억해 포스에 담기</p></div>
+            <div><b>작업기억</b><p>주문과 옵션을 기억해 포스에 담으며 <b>작업기억을 훈련</b>할 수 있어요</p></div>
           </div>
           <div class="area-card">
             <span class="ac-ico">⚡</span>
-            <div><b>처리속도</b><p>레시피를 보며 제한시간 안에 음료 완성하기</p></div>
+            <div><b>처리속도</b><p>레시피를 보며 제한시간 안에 음료를 만들며 <b>처리속도를 훈련</b>할 수 있어요</p></div>
           </div>
           <div class="area-card">
             <span class="ac-ico">🔔</span>
-            <div><b>주의력</b><p>제조 중 돌발 주문 응대 후 만들던 잔으로 복귀</p></div>
+            <div><b>주의력</b><p>돌발 주문을 응대한 뒤 만들던 잔으로 돌아오며 <b>주의력을 훈련</b>할 수 있어요</p></div>
           </div>
         </div>
 
@@ -507,6 +517,24 @@
         <button id="btnStart" class="btn primary big">카페 오픈하기</button>
 
         <p class="safety">이 게임은 병원 검사나 전문가 상담을 대신하지 않는 <b>일상 두뇌 워밍업 놀이</b>예요. 점수는 오늘의 컨디션을 보는 참고로만 가볍게 봐 주세요. 출근 기록은 이 브라우저에만 저장돼요.</p>
+
+        <section class="reco-box" aria-labelledby="recoTitle">
+          <h2 id="recoTitle">이런 분께 잘 맞아요</h2>
+          <ul class="reco-list">
+            <li>
+              <span class="r-ico" aria-hidden="true">☕</span>
+              <div><b>카페 알바를 경험해 보고 싶은 사람</b><p>주문 받고 음료 만드는 하루를 2~4분에 미리 겪어 볼 수 있어요.</p></div>
+            </li>
+            <li>
+              <span class="r-ico" aria-hidden="true">🌅</span>
+              <div><b>근무 전 머리를 깨우고 싶은 사람</b><p>출근 전 짧은 한 판으로 손끝과 머리를 미리 깨워 두세요.</p></div>
+            </li>
+            <li>
+              <span class="r-ico" aria-hidden="true">🌱</span>
+              <div><b>인지기능 저하를 극복하고 싶은 사람</b><p>기억하고 집중하는 연습을 매일 조금씩 이어 갈 수 있어요.</p></div>
+            </li>
+          </ul>
+        </section>
 
         <details class="tips">
           <summary>처음이신가요? 30초 안내</summary>
