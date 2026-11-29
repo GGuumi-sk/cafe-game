@@ -104,6 +104,17 @@
   .diff-btn span{font-size:11px;color:var(--ink2);line-height:1.3;text-align:center}
   .diff-btn.is-on{background:linear-gradient(180deg,#FFF3E2,#FCE7CB);border-color:var(--caramel);box-shadow:0 6px 14px rgba(201,138,75,.22)}
   .diff-btn.is-on b{color:var(--caramel2)}
+
+  /* ---------- 30초 맛보기 (빠른 시작) ---------- */
+  .taste-box{display:flex;flex-direction:column;gap:5px}
+  .btn.taste{width:100%;justify-content:flex-start;gap:11px;padding:13px 15px;border-radius:16px;
+    background:linear-gradient(180deg,#5C9374,#3F7358);color:#fff;box-shadow:0 9px 20px rgba(63,115,88,.26)}
+  .btn.taste:hover{background:linear-gradient(180deg,#639C7B,#447C5E)}
+  .btn.taste .taste-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px}
+  .btn.taste .taste-txt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left;line-height:1.25}
+  .btn.taste .taste-txt b{font-size:15.5px;font-weight:900;letter-spacing:-.01em}
+  .btn.taste .taste-txt small{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.9)}
+  .taste-sub{font-size:11px;color:var(--ink3);text-align:center;line-height:1.5}
   .safety{color:var(--ink2);font-size:12px;line-height:1.65;text-align:center;background:rgba(255,255,255,.55);border:1px dashed var(--line2);border-radius:14px;padding:10px 12px}
   .safety b{color:var(--ink)}
   details.tips{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:2px 13px}
@@ -113,6 +124,23 @@
   details.tips[open] summary::after{content:"－"}
   details.tips ol{margin:0 0 12px;padding-left:18px;color:var(--ink2);font-size:12.5px;line-height:1.75}
   details.tips li b{color:var(--ink)}
+
+  /* ---------- 오늘의 카페 (출근 현황 · 오늘의 미션) ---------- */
+  .today-card{background:linear-gradient(180deg,#FFF8EC,#FDEFD9);border:1px solid var(--line2);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:10px;word-break:keep-all}
+  .tc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tc-info{min-width:0;flex:1 1 auto}
+  .tc-date{display:inline-block;font-size:11px;font-weight:900;color:var(--caramel2);background:#FFF1DE;border:1px solid #F2D9B7;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .tc-streak{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;color:var(--caramel3);margin-top:5px;line-height:1.3}
+  .tc-sub{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.5}
+  .tc-flame{flex:0 0 auto;width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:21px;box-shadow:var(--shadow-s)}
+  .tc-mission{border-top:1px dashed var(--line2);padding-top:9px}
+  .tm-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tm-tag{font-size:10px;font-weight:900;color:var(--mint3);background:#EAF6EE;border:1px solid #CFE8D8;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .tm-name{font-size:13.5px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+  .tm-goal{font-size:12.5px;color:var(--ink);margin-top:5px;font-weight:800;line-height:1.5}
+  .tm-greet{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.55}
+  .tm-done{display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:var(--mint2);border-radius:999px;padding:3px 9px;margin-top:6px}
+  .tm-done[hidden]{display:none}
 
   /* ---------- cafe screen ---------- */
   #screen-cafe{position:relative}
@@ -276,6 +304,16 @@
   @keyframes fedIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .share-manual{width:100%;margin:0;border:1px solid var(--line2);border-radius:13px;background:#fff;padding:10px 11px;font:inherit;font-size:12.5px;line-height:1.6;color:var(--ink2);resize:none}
   .share-manual[hidden]{display:none}
+  .report-compare{background:#F2F8F4;border:1px solid #CFE8D8;border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;gap:7px;word-break:keep-all}
+  .cmp-badges{display:flex;flex-wrap:wrap;gap:5px}
+  .cmp-chip{font-size:11px;font-weight:900;color:var(--mint3);background:#fff;border:1px solid #CFE8D8;border-radius:999px;padding:4px 9px;line-height:1.35;white-space:nowrap}
+  .cmp-chip.warm{color:var(--caramel3);background:#FFF8EC;border-color:#F2D9B7}
+  .cmp-line{font-size:12.5px;line-height:1.65;color:var(--ink2);font-weight:700}
+  .cmp-line b{color:var(--ink);font-weight:900}
+  .cmp-next{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+  .cmp-next[hidden]{display:none}
+  .btn.next-taste{width:100%;padding:12px 14px;border-radius:14px;font-size:14.5px;background:linear-gradient(180deg,#D89A5B,#B0722F);color:#fff;box-shadow:0 8px 18px rgba(176,114,47,.26)}
+  .cmp-next small{font-size:11px;color:var(--ink3);text-align:center;line-height:1.5}
 
   /* ---------- footer nav (시작 화면 · 리포트 하단) ---------- */
   .foot-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
@@ -414,6 +452,34 @@
           <p class="lead">카페 알바 하루, 한 판이면 충분해요.<br><b>작업기억 · 처리속도 · 주의력</b>을 가볍게 깨워 보세요.<br>손님 주문 외우고, 돌발 손님까지 넘길 수 있을까요?</p>
         </div>
 
+        <div class="today-card" id="todayCard" aria-live="polite">
+          <div class="tc-top">
+            <div class="tc-info">
+              <span class="tc-date" id="todayDate">오늘</span>
+              <b class="tc-streak" id="todayStreak">첫 출근을 시작해 보세요!</b>
+              <span class="tc-sub" id="todayBest">기록은 이 브라우저에만 저장돼요</span>
+            </div>
+            <div class="tc-flame" id="todayFlame" aria-hidden="true">☕</div>
+          </div>
+          <div class="tc-mission">
+            <div class="tm-top">
+              <span class="tm-tag">오늘의 카페</span>
+              <b class="tm-name" id="missionName">오늘의 미션</b>
+            </div>
+            <p class="tm-goal" id="missionGoal">한 판 총점 70점 이상</p>
+            <p class="tm-greet" id="missionGreet">오늘도 문을 열어 볼까요?</p>
+            <span class="tm-done" id="missionDone" hidden>🏅 오늘의 미션 달성!</span>
+          </div>
+        </div>
+
+        <div class="taste-box">
+          <button id="btnTaste" class="btn taste" type="button">
+            <span class="taste-ico" aria-hidden="true">⚡</span>
+            <span class="taste-txt"><b>30초 컷 맛보기</b><small>설명 없이 한 잔만 만들고 가기 · 점수도 남겨 드려요</small></span>
+          </button>
+          <p class="taste-sub">처음이라면 여기서 바로 감을 잡아 보세요.</p>
+        </div>
+
         <div class="area-cards">
           <div class="area-card">
             <span class="ac-ico">🧠</span>
@@ -440,7 +506,7 @@
 
         <button id="btnStart" class="btn primary big">카페 오픈하기</button>
 
-        <p class="safety">이 게임은 병원 검사나 전문가 상담을 대신하지 않는 <b>일상 두뇌 워밍업 놀이</b>예요. 점수는 오늘의 컨디션을 보는 참고로만 가볍게 봐 주세요.</p>
+        <p class="safety">이 게임은 병원 검사나 전문가 상담을 대신하지 않는 <b>일상 두뇌 워밍업 놀이</b>예요. 점수는 오늘의 컨디션을 보는 참고로만 가볍게 봐 주세요. 출근 기록은 이 브라우저에만 저장돼요.</p>
 
         <details class="tips">
           <summary>처음이신가요? 30초 안내</summary>
@@ -473,7 +539,7 @@
             <li><b>끊겼다 돌아오기</b> 중간에 불려 가도 원래 일로 돌아오는 법 <a href="https://gguumi-sk.github.io/cafe-game/article-focus.html">읽기 →</a></li>
             <li><b>다시 시작하는 루틴</b> 잠시 쉬었다가 일상을 다시 세우는 작은 루틴 <a href="https://gguumi-sk.github.io/cafe-game/article-cafe-day.html">읽기 →</a></li>
           </ul>
-          <p class="intro-note">이 게임은 병원 진료나 전문가 상담을 대체하지 않는 <b>일상 놀이</b>이며, 질병을 진단하거나 치료하는 의료기기가 아닙니다. 점수와 기록은 저장하지 않습니다.</p>
+          <p class="intro-note">이 게임은 병원 진료나 전문가 상담을 대체하지 않는 <b>일상 놀이</b>이며, 점수를 건강 상태와 연결해 해석하지 않습니다. 연속 출근·최고 점수 같은 기록은 <b>이 브라우저에만</b> 저장되고 서버로 보내지 않으며, 브라우저 설정에서 언제든 지울 수 있습니다.</p>
         </section>
 
         <nav class="foot-nav" aria-label="사이트 안내">
@@ -574,6 +640,14 @@
           <div class="stamp">☕</div>
           <h1 id="reportTitle">오늘의 근무 마무리</h1>
           <p id="reportSub"></p>
+        </div>
+        <div class="report-compare" id="reportCompare">
+          <div class="cmp-badges" id="cmpBadges"></div>
+          <p class="cmp-line" id="cmpLine"></p>
+          <div class="cmp-next" id="cmpNext" hidden>
+            <button id="btnTasteNext" class="btn next-taste" type="button">'하' 난이도로 본격 출근하기 →</button>
+            <small>본 난이도는 손님 2명 · 돌발 손님까지 있어요</small>
+          </div>
         </div>
         <div class="report-grid" id="reportGrid"></div>
         <div class="summary" id="reportSummary"></div>
@@ -688,6 +762,12 @@ const DIFF = {
     displayBase: 3600, displayPerLine: 1500, makeBase: 4500, makePerStep: 2400,
     interrupts: 3, intDrinks: [2, 2], intCustoms: [2, 3],
     desc: '음료 3~4잔 · 복잡한 커스텀 · 잦은 돌발 3회'
+  },
+  taste: {
+    key: 'taste', label: '맛보기', customers: 1, drinks: [1, 1], customs: [0, 0],
+    displayBase: 5200, displayPerLine: 1600, makeBase: 8000, makePerStep: 4200,
+    interrupts: 0, intDrinks: [0, 0], intCustoms: [0, 0],
+    desc: '음료 1잔 · 옵션 없음 · 돌발 없음 · 약 30초'
   }
 };
 
@@ -956,6 +1036,160 @@ function coachNotes(actual, submitted) {
 }
 
 /* =========================================================
+   출근 기록 · 오늘의 미션 (브라우저 localStorage에만 저장)
+   ========================================================= */
+const STORE_KEY = 'braincafe_shift_v1';
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+const MAX_DAYS = 400;
+
+function kstToday() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const get = k => (parts.find(p => p.type === k) || {}).value || '';
+    const ymd = get('year') + '-' + get('month') + '-' + get('day');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd;
+  } catch (e) { /* Intl을 못 쓰는 브라우저는 아래 계산으로 */ }
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+function ymdShift(ymd, n) {
+  const p = ymd.split('-').map(Number);
+  const d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+function ymdWeekday(ymd) {
+  const p = ymd.split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+}
+function ymdLabel(ymd) {
+  const p = ymd.split('-').map(Number);
+  return p[1] + '월 ' + p[2] + '일 (' + WEEKDAYS[ymdWeekday(ymd)] + ')';
+}
+function ymdShort(ymd) {
+  const p = ymd.split('-').map(Number);
+  return p[1] + '/' + p[2];
+}
+
+const MISSIONS = [
+  { wd: 1, name: '모닝 러시 데이', emoji: '☀️', goal: '한 판 총점 70점 이상',
+    greet: '월요일 아침, 커피 향으로 하루를 열어 볼까요?',
+    check: r => r.overall >= 70 },
+  { wd: 2, name: '디카페인 데이', emoji: '🌿', goal: '돌발 손님 모두 응대하고 하던 잔으로 복귀',
+    greet: '오늘은 마음 편하게, 느긋한 하루예요.',
+    check: r => r.interrupts === 0 || r.resumeOk >= r.interrupts },
+  { wd: 3, name: '라떼 아트 데이', emoji: '🎨', goal: '작업기억(정확도) 85점 이상',
+    greet: '손님 말을 한 글자도 놓치지 않는 날!',
+    check: r => r.memory >= 85 },
+  { wd: 4, name: '단골 손님 데이', emoji: '💛', goal: '힌트 없이 한 판 완주',
+    greet: '익숙한 얼굴이 왔어요. 오늘은 힌트 없이 가 볼까요?',
+    check: r => r.hints === 0 },
+  { wd: 5, name: '불금 피크 타임', emoji: '🔥', goal: '한 판 총점 75점 이상',
+    greet: '금요일 저녁, 주문이 몰려와도 침착하게!',
+    check: r => r.overall >= 75 },
+  { wd: 6, name: '주말 브런치 데이', emoji: '🥐', goal: '처리속도 65점 이상',
+    greet: '주말은 천천히, 그래도 손은 가볍게.',
+    check: r => r.speed >= 65 },
+  { wd: 0, name: '한 주 마무리 데이', emoji: '🌙', goal: '세 영역 모두 60점 이상',
+    greet: '한 주를 마무리하며 균형 있게 한 판!',
+    check: r => r.memory >= 60 && r.speed >= 60 && r.attention >= 60 }
+];
+function missionFor(ymd) { return MISSIONS[(ymdWeekday(ymd) + 6) % 7] || MISSIONS[0]; }
+
+function emptyRecord() {
+  return { days: [], last: null, lastTaste: null, best: {}, missions: {}, plays: 0, lastYmd: '' };
+}
+function loadRecord() {
+  const base = emptyRecord();
+  try {
+    const raw = window.localStorage.getItem(STORE_KEY);
+    if (!raw) return base;
+    const o = JSON.parse(raw);
+    if (!o || typeof o !== 'object') return base;
+    return {
+      days: Array.isArray(o.days) ? o.days.filter(x => typeof x === 'string').slice(-MAX_DAYS) : [],
+      last: (o.last && typeof o.last === 'object') ? o.last : null,
+      lastTaste: (o.lastTaste && typeof o.lastTaste === 'object') ? o.lastTaste : null,
+      best: (o.best && typeof o.best === 'object') ? o.best : {},
+      missions: (o.missions && typeof o.missions === 'object') ? o.missions : {},
+      plays: Number(o.plays) || 0,
+      lastYmd: typeof o.lastYmd === 'string' ? o.lastYmd : ''
+    };
+  } catch (e) { return base; }
+}
+function saveRecord(rec) {
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(rec)); return true; }
+  catch (e) { return false; }
+}
+function calcStreak(days, today) {
+  const set = new Set(days);
+  let cur = set.has(today) ? today : ymdShift(today, -1);
+  if (!set.has(cur)) return 0;
+  let n = 0;
+  while (set.has(cur) && n < MAX_DAYS) { n++; cur = ymdShift(cur, -1); }
+  return n;
+}
+function markShiftDay() {
+  const today = kstToday();
+  const rec = loadRecord();
+  if (rec.days.indexOf(today) === -1) {
+    rec.days.push(today);
+    if (rec.days.length > MAX_DAYS) rec.days = rec.days.slice(-MAX_DAYS);
+    rec.lastYmd = today;
+    saveRecord(rec);
+  }
+}
+/* 분석 이벤트 — gtag가 없거나 막혀도 게임은 그대로 진행 */
+function trackEvent(name, params) {
+  try {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  } catch (e) { /* 분석 전송 실패는 무시 */ }
+}
+function eventParams(extra) {
+  const p = { difficulty: G.diff, difficulty_label: DIFF[G.diff].label };
+  if (extra) Object.keys(extra).forEach(k => { p[k] = extra[k]; });
+  return p;
+}
+
+/* 시작 화면의 출근 현황 · 오늘의 미션 */
+function renderStartStatus() {
+  const today = kstToday();
+  const rec = loadRecord();
+  const mission = missionFor(today);
+  const streak = calcStreak(rec.days, today);
+  const doneToday = !!rec.missions[today];
+  const best = Number(rec.best[G.diff]) || 0;
+
+  if ($('#todayDate')) $('#todayDate').textContent = ymdLabel(today);
+  if ($('#todayStreak')) {
+    $('#todayStreak').textContent = streak >= 1
+      ? '🔥 ' + streak + '일 연속 출근'
+      : (rec.days.length ? '오늘 다시 출근해 볼까요?' : '첫 출근을 시작해 보세요!');
+  }
+  if ($('#todayFlame')) $('#todayFlame').textContent = streak >= 2 ? '🔥' : '☕';
+  if ($('#todayBest')) {
+    let sub;
+    if (best > 0) {
+      sub = DIFF[G.diff].label + ' 난이도 최고 ' + best + '점';
+      if (doneToday) sub += ' · 내일 또 만나요!';
+      else if (streak >= 1) sub += ' · 오늘 한 판 더?';
+    } else if (Number(rec.best.taste) > 0) {
+      sub = '맛보기 최고 ' + rec.best.taste + '점 · 이제 본 난이도에 도전!';
+    } else if (rec.days.length) {
+      sub = '이 난이도 기록은 아직 없어요';
+    } else {
+      sub = '기록은 이 브라우저에만 저장돼요';
+    }
+    $('#todayBest').textContent = sub;
+  }
+  if ($('#missionName')) $('#missionName').textContent = mission.emoji + ' ' + mission.name;
+  if ($('#missionGoal')) $('#missionGoal').textContent = mission.goal;
+  if ($('#missionGreet')) $('#missionGreet').textContent = mission.greet;
+  if ($('#missionDone')) $('#missionDone').hidden = !doneToday;
+}
+
+/* =========================================================
    시작 화면
    ========================================================= */
 function updateDiffUI() {
@@ -965,6 +1199,7 @@ function updateDiffUI() {
     b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
   $('#diffHint').textContent = DIFF[G.diff].desc;
+  renderStartStatus();
 }
 
 /* =========================================================
@@ -980,6 +1215,8 @@ function startRound() {
   G.custIdx = 0;
   G.making = null;
   G.bubble = null;
+  markShiftDay();
+  trackEvent('game_start', eventParams({ mode: G.diff === 'taste' ? 'taste' : 'full' }));
   G.customers = Array.from({ length: DIFF[G.diff].customers }, () => ({
     order: generateOrder(G.diff, 'customer'),
     accepted: null
@@ -1555,6 +1792,24 @@ function startReport() {
   const overall = Math.round(memory * 0.4 + speed * 0.3 + attention * 0.3);
 
   const avgSec = s.secs.length ? s.secs.reduce((a, b) => a + b, 0) / s.secs.length : 0;
+  const tasteMode = G.diff === 'taste';
+  const today = kstToday();
+  const mission = missionFor(today);
+  const missionCleared = !tasteMode && mission.check({
+    overall: overall, memory: memory, speed: speed, attention: attention,
+    interrupts: s.interrupts, resumeOk: s.resumeOk, hints: s.hints
+  });
+
+  /* ---- 출근 기록 · 이전 기록 비교 ---- */
+  const rec = loadRecord();
+  if (rec.days.indexOf(today) === -1) {
+    rec.days.push(today);
+    if (rec.days.length > MAX_DAYS) rec.days = rec.days.slice(-MAX_DAYS);
+  }
+  const prev = tasteMode ? rec.lastTaste : rec.last;
+  const prevBest = Number(rec.best[G.diff]) || 0;
+  const isBest = overall > prevBest;
+  const streak = calcStreak(rec.days, today);
 
   const areas = [
     { key: 'memory', ico: '🧠', name: '작업기억', val: memory, desc: '주문과 옵션을 기억해 포스에 담기' },
@@ -1574,12 +1829,15 @@ function startReport() {
       '</div></div>';
   }).join('');
 
-  const title = overall >= 85 ? '오늘 카페, 완벽했어요!'
-    : overall >= 70 ? '오늘도 한 판 잘 마쳤어요!'
-    : overall >= 50 ? '끝까지 해냈어요, 그게 제일 중요해요!'
-    : '오늘도 문을 연 것부터 칭찬이에요!';
+  const title = tasteMode
+    ? (overall >= 70 ? '몸풀기 끝! 감을 잡으셨어요' : '맛보기 한 판, 여기까지 왔어요')
+    : (overall >= 85 ? '오늘 카페, 완벽했어요!'
+      : overall >= 70 ? '오늘도 한 판 잘 마쳤어요!'
+      : overall >= 50 ? '끝까지 해냈어요, 그게 제일 중요해요!'
+      : '오늘도 문을 연 것부터 칭찬이에요!');
   $('#reportTitle').textContent = title;
-  $('#reportSub').textContent = DIFF[G.diff].label + ' 난이도 · 손님 ' + G.customers.length + '명 · ' + s.drinksDone + '잔 제조 · 두뇌 워밍업 기록';
+  $('#reportSub').textContent = (tasteMode ? '⚡ 30초 맛보기' : DIFF[G.diff].label + ' 난이도') +
+    ' · 손님 ' + G.customers.length + '명 · ' + s.drinksDone + '잔 제조 · 두뇌 워밍업 기록';
 
   const chips = [
     '⏱ 평균 제조 ' + avgSec.toFixed(1) + '초',
@@ -1587,6 +1845,10 @@ function startReport() {
     '☕ ' + s.drinksDone + '잔 완성',
     '💡 힌트 ' + s.hints + '회'
   ];
+  if (tasteMode) {
+    chips.length = 0;
+    chips.push('⚡ 30초 코스', '⏱ 평균 제조 ' + avgSec.toFixed(1) + '초', '☕ ' + s.drinksDone + '잔 완성');
+  }
   if (s.autoFinished) chips.push('🌿 시간 넉넉히 ' + s.autoFinished + '잔');
   $('#reportSummary').innerHTML = chips.map(c => '<span class="sum-chip">' + esc(c) + '</span>').join('');
 
@@ -1596,15 +1858,77 @@ function startReport() {
     speed: '레시피 첫 단계를 미리 보고 손가락을 준비하면 훨씬 빨라져요. 급할수록 한 단계씩 또박또박!',
     attention: '돌발 손님이 오면 한 번 깊게 숨 쉬고, 돌아와서 지금 몇 번째 단계였는지 먼저 확인해 보세요.'
   };
-  $('#reportTip').innerHTML = '<b>다음 판을 위한 작은 팁</b>' + esc(tips[lowest.key]);
+  $('#reportTip').innerHTML = '<b>다음 판을 위한 작은 팁</b>' + esc(tasteMode
+    ? '맛보기는 한 잔만 만드는 짧은 코스예요. 본 난이도에서는 주문이 여러 잔으로 늘어나니, 메뉴 → 온도 → 옵션 순서로 기억해 보세요.'
+    : tips[lowest.key]);
   $('#reportSummary').innerHTML += '<span class="sum-chip">오늘의 총점 ' + overall + '점</span>';
 
-  G.shareText = [
-    '☕ 오늘도 오픈! 두뇌 카페 (난이도: ' + DIFF[G.diff].label + ')',
-    '작업기억 ' + memory + '점 · 처리속도 ' + speed + '점 · 주의력 ' + attention + '점 (총점 ' + overall + '점)',
-    '카페 주문 기억하고 돌발 손님까지 실수 없이 넘길 수 있을까요?',
-    'https://gguumi-sk.github.io/cafe-game/'
-  ].join('\n');
+  /* ---- 미션 · 연속 출근 · 이전 기록 비교 표시 ---- */
+  const badges = [];
+  if (tasteMode) badges.push('<span class="cmp-chip">⚡ 30초 맛보기 완주</span>');
+  else if (missionCleared) badges.push('<span class="cmp-chip">🏅 오늘의 미션 달성!</span>');
+  else badges.push('<span class="cmp-chip warm">🎯 ' + esc(mission.name) + ' · 한 판 더 도전!</span>');
+  if (streak >= 2) badges.push('<span class="cmp-chip">🔥 ' + streak + '일 연속 출근</span>');
+  if (isBest && !tasteMode) badges.push('<span class="cmp-chip">⭐ ' + esc(DIFF[G.diff].label) + ' 난이도 최고 기록!</span>');
+  $('#cmpBadges').innerHTML = badges.join('');
+
+  let cmpLine = '';
+  if (!prev || typeof prev.score !== 'number') {
+    cmpLine = tasteMode
+      ? '<b>맛보기 기록이 저장됐어요!</b>'
+      : '<b>첫 기록이 저장되었어요!</b> 내일 다시 오면 오늘 기록과 비교해 드려요.';
+  } else {
+    const when = prev.ymd === today ? '아까 그 판보다'
+      : (prev.ymd === ymdShift(today, -1) ? '어제보다'
+        : (prev.ymd ? ymdShort(prev.ymd) + ' 기록보다' : '지난번보다'));
+    const parts = [];
+    const ds = overall - prev.score;
+    parts.push(ds === 0 ? '점수는 그대로' : '점수 ' + (ds > 0 ? '+' : '−') + Math.abs(ds) + '점');
+    const prevSec = Number(prev.avgSec) || 0;
+    const dsec = Math.round((prevSec - avgSec) * 10) / 10;
+    if (Math.abs(dsec) >= 0.1) parts.push('평균 속도 ' + Math.abs(dsec).toFixed(1) + '초 ' + (dsec > 0 ? '빨라졌어요' : '느려졌어요'));
+    else parts.push('평균 속도는 비슷해요');
+    const dacc = memory - (Number(prev.acc) || 0);
+    if (Math.abs(dacc) >= 3) parts.push('정확도 ' + (dacc > 0 ? '+' : '−') + Math.abs(dacc) + '점');
+    cmpLine = '<b>' + when + '</b> ' + parts.join(' · ') + '!';
+  }
+  if (tasteMode) {
+    cmpLine += ' <span class="muted">맛보기는 짧은 코스라 점수가 높게 나와요. 본 난이도에서 진짜 기록을 확인해 보세요.</span>';
+  }
+  $('#cmpLine').innerHTML = cmpLine;
+  $('#cmpNext').hidden = !tasteMode;
+  $('#btnAgain').textContent = tasteMode ? '⚡ 맛보기 한 번 더' : '같은 난이도로 다시 도전';
+  $('#btnChange').textContent = tasteMode ? '난이도 골라서 본격 출근' : '난이도 바꾸기';
+
+  /* ---- 기록 저장 (이 브라우저 안에서만) ---- */
+  const round = {
+    ymd: today, diff: G.diff, score: overall,
+    acc: memory, speed: speed, avgSec: Math.round(avgSec * 10) / 10
+  };
+  if (tasteMode) rec.lastTaste = round; else rec.last = round;
+  if (isBest) rec.best[G.diff] = overall;
+  if (missionCleared) rec.missions[today] = true;
+  rec.plays = (Number(rec.plays) || 0) + 1;
+  rec.lastYmd = today;
+  const mk = Object.keys(rec.missions).sort();
+  if (mk.length > 60) mk.slice(0, mk.length - 60).forEach(k => { delete rec.missions[k]; });
+  saveRecord(rec);
+  G.lastScore = overall;
+  trackEvent('game_complete', eventParams({
+    score: overall,
+    mission_cleared: missionCleared ? 'yes' : 'no',
+    mode: tasteMode ? 'taste' : 'full'
+  }));
+
+  const shareBits = [
+    '☕ 오늘도 오픈! 두뇌 카페 (' + (tasteMode ? '30초 맛보기' : '난이도: ' + DIFF[G.diff].label) + ')',
+    '작업기억 ' + memory + '점 · 처리속도 ' + speed + '점 · 주의력 ' + attention + '점 (총점 ' + overall + '점)'
+  ];
+  if (streak >= 2) shareBits.push('🔥 ' + streak + '일 연속 출근 중');
+  if (tasteMode) shareBits.push('⚡ 30초 맛보기 완주! 나는 ' + overall + '점 나왔어요');
+  else shareBits.push(missionCleared ? '🏅 오늘의 미션 달성! (' + mission.name + ')' : '🎯 오늘의 미션: ' + mission.name);
+  shareBits.push('내 기록 넘길 수 있어요? 👉 https://gguumi-sk.github.io/cafe-game/');
+  G.shareText = shareBits.join('\n');
   $('#shareFeedback').hidden = true;
   $('#shareFeedback').classList.remove('warn');
   $('#shareFeedback').textContent = '';
@@ -1659,6 +1983,7 @@ function onShareScore() {
   playTone('pop');
   const text = G.shareText || '';
   if (!text) return;
+  trackEvent('share_score', eventParams({ score: G.lastScore || 0 }));
   // 1) 클립보드 복사를 먼저 시작 (제스처 안에서 호출) — 테스트와 붙여넣기 모두 보장
   const copyPromise = copyScoreText(text);
   // 2) 공유 시트가 있으면 바로 연다 (제스처 유지)
@@ -1694,6 +2019,19 @@ function bindEvents() {
     playTone('pop');
     startRound();
   });
+  // ⚡ 30초 맛보기 — 설명 없이 바로 한 잔
+  $('#btnTaste').addEventListener('click', () => {
+    ensureAudio();
+    playTone('pop');
+    G.diff = 'taste';
+    startRound();
+  });
+  $('#btnTasteNext').addEventListener('click', () => {
+    playTone('pop');
+    G.diff = 'easy';
+    updateDiffUI();
+    startRound();
+  });
   $('#btnHeard').addEventListener('click', () => finishListen());
   $('#btnSound').addEventListener('click', () => {
     G.soundOn = !G.soundOn;
@@ -1726,7 +2064,12 @@ function bindEvents() {
     if (b) tapIngredient(b.dataset.ing);
   });
   $('#btnAgain').addEventListener('click', () => { playTone('pop'); startRound(); });
-  $('#btnChange').addEventListener('click', () => { playTone('pop'); updateDiffUI(); showScreen('start'); });
+  $('#btnChange').addEventListener('click', () => {
+    playTone('pop');
+    if (G.diff === 'taste') G.diff = 'easy';
+    updateDiffUI();
+    showScreen('start');
+  });
   $('#btnShare').addEventListener('click', onShareScore);
 }
 
@@ -1760,6 +2103,9 @@ window.__cafe = {
     };
   },
   overlay: () => overlay.hidden ? null : overlayCard.innerText.trim().slice(0, 200),
+  record: () => loadRecord(),
+  mission: () => ({ date: kstToday(), name: missionFor(kstToday()).name }),
+  streak: () => calcStreak(loadRecord().days, kstToday()),
   share: () => ({
     text: G.shareText || '',
     feedback: $('#shareFeedback') && !$('#shareFeedback').hidden ? $('#shareFeedback').textContent : '',
