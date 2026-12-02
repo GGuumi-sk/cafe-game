@@ -534,6 +534,15 @@
     .greet-banner:not([hidden]) ~ .make-stage{min-height:60px;max-height:80px;padding:4px 8px}
     .greet-banner:not([hidden]) ~ .make-stage .cup{width:40px;height:52px}
     .greet-banner:not([hidden]) ~ .make-stage .coach{min-height:32px;font-size:11px;padding:4px 7px}
+    /* 재료가 16개(스팀 포함)라 아주 낮은 화면에서는 버튼을 조금 더 줄여 네 줄이 다 보이게 합니다. */
+    .ing-grid{gap:4px}
+    .ing-btn{min-height:36px;padding:2px;gap:0}
+    .ing-btn .ib-ico{width:16px;height:16px}
+    .ing-btn .ib-ico svg{width:16px;height:16px}
+    .ing-btn .ib-label{font-size:9px}
+    .ing-btn .ib-sub{display:none}
+    /* 아주 낮은 화면에서는 재고 안내 문장이 잘리므로 숨기고, 재료 버튼의 숫자와 0 안내 토스트로 알립니다. */
+    .ing-note{display:none}
   }
 
   /* ---------- desktop ---------- */
