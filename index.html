@@ -936,13 +936,13 @@ const DIFF = {
   },
   hard: {
     key: 'hard', label: '상', customers: 3, drinks: [2, 3], customs: [2, 3],
-    displayBase: 5200, displayPerLine: 2600, makeBase: 6400, makePerStep: 3200,
+    displayBase: 5400, displayPerLine: 2800, makeBase: 6400, makePerStep: 3200,
     interrupts: 2, intDrinks: [1, 2], intCustoms: [1, 1],
     desc: '음료 2~3잔 · 커스텀 2~3개 · 돌발 2회'
   },
   taste: {
     key: 'taste', label: '맛보기', customers: 1, drinks: [1, 1], customs: [0, 0],
-    displayBase: 5200, displayPerLine: 1600, makeBase: 8000, makePerStep: 4200,
+    displayBase: 6000, displayPerLine: 1600, makeBase: 8000, makePerStep: 4200,
     interrupts: 0, intDrinks: [0, 0], intCustoms: [0, 0],
     desc: '음료 1잔 · 옵션 없음 · 돌발 없음 · 약 30초'
   }
@@ -1494,18 +1494,25 @@ function showBubble(order, mode) {
     if (i < lines.length) {
       bubbleTimers.push(setTimeout(revealNext, 240));
     } else {
-      startListenCountdown(lines.length);
+      startListenCountdown();
     }
   };
   revealNext();
 }
-function startListenCountdown(lineCount) {
+function startListenCountdown() {
   if (!G.bubble || !G.bubble.active) return;
   const d = DIFF[G.diff];
-  const dur = d.displayBase + d.displayPerLine * lineCount;
+  /* 읽을 시간은 문장 수가 아니라 잔 수와 옵션 수에 맞춰 늘립니다.
+     주문이 여러 잔이어도 한 문장으로 나오기 때문에, 잔·옵션이 많을수록 더 넉넉히 줍니다. */
+  const drinks = G.bubble.order && Array.isArray(G.bubble.order.drinks) ? G.bubble.order.drinks.length : 1;
+  const customs = G.bubble.order && Array.isArray(G.bubble.order.drinks)
+    ? G.bubble.order.drinks.reduce((n, x) => n + Object.keys(x.opts || {}).filter(k => x.opts[k]).length, 0)
+    : 0;
+  const units = Math.max(1, drinks + customs * 0.5);
+  const dur = Math.round(d.displayBase + d.displayPerLine * (units - 1));
   G.bubble.dur = dur;
   $('#btnHeard').disabled = false;
-  $('#listenCount').textContent = '주문 ' + lineCount + '문장';
+  $('#listenCount').textContent = '음료 ' + drinks + '잔' + (customs ? ' · 옵션 ' + customs + '개' : '');
   const bar = $('#listenBar');
   bar.style.transition = 'none';
   bar.style.width = '100%';
