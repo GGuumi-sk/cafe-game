@@ -391,6 +391,59 @@
   .intro-box li a:hover{color:var(--caramel3);text-decoration-color:var(--caramel)}
   .intro-note{font-size:11.5px;color:var(--ink3);line-height:1.65;margin:10px 0 0;border-top:1px dashed var(--line2);padding-top:9px;word-break:keep-all}
 
+  /* ---------- 내 성장 기록 (누적 성장 그래프) ---------- */
+  .btn.stats-link{width:100%;justify-content:flex-start;gap:11px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line2);color:var(--ink);box-shadow:var(--shadow-s);text-align:left}
+  .btn.stats-link:hover{background:#FFFAF2}
+  .btn.stats-link .sl-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:#EAF6EE;display:grid;place-items:center;font-size:17px}
+  .btn.stats-link .sl-txt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1.3}
+  .btn.stats-link .sl-txt b{font-size:14.5px;font-weight:900;letter-spacing:-.01em}
+  .btn.stats-link .sl-txt small{font-size:11.5px;font-weight:700;color:var(--ink2);white-space:normal;word-break:keep-all}
+  .btn.stats-link .sl-arrow{margin-left:auto;flex:0 0 auto;color:var(--ink3);font-size:18px;font-weight:900;line-height:1}
+
+  .overlay-card.stats{max-width:560px;max-height:91vh;text-align:left;padding:16px 16px 13px}
+  .st-head{display:flex;align-items:flex-start;gap:9px;margin:0 0 9px}
+  .st-head .st-ico{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:#EAF6EE;display:grid;place-items:center;font-size:18px}
+  .st-head .st-htxt{flex:1 1 auto;min-width:0}
+  .overlay-card.stats .st-head h2{font-size:17.5px;margin:0;letter-spacing:-.02em;line-height:1.25}
+  .st-head .st-htxt p{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.5}
+  .st-close{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:#FFF3E2;border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:900;display:grid;place-items:center}
+  .st-sum{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+  .st-sum-card{background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:8px 10px 7px;display:flex;flex-direction:column;gap:1px;min-width:0}
+  .ss-label{font-size:11px;font-weight:900;color:var(--ink3)}
+  .ss-delta{font-size:16px;font-weight:900;letter-spacing:-.02em;color:var(--mint3);line-height:1.25;white-space:nowrap}
+  .ss-delta i{font-style:normal;font-size:12px;opacity:.9}
+  .ss-delta.down{color:#B07A5E}
+  .ss-delta.flat{color:var(--ink2);font-size:14px}
+  .ss-sub{font-size:10.5px;color:var(--ink2);line-height:1.45}
+  .st-card{background:#FFFDF9;border:1px solid var(--line);border-radius:16px;padding:10px 10px 8px}
+  .st-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .st-card-head b{font-size:12.5px;letter-spacing:-.01em}
+  .st-card-head .st-range{font-size:10.5px;color:var(--ink3);font-weight:700}
+  .st-chips{display:flex;flex-wrap:wrap;gap:5px}
+  .st-chips + .st-chips{margin-top:5px}
+  .st-chip{font-size:11px;font-weight:800;color:var(--ink2);background:#FFF6EA;border:1px solid var(--line);border-radius:999px;padding:4px 9px;line-height:1.3;white-space:nowrap}
+  .st-chip.is-on{color:#fff;background:var(--caramel);border-color:var(--caramel)}
+  .st-chip.is-on.mint{background:var(--mint2);border-color:var(--mint2)}
+  .st-chart{width:100%;max-width:500px;height:auto;display:block;margin:9px auto 0;overflow:visible}
+  .st-legend{display:flex;flex-wrap:wrap;gap:5px 11px;justify-content:center;margin-top:7px}
+  .st-leg{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .st-leg i{width:9px;height:9px;border-radius:99px;display:inline-block;flex:0 0 auto}
+  .st-leg b{color:var(--ink);font-weight:900}
+  .st-read{font-size:12.5px;line-height:1.65;color:var(--ink);background:linear-gradient(180deg,#FFF6E8,#FFFDF9);border:1px solid #F2D9B7;border-radius:13px;padding:9px 11px;margin-top:9px;word-break:keep-all}
+  .st-read b{color:var(--caramel3);font-weight:900}
+  .st-note{font-size:10.5px;color:var(--ink3);line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2);word-break:keep-all}
+  .st-empty{text-align:center;padding:16px 4px 10px}
+  .st-empty .se-ico{font-size:38px;line-height:1;filter:drop-shadow(0 6px 10px rgba(150,100,50,.2))}
+  .st-empty b{display:block;font-size:14.5px;margin-top:9px;letter-spacing:-.01em}
+  .st-empty p{font-size:12px;color:var(--ink2);line-height:1.65;margin-top:5px}
+  .st-empty p b{display:inline;font-size:inherit;margin:0}
+  .st-msg{font-size:12px;color:var(--ink2);line-height:1.65;text-align:center;padding:16px 4px 8px;word-break:keep-all}
+  .st-actions{display:flex;gap:7px;margin-top:9px}
+  .st-actions .btn{flex:1 1 0%;width:auto}
+  @media (min-width:520px){
+    .st-sum{grid-template-columns:repeat(4,1fr)}
+  }
+
   /* ---------- overlay / toast ---------- */
   .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(59,42,32,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   .overlay[hidden]{display:none}
@@ -529,6 +582,12 @@
           </div>
         </div>
 
+        <button id="btnStats" class="btn stats-link" type="button">
+          <span class="sl-ico" aria-hidden="true">📊</span>
+          <span class="sl-txt"><b>내 성장 기록</b><small id="statsBtnSub">한 판 마치면 여기에 성장 그래프가 그려져요</small></span>
+          <span class="sl-arrow" aria-hidden="true">›</span>
+        </button>
+
         <div class="taste-box">
           <button id="btnTaste" class="btn taste" type="button">
             <span class="taste-ico" aria-hidden="true">⚡</span>
@@ -607,7 +666,7 @@
             <li><b>처리속도</b> 레시피 순서를 따라가며 제한시간 안에 음료를 완성합니다.</li>
             <li><b>주의력</b> 하던 일이 끊겨도(돌발 주문 · 재료 보충) 어디까지 했는지 확인하고 다시 이어 갑니다.</li>
           </ul>
-          <p>난이도는 하·중·상 세 단계이고, 점수는 오늘의 컨디션을 보는 참고로만 씁니다. 각 영역이 일상에서 하는 역할과 난이도별 활용법, 하루 5~10분 루틴은 <a href="https://gguumi-sk.github.io/cafe-game/guide.html">훈련 가이드</a>에, 서비스 취지와 문의 방법은 <a href="https://gguumi-sk.github.io/cafe-game/about.html">서비스 소개 및 문의</a>에 정리해 두었습니다.</p>
+          <p>난이도는 하·중·상 세 단계이고, 점수는 오늘의 컨디션을 보는 참고로만 씁니다. 정규 근무를 마칠 때마다 점수가 쌓여, 시작 화면의 <b>📊 내 성장 기록</b>에서 작업기억·처리속도·주의력 변화를 누구나 읽기 쉬운 선 그래프로 볼 수 있습니다. 각 영역이 일상에서 하는 역할과 난이도별 활용법, 하루 5~10분 루틴은 <a href="https://gguumi-sk.github.io/cafe-game/guide.html">훈련 가이드</a>에, 서비스 취지와 문의 방법은 <a href="https://gguumi-sk.github.io/cafe-game/about.html">서비스 소개 및 문의</a>에 정리해 두었습니다.</p>
           <h3>읽을거리 모음 — 두뇌 워밍업 칼럼</h3>
           <ul>
             <li><b>묶어 기억하기</b> 주문 여러 개를 한 번에 담는 요령 <a href="https://gguumi-sk.github.io/cafe-game/article-memory.html">읽기 →</a></li>
@@ -728,6 +787,11 @@
           </div>
         </div>
         <div class="report-grid" id="reportGrid"></div>
+        <button id="btnStatsReport" class="btn stats-link" type="button">
+          <span class="sl-ico" aria-hidden="true">📊</span>
+          <span class="sl-txt"><b>내 성장 그래프 보기</b><small>방금 이 판까지 반영된 변화를 한눈에</small></span>
+          <span class="sl-arrow" aria-hidden="true">›</span>
+        </button>
         <div class="summary" id="reportSummary"></div>
         <div class="tip-card" id="reportTip"></div>
         <div class="share-box">
@@ -1281,6 +1345,7 @@ function coachNotes(actual, submitted) {
 const STORE_KEY = 'braincafe_shift_v1';
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 const MAX_DAYS = 400;
+const HIST_MAX = 100;   // 성장 기록은 정규 근무 최근 100판까지 보관
 
 function kstToday() {
   try {
@@ -1338,7 +1403,19 @@ const MISSIONS = [
 function missionFor(ymd) { return MISSIONS[(ymdWeekday(ymd) + 6) % 7] || MISSIONS[0]; }
 
 function emptyRecord() {
-  return { days: [], last: null, lastTaste: null, best: {}, missions: {}, plays: 0, lastYmd: '' };
+  return { days: [], last: null, lastTaste: null, best: {}, missions: {}, plays: 0, lastYmd: '', history: [] };
+}
+function cleanHistory(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(x => x && typeof x === 'object' && isFinite(Number(x.total))).slice(-HIST_MAX).map(x => ({
+    t: Number(x.t) || 0,
+    ymd: typeof x.ymd === 'string' ? x.ymd : '',
+    diff: ['easy', 'mid', 'hard'].indexOf(x.diff) >= 0 ? x.diff : 'easy',
+    memory: clamp(Math.round(Number(x.memory) || 0), 0, 100),
+    speed: clamp(Math.round(Number(x.speed) || 0), 0, 100),
+    attention: clamp(Math.round(Number(x.attention) || 0), 0, 100),
+    total: clamp(Math.round(Number(x.total) || 0), 0, 100)
+  }));
 }
 function loadRecord() {
   const base = emptyRecord();
@@ -1354,7 +1431,8 @@ function loadRecord() {
       best: (o.best && typeof o.best === 'object') ? o.best : {},
       missions: (o.missions && typeof o.missions === 'object') ? o.missions : {},
       plays: Number(o.plays) || 0,
-      lastYmd: typeof o.lastYmd === 'string' ? o.lastYmd : ''
+      lastYmd: typeof o.lastYmd === 'string' ? o.lastYmd : '',
+      history: cleanHistory(o.history)
     };
   } catch (e) { return base; }
 }
@@ -1427,6 +1505,221 @@ function renderStartStatus() {
   if ($('#missionGoal')) $('#missionGoal').textContent = mission.goal;
   if ($('#missionGreet')) $('#missionGreet').textContent = mission.greet;
   if ($('#missionDone')) $('#missionDone').hidden = !doneToday;
+
+  /* 성장 기록 버튼의 한 줄 요약 */
+  if ($('#statsBtnSub')) {
+    const hist = rec.history || [];
+    if (hist.length >= 2) {
+      const d = hist[hist.length - 1].total - hist[0].total;
+      $('#statsBtnSub').textContent = d === 0
+        ? '정규 근무 ' + hist.length + '판 · 처음과 비슷하게 이어지고 있어요'
+        : '정규 근무 ' + hist.length + '판 · 총점 ' + (d > 0 ? '+' : '−') + Math.abs(d) + '점';
+    } else if (hist.length === 1) {
+      $('#statsBtnSub').textContent = '첫 기록이 찍혔어요 · 한 판 더 하면 변화 선이 그려져요';
+    } else {
+      $('#statsBtnSub').textContent = '한 판 마치면 여기에 성장 그래프가 그려져요';
+    }
+  }
+}
+
+/* =========================================================
+   내 성장 기록 — 정규 근무 점수 누적 그래프
+   ========================================================= */
+const STATS_SPAN = 10;   // 그래프에 그리는 최근 판 수
+const STATS_AREAS = [
+  { key: 'memory',    name: '작업기억', color: '#E07B61' },
+  { key: 'speed',     name: '처리속도', color: '#4E9E76' },
+  { key: 'attention', name: '주의력',   color: '#D8A227' }
+];
+const STATS_DIFFS = [
+  { key: 'all', label: '전체' },
+  { key: 'easy', label: '하' },
+  { key: 'mid', label: '중' },
+  { key: 'hard', label: '상' }
+];
+const statsView = { area: 'all', diff: 'all' };
+
+function statsAllHistory() {
+  const rec = loadRecord();
+  return Array.isArray(rec.history) ? rec.history : [];
+}
+function signedPts(n) {
+  return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '점';
+}
+function statsChartSVG(list) {
+  const n = list.length;
+  const W = 360, H = 190, PL = 30, PR = 14, PT = 14, PB = 30;
+  const iw = W - PL - PR, ih = H - PT - PB;
+  const keys = STATS_AREAS.filter(a => statsView.area === 'all' || statsView.area === a.key);
+  const xAt = i => (n === 1 ? PL + iw / 2 : PL + (iw * i) / (n - 1));
+  const yAt = v => PT + ih * (1 - clamp(Number(v) || 0, 0, 100) / 100);
+  let g = '';
+
+  /* 가로 눈금 0~100 (50점 선은 점선으로 살짝 강조) */
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yAt(v).toFixed(1);
+    g += '<line x1="' + PL + '" y1="' + y + '" x2="' + (W - PR) + '" y2="' + y + '" stroke="' + (v === 50 ? '#E4CDB1' : '#F1E2CF') + '" stroke-width="1"' + (v === 50 ? ' stroke-dasharray="4 4"' : '') + '/>';
+    if (v === 0 || v === 50 || v === 100) {
+      g += '<text x="' + (PL - 6) + '" y="' + (yAt(v) + 3.2).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#A78E7B">' + v + '</text>';
+    }
+  });
+
+  keys.forEach(a => {
+    const pts = list.map((r, i) => [xAt(i), yAt(r[a.key])]);
+    if (n > 1) {
+      g += '<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') +
+        '" fill="none" stroke="' + a.color + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    pts.forEach((p, i) => {
+      const isLast = i === n - 1;
+      g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isLast ? 4.2 : 2.9) + '"' +
+        ' fill="' + (isLast ? a.color : '#FFFDF9') + '" stroke="' + a.color + '" stroke-width="' + (isLast ? 1.4 : 1.9) + '"/>';
+    });
+    if (statsView.area !== 'all') {
+      const p = pts[n - 1];
+      g += '<text x="' + (p[0] - 7).toFixed(1) + '" y="' + (p[1] - 8).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + a.color + '">' + list[n - 1][a.key] + '점</text>';
+    }
+  });
+
+  /* 가로축 날짜 (처음·가운데·마지막만) */
+  const xLabel = (i, anchor) => {
+    const x = anchor === 'start' ? xAt(i) - 1 : (anchor === 'end' ? xAt(i) + 1 : xAt(i));
+    const t = list[i].ymd && list[i].ymd.length >= 10 ? ymdShort(list[i].ymd) : '';
+    return t ? '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="' + anchor + '" font-size="9.5" font-weight="700" fill="#A78E7B">' + t + '</text>' : '';
+  };
+  if (n === 1) g += xLabel(0, 'middle');
+  else {
+    const idxs = [0, n - 1];
+    if (n >= 5) idxs.splice(1, 0, Math.floor((n - 1) / 2));
+    idxs.forEach((i, k) => {
+      const anchor = k === 0 ? 'start' : (k === idxs.length - 1 ? 'end' : 'middle');
+      g += xLabel(i, anchor);
+    });
+  }
+
+  return '<svg class="st-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 ' + n + '판 작업기억·처리속도·주의력 점수 추이 선 그래프">' + g + '</svg>';
+}
+function statsSummaryHTML(list) {
+  const f = list[0], l = list[list.length - 1];
+  const rows = [
+    { label: '총점', from: f.total, to: l.total },
+    { label: '작업기억', from: f.memory, to: l.memory },
+    { label: '처리속도', from: f.speed, to: l.speed },
+    { label: '주의력', from: f.attention, to: l.attention }
+  ];
+  return '<div class="st-sum">' + rows.map(r => {
+    if (list.length < 2) {
+      return '<div class="st-sum-card"><span class="ss-label">' + r.label + '</span>' +
+        '<span class="ss-delta flat">' + r.to + '점</span><span class="ss-sub">첫 기록이에요</span></div>';
+    }
+    const d = r.to - r.from;
+    const cls = d > 0 ? 'up' : (d < 0 ? 'down' : 'flat');
+    const arrow = d > 0 ? '↑' : (d < 0 ? '↓' : '→');
+    return '<div class="st-sum-card"><span class="ss-label">' + r.label + '</span>' +
+      '<span class="ss-delta ' + cls + '">' + signedPts(d) + ' <i>' + arrow + '</i></span>' +
+      '<span class="ss-sub">처음 ' + r.from + ' → 지금 ' + r.to + '</span></div>';
+  }).join('') + '</div>';
+}
+function statsInsight(list) {
+  if (list.length < 2) return '첫 기록이 찍혔어요! <b>한 판 더</b> 하면 변화 선이 그려져요.';
+  const f = list[0], l = list[list.length - 1];
+  const diffs = STATS_AREAS.map(a => ({ name: a.name, diff: l[a.key] - f[a.key] }));
+  const best = diffs.slice().sort((x, y) => y.diff - x.diff)[0];
+  const allUp = diffs.every(x => x.diff > 0);
+  const near = diffs.every(x => Math.abs(x.diff) < 5);
+  if (near) return '세 영역이 처음과 비슷하게 <b>고르게</b> 이어지고 있어요.';
+  if (best.diff >= 5) {
+    return '처음보다 <b>' + best.name + '</b>' + josa(best.name, 'i') + ' 가장 크게 늘었어요 (' + signedPts(best.diff) + ')!' +
+      (allUp ? ' 세 영역 모두 조금씩 올라가고 있어요.' : '');
+  }
+  if (best.diff > 0) return '조금씩 올라가고 있어요. 가장 많이 늘어난 건 <b>' + best.name + '</b>(' + signedPts(best.diff) + ')이에요.';
+  return '오르내림은 컨디션에 따라 자연스러운 거예요. <b>이어서 하고 있다는 것</b>이 제일 중요해요.';
+}
+function statsChip(attr, key, label, on, mint) {
+  return '<button class="st-chip' + (on ? ' is-on' + (mint ? ' mint' : '') : '') + '" type="button" ' + attr + '="' + key + '">' + label + '</button>';
+}
+function renderStats() {
+  const all = statsAllHistory();
+  const list = statsView.diff === 'all' ? all : all.filter(r => r.diff === statsView.diff);
+  const shown = list.slice(-STATS_SPAN);
+  let html = '<div class="st-head">' +
+    '<span class="st-ico" aria-hidden="true">📊</span>' +
+    '<div class="st-htxt"><h2>내 성장 기록</h2><p>' +
+      (all.length
+        ? '정규 근무 ' + all.length + '판 기록 · 이 브라우저에만 저장돼요'
+        : '정규 근무(하·중·상) 기록이 여기에 쌓여요') +
+    '</p></div>' +
+    '<button class="st-close" id="statsClose" type="button" aria-label="성장 기록 닫기">✕</button>' +
+    '</div>';
+
+  if (!all.length) {
+    html += '<div class="st-empty">' +
+      '<div class="se-ico" aria-hidden="true">🌱</div>' +
+      '<b>아직 기록이 없어요</b>' +
+      '<p>정규 근무를 한 판 마치면 <b>첫 점</b>이 여기에 찍혀요.<br>30초 맛보기는 짧은 코스라 기록에 담지 않아요.</p>' +
+      '</div>' +
+      '<div class="st-actions">' +
+      '<button class="btn primary" id="statsGo" type="button">첫 판 하러 가기</button>' +
+      '<button class="btn ghost" id="statsClose2" type="button">닫기</button></div>';
+  } else {
+    if (list.length) html += statsSummaryHTML(list);
+
+    const rangeTxt = shown.length
+      ? (list.length > STATS_SPAN ? '최근 ' + STATS_SPAN + '판' : list.length + '판') + ' · ' +
+        ymdShort(shown[0].ymd) + ' ~ ' + ymdShort(shown[shown.length - 1].ymd)
+      : '기록 없음';
+    html += '<div class="st-card">' +
+      '<div class="st-card-head"><b>점수 흐름</b><span class="st-range">' + rangeTxt + '</span></div>' +
+      '<div class="st-chips">' +
+        statsChip('data-area', 'all', '전체', statsView.area === 'all', true) +
+        STATS_AREAS.map(a => statsChip('data-area', a.key, a.name, statsView.area === a.key, true)).join('') +
+      '</div>' +
+      '<div class="st-chips">' +
+        statsChip('data-diff', 'all', '난이도 전체', statsView.diff === 'all', false) +
+        STATS_DIFFS.slice(1).map(d => statsChip('data-diff', d.key, d.label, statsView.diff === d.key, false)).join('') +
+      '</div>';
+
+    if (!shown.length) {
+      html += '<p class="st-msg">이 난이도 기록은 아직 없어요. 다른 난이도를 골라 보세요.</p>';
+    } else {
+      const keys = STATS_AREAS.filter(a => statsView.area === 'all' || statsView.area === a.key);
+      const last = list[list.length - 1];
+      html += statsChartSVG(shown) +
+        '<div class="st-legend">' + keys.map(a =>
+          '<span class="st-leg"><i style="background:' + a.color + '"></i>' + a.name + ' <b>' + last[a.key] + '</b></span>'
+        ).join('') + '</div>';
+    }
+    html += '</div>';
+
+    if (list.length) html += '<p class="st-read">' + statsInsight(list) + '</p>';
+    html += '<p class="st-note">이 그래프는 의료·임상 평가가 아닌, 두뇌 카페 안에서의 연습 기록 변화입니다. 기록은 이 브라우저에만 저장돼요.</p>' +
+      '<div class="st-actions"><button class="btn ghost" id="statsClose2" type="button">닫기</button></div>';
+  }
+
+  overlayCard.className = 'overlay-card stats';
+  overlayCard.innerHTML = html;
+  overlay.hidden = false;
+  overlay.setAttribute('aria-hidden', 'false');
+  bindStats();
+}
+function bindStats() {
+  const close = () => hideOverlay();
+  ['statsClose', 'statsClose2'].forEach(id => { const el = $('#' + id); if (el) el.onclick = close; });
+  const go = $('#statsGo');
+  if (go) go.onclick = () => { hideOverlay(); playTone('pop'); G.diff = 'easy'; updateDiffUI(); startRound(); };
+  $$('.st-chip', overlayCard).forEach(b => {
+    b.onclick = () => {
+      if (b.dataset.area) statsView.area = b.dataset.area;
+      if (b.dataset.diff) statsView.diff = b.dataset.diff;
+      playTone('soft');
+      renderStats();
+    };
+  });
+}
+function openStats(from) {
+  playTone('pop');
+  trackEvent('stats_open', { from: from || G.screen, rounds: statsAllHistory().length });
+  renderStats();
 }
 
 /* =========================================================
@@ -2293,6 +2586,12 @@ function startReport() {
   $('#cmpNext').hidden = !tasteMode;
   $('#btnAgain').textContent = tasteMode ? '⚡ 맛보기 한 번 더' : '같은 난이도로 다시 도전';
   $('#btnChange').textContent = tasteMode ? '난이도 골라서 본격 출근' : '난이도 바꾸기';
+  const statsSub = $('#btnStatsReport') && $('#btnStatsReport').querySelector('small');
+  if (statsSub) {
+    statsSub.textContent = tasteMode
+      ? '맛보기는 담기지 않아요 · 정규 근무 성장 기록 보기'
+      : '방금 이 판까지 반영된 변화를 한눈에';
+  }
 
   /* ---- 기록 저장 (이 브라우저 안에서만) ---- */
   const round = {
@@ -2301,6 +2600,15 @@ function startReport() {
   };
   if (tasteMode) rec.lastTaste = round; else rec.last = round;
   if (isBest) rec.best[G.diff] = overall;
+  /* 성장 기록: 정규 근무(하·중·상)만 한 판씩 누적 (맛보기 제외) */
+  if (!tasteMode) {
+    if (!Array.isArray(rec.history)) rec.history = [];
+    rec.history.push({
+      t: Date.now(), ymd: today, diff: G.diff,
+      memory: memory, speed: speed, attention: attention, total: overall
+    });
+    if (rec.history.length > HIST_MAX) rec.history = rec.history.slice(-HIST_MAX);
+  }
   if (missionCleared) rec.missions[today] = true;
   rec.plays = (Number(rec.plays) || 0) + 1;
   rec.lastYmd = today;
@@ -2470,6 +2778,8 @@ function bindEvents() {
     showScreen('start');
   });
   $('#btnShare').addEventListener('click', onShareScore);
+  $('#btnStats').addEventListener('click', () => openStats('start'));
+  $('#btnStatsReport').addEventListener('click', () => openStats('report'));
 }
 
 /* =========================================================
