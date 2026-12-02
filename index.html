@@ -302,6 +302,25 @@
   .ing-note[hidden]{display:none}
   .ing-note b{color:var(--caramel3);font-weight:900}
 
+  /* ---------- 제조 중 입·퇴장 인사 (화면을 덮지 않는 슬림 배너) ---------- */
+  .greet-banner{display:grid;grid-template-columns:1fr;gap:5px;flex:0 0 auto;padding:7px 8px;
+    background:linear-gradient(180deg,#FFF8EC,#FFF1DE);border:1.5px solid #EBC79A;border-radius:14px;
+    box-shadow:0 6px 16px rgba(176,114,47,.16);animation:greetIn .22s ease both}
+  .greet-banner[hidden]{display:none}
+  .greet-banner.out{animation:greetOut .18s ease both}
+  @keyframes greetIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  @keyframes greetOut{from{opacity:1}to{opacity:0;transform:translateY(-4px)}}
+  .gb-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .gb-msg{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:900;line-height:1.25;color:var(--caramel3);letter-spacing:-.01em;word-break:keep-all}
+  .gb-left{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#8A6A4A;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
+  .btn.greet-btn{width:100%;padding:8px;font-size:12.5px;line-height:1.2;border-radius:11px;white-space:normal;
+    background:linear-gradient(180deg,#8FC7A6,#5C9374);color:#fff;box-shadow:0 5px 12px rgba(92,147,116,.26)}
+  .btn.greet-btn:active{transform:scale(.985)}
+  @media (min-width:560px){
+    .greet-banner{grid-template-columns:1fr auto;align-items:center;gap:9px;padding:8px 10px}
+    .btn.greet-btn{width:auto;padding:8px 13px;font-size:13px;white-space:nowrap}
+  }
+
   /* ---------- 보충 미니 인터랙션 ---------- */
   .refill-box{display:flex;flex-direction:column;align-items:center;gap:7px;margin:6px 0 2px}
   .refill-ico{width:60px;height:60px;border-radius:18px;background:#FFF1DE;border:1px solid #F0D6B2;display:grid;place-items:center}
@@ -318,6 +337,12 @@
   .btn.refill-tap small{font-size:11px;font-weight:800;color:var(--ink3)}
   .btn.refill-tap.done{background:linear-gradient(180deg,#EAF6EE,#DCEFE3);border-color:#CFE8D8;color:var(--mint3)}
   .btn.refill-tap.done small{color:var(--mint3)}
+  .rf-intro{font-size:13px;line-height:1.55;font-weight:800;color:#7A4A22;background:#FFF4E3;border:1px dashed #E3B683;border-radius:13px;padding:9px 11px;margin:0 0 9px;word-break:keep-all}
+  .refill-box.make .refill-ico{background:#F9E5D1;border-color:#E9C29E}
+  .refill-box.make .refill-name{color:#8A4E22}
+  .refill-box.make .rf-step.now{color:#8A4E22;background:#FBEAD6;border-color:#E3B683}
+  .btn.refill-tap.make{background:linear-gradient(180deg,#FBE9D4,#F3D6B4);border-color:#E3B683;color:#7A421C}
+  .btn.refill-tap.make small{color:#9A7048}
   .btn[hidden]{display:none}
 
   /* ---------- report ---------- */
@@ -455,6 +480,7 @@
   .ov-bell{font-size:40px;line-height:1;margin-bottom:6px;animation:bell 1s ease infinite}
   @keyframes bell{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg)}30%{transform:rotate(10deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(3deg)}}
   .ov-head{font-size:12px;font-weight:900;color:var(--caramel);letter-spacing:.04em;margin-bottom:6px}
+  .ov-head.make{display:inline-block;color:#8A4E22;background:#FBEAD6;border:1px solid #EBC79A;border-radius:999px;padding:3px 10px;margin-bottom:8px}
   .ov-score{font-size:14.5px;font-weight:800;margin:2px 0 8px}
   .ov-score b{font-size:21px;color:var(--caramel3);letter-spacing:-.02em}
   .coach-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
@@ -496,6 +522,20 @@
     .coach{min-height:42px;font-size:12.5px;padding:8px 10px}
   }
 
+  /* 아주 낮은 화면(작은 폰)에서 인사 배너가 떠도 재료 버튼이 화면 밖으로 밀리지 않게 */
+  @media (max-height:660px){
+    .greet-banner{padding:5px 7px;gap:4px}
+    .gb-msg{font-size:11.5px}
+    .btn.greet-btn{padding:6px 8px;font-size:11.5px}
+    .greet-banner:not([hidden]) ~ .make-stage{min-height:84px;max-height:110px;padding:6px 10px}
+    .greet-banner:not([hidden]) ~ .make-stage .cup{width:52px;height:66px;border-width:3px}
+  }
+  @media (max-height:600px){
+    .greet-banner:not([hidden]) ~ .make-stage{min-height:60px;max-height:80px;padding:4px 8px}
+    .greet-banner:not([hidden]) ~ .make-stage .cup{width:40px;height:52px}
+    .greet-banner:not([hidden]) ~ .make-stage .coach{min-height:32px;font-size:11px;padding:4px 7px}
+  }
+
   /* ---------- desktop ---------- */
   @media (min-width:640px){
     .area-cards{grid-template-columns:repeat(3,1fr)}
@@ -506,6 +546,8 @@
     .report-actions .btn{flex:1}
   }
   @media (min-width:900px){
+    /* 인사 배너가 떠도 넓은 화면에서는 제조대가 그만큼 줄어들어 재료 버튼이 거의 움직이지 않습니다. */
+    .greet-banner:not([hidden]) ~ .make-stage{height:136px;min-height:136px;max-height:136px;padding:8px 14px}
     #app{padding:0 22px 18px}
     #screen-make{max-width:940px;margin:0 auto;width:100%}
     .ing-grid{margin-top:0;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
@@ -607,7 +649,7 @@
           </div>
           <div class="area-card">
             <span class="ac-ico">🔔</span>
-            <div><b>주의력</b><p>돌발 주문 응대 후 만들던 잔으로 복귀</p><p class="ac-gain">끊긴 주의를 다시 모으는 주의력을 훈련해요</p></div>
+            <div><b>주의력</b><p>돌발 주문·손님 인사에 응대하며 만들던 잔으로 복귀</p><p class="ac-gain">끊긴 주의를 다시 모으는 주의력을 훈련해요</p></div>
           </div>
         </div>
 
@@ -762,6 +804,14 @@
         <div class="recipe-steps" id="recipeSteps"></div>
       </div>
       <div class="make-timer"><div class="make-timer-fill" id="makeBar"></div><span id="makeClock">0.0s</span></div>
+      <!-- 제조 중 입·퇴장 인사 돌발: 재료 버튼을 가리지 않는 자리에 잠깐 떠서 동시에 누를 수 있어요 -->
+      <div class="greet-banner" id="greetBanner" hidden>
+        <div class="gb-top">
+          <span class="gb-msg" id="greetMsg" aria-live="polite"></span>
+          <span class="gb-left" id="greetLeft" aria-hidden="true"></span>
+        </div>
+        <button class="btn greet-btn" id="greetBtn" type="button">👋 어서오세요!</button>
+      </div>
       <div class="make-stage">
         <div class="cup" aria-hidden="true"><div class="cup-fill" id="cupFill"></div><div class="cup-label" id="cupLabel">☕</div></div>
         <div class="coach" id="coach" aria-live="polite">레시피 순서대로 재료를 눌러 주세요</div>
@@ -977,10 +1027,16 @@ const STOCK = {
   soy:        { label: '두유',           init: 3, refill: 7, taps: ['두유 팩 꺼내기', '팩 열어 채우기', '냉장고에 넣기'] },
   vanilla:    { label: '바닐라시럽',     init: 3, refill: 6, taps: ['시럽 병 꺼내기', '시럽 채우기', '뚜껑 닫기'] },
   hazelnut:   { label: '헤이즐넛시럽',   init: 3, refill: 6, taps: ['시럽 병 꺼내기', '시럽 채우기', '뚜껑 닫기'] },
-  choco:      { label: '초코소스',       init: 4, refill: 7, taps: ['소스 통 꺼내기', '소스 채우기', '뚜껑 닫기'] },
-  whip:       { label: '휘핑크림',       init: 3, refill: 6, taps: ['새 크림 통 꺼내기', '거품기 달기', '냉장고에 넣기'] },
+  choco:      { label: '초코소스',       init: 4, refill: 7, make: true, emoji: '🍫',
+                intro: '🍫 초코소스가 다 떨어졌어요! 새로 만들어 채워 볼까요?',
+                taps: ['코코아파우더·설탕 계량해 넣기', '뜨거운 물 천천히 부어 녹이기', '거품기로 잘 저어 걸쭉하게', '소스 통에 옮겨 담기'] },
+  whip:       { label: '휘핑크림',       init: 3, refill: 6, make: true, emoji: '🥛',
+                intro: '🥛 휘핑크림이 다 떨어졌어요! 새로 만들어 채워 볼까요?',
+                taps: ['생크림·설탕 계량해 넣기', '거품기로 휘핑하기', '단단하게 올라오는지 확인', '크림 통에 담기'] },
   green:      { label: '녹차파우더',     init: 3, refill: 6, taps: ['파우더 통 꺼내기', '파우더 채우기', '뚜껑 닫기'] },
-  grapefruit: { label: '자몽청',         init: 3, refill: 6, taps: ['자몽청 통 꺼내기', '자몽청 채우기', '뚜껑 닫기'] },
+  grapefruit: { label: '자몽청',         init: 3, refill: 6, make: true, emoji: '🍊',
+                intro: '🍊 자몽청이 다 떨어졌어요! 새로 만들어 채워 볼까요?',
+                taps: ['자몽 껍질 벗기기', '과육 알맹이 발라내기', '설탕과 버무려 재우기', '유리병에 담기'] },
   teabag:     { label: '티백',           init: 3, refill: 6, taps: ['티백 상자 꺼내기', '티백 채우기', '상자 닫기'] },
   ice:        { label: '얼음',           init: 2, refill: 10, taps: ['얼음통 꺼내기', '얼음 퍼담기', '얼음통 닫기'] }
 };
@@ -993,6 +1049,7 @@ const DIFF = {
     key: 'easy', label: '하', customers: 2, drinks: [1, 1], customs: [0, 1], simpleCustoms: true,
     displayBase: 16000, displayPerLine: 3000, makeBase: 30000, makePerStep: 5000,
     interrupts: [0, 1], intDrinks: [1, 1], intCustoms: [0, 0],
+    greetCount: [0, 1], greetWindow: 7000,
     hints: 3, stockMul: 4,
     desc: '음료 1잔 · 커스텀 0~1개 · 돌발 0~1회'
   },
@@ -1000,6 +1057,7 @@ const DIFF = {
     key: 'mid', label: '중', customers: 3, drinks: [1, 2], customs: [1, 2],
     displayBase: 6400, displayPerLine: 3200, makeBase: 7200, makePerStep: 3600,
     interrupts: 1, intDrinks: [1, 1], intCustoms: [1, 1],
+    greetCount: [1, 2], greetWindow: 6000,
     hints: 2, stockMul: 1,
     desc: '음료 1~2잔 · 커스텀 1~2개 · 돌발 1회'
   },
@@ -1007,6 +1065,7 @@ const DIFF = {
     key: 'hard', label: '상', customers: 3, drinks: [2, 3], customs: [2, 3],
     displayBase: 5400, displayPerLine: 2800, makeBase: 6400, makePerStep: 3200,
     interrupts: 2, intDrinks: [1, 2], intCustoms: [1, 1],
+    greetCount: [2, 2], greetWindow: 5000,
     hints: 2, stockMul: 1,
     desc: '음료 2~3잔 · 커스텀 2~3개 · 돌발 2회'
   },
@@ -1014,6 +1073,7 @@ const DIFF = {
     key: 'taste', label: '맛보기', customers: 1, drinks: [1, 1], customs: [0, 0],
     displayBase: 6000, displayPerLine: 1600, makeBase: 8000, makePerStep: 4200,
     interrupts: 0, intDrinks: [0, 0], intCustoms: [0, 0],
+    greetCount: [0, 0], greetWindow: 0,
     hints: 1, stockMul: 0,
     desc: '음료 1잔 · 옵션 없음 · 돌발 없음 · 약 30초'
   }
@@ -1029,7 +1089,8 @@ function blankStats() {
     recipeCorrect: 0, recipeWrong: 0,
     seqHits: 0, seqTotal: 0,
     interrupts: 0, intAcc: [], resumes: 0, resumeOk: 0,
-    drinksDone: 0, autoFinished: 0, hints: 0, memHints: 0, intHints: 0, refills: 0
+    drinksDone: 0, autoFinished: 0, hints: 0, memHints: 0, intHints: 0, refills: 0,
+    greetShown: 0, greetDone: 0, mades: 0
   };
 }
 const G = {
@@ -1044,7 +1105,8 @@ const G = {
   bubble: null,
   stock: {},
   stockOn: false,
-  refill: null
+  refill: null,
+  greet: { types: [], shown: 0, done: 0, active: null, timer: null, carry: null }
 };
 const POS = { lines: [], sel: -1, order: null, mode: 'customer', locked: false, hintLeft: 0 };
 
@@ -1283,7 +1345,12 @@ function consumeStock(ing) {
   if (n <= 0) return;
   G.stock[ing] = n - 1;
   renderStock();
-  if (G.stock[ing] === 0) toast('🧺 ' + STOCK[ing].label + ' 재고가 다 떨어졌어요 · 필요할 때 채워 와요');
+  if (G.stock[ing] === 0) {
+    const S0 = STOCK[ing];
+    toast((S0.emoji || '🧺') + ' ' + S0.label + (S0.make
+      ? '이(가) 다 떨어졌어요 · 필요할 때 새로 만들어요'
+      : ' 재고가 다 떨어졌어요 · 필요할 때 채워 와요'));
+  }
 }
 
 /* =========================================================
@@ -1747,6 +1814,7 @@ function distributeInterrupts(n, c) {
 }
 function startRound() {
   G.stats = blankStats();
+  initGreet();
   G.custIdx = 0;
   G.making = null;
   G.bubble = null;
@@ -2072,6 +2140,8 @@ function startCustomerMaking(lines) {
   if (G.interruptPlan[G.custIdx] > 0) {
     G.making.interruptDrinkIdx = rnd(0, lines.length - 1);
   }
+  /* 이 손님 몫의 입·퇴장 인사를 한 잔에 배정합니다. */
+  G.making.greetSlot = planCustomerGreet(G.making);
   showScreen('make');
   setupDrink();
 }
@@ -2086,6 +2156,8 @@ function setupDrink() {
   const recipe = buildRecipe(spec);
   const interruptPending = m.interruptDrinkIdx === m.idx;
   const now = performance.now();
+  const limitMs = makeLimit(recipe.length);
+  const gtake = takeGreetType(m);
   m.drink = {
     spec: spec,
     recipe: recipe,
@@ -2094,7 +2166,9 @@ function setupDrink() {
     paused: false,
     extended: false,
     limitMul: 1,
-    limit: makeLimit(recipe.length),
+    limit: limitMs,
+    greetType: gtake ? gtake.type : null,
+    greetAt: gtake ? (gtake.quick ? rnd(150, 450) : rnd(600, Math.max(1100, Math.min(2600, Math.round(limitMs * 0.3))))) : 0,
     elapsed: 0,
     resumeAt: now,
     interrupted: false,
@@ -2217,6 +2291,7 @@ function refillStepsHtml(ing, i) {
 function openRefill(ing) {
   const d = G.making && G.making.drink;
   if (!d || d.done || !STOCK[ing]) return;
+  stashGreet();
   // 타이머를 잠깐 멈춥니다. 보충 때문에 시간을 잃지 않습니다.
   if (!d.paused) {
     d.paused = true;
@@ -2225,19 +2300,22 @@ function openRefill(ing) {
   G.stats.refills++;
   G.refill = { ing: ing, i: 0 };
   const S = STOCK[ing];
+  const make = !!S.make;
+  const verb = make ? '만들기' : '채우기';
   const stepLabel = d.recipe[d.step] ? d.recipe[d.step].label : '마지막 재료';
-  playTone('soft');
+  playTone(make ? 'bell' : 'soft');
   showOverlay(
-    '<div class="ov-head">원부재료 재고 소진</div>' +
-    '<div class="refill-box">' +
+    '<div class="ov-head' + (make ? ' make' : '') + '">' + (make ? (S.emoji || '🥣') + ' 부재료 만들기 돌발' : '원부재료 재고 소진') + '</div>' +
+    (make && S.intro ? '<p class="rf-intro">' + esc(S.intro) + '</p>' : '') +
+    '<div class="refill-box' + (make ? ' make' : '') + '">' +
       '<div class="refill-ico">' + (ICON[ing] || '') + '</div>' +
-      '<div class="refill-name">' + esc(S.label) + ' 채우기</div>' +
+      '<div class="refill-name">' + esc(S.label) + ' ' + verb + '</div>' +
       '<div class="refill-steps" id="rfSteps">' + refillStepsHtml(ing, 0) + '</div>' +
       '<div class="refill-bar"><div class="refill-bar-fill" id="rfFill"></div></div>' +
-      '<button class="btn refill-tap" id="ovRefillTap" type="button"><b id="rfTapLabel">' + esc(S.taps[0]) + '</b><small id="rfTapCount">탭해서 채우기 1 / ' + S.taps.length + '</small></button>' +
+      '<button class="btn refill-tap' + (make ? ' make' : '') + '" id="ovRefillTap" type="button"><b id="rfTapLabel">' + esc(S.taps[0]) + '</b><small id="rfTapCount">' + (make ? '순서대로 탭하기 1 / ' : '탭해서 채우기 1 / ') + S.taps.length + '</small></button>' +
       '<button class="btn primary big" id="ovRefillBack" type="button" hidden>만들던 음료로 돌아가기</button>' +
     '</div>' +
-    '<p class="ov-quiet">만들던 <b>' + esc(describeSpec(d.spec)) + '</b>' + josa(describeSpec(d.spec), 'eun') + ' ‘<b>' + esc(stepLabel) + '</b>’ 단계에서 그대로 기다려요. 채우는 동안 제조 타이머도 멈춰 있어요.</p>',
+    '<p class="ov-quiet">만들던 <b>' + esc(describeSpec(d.spec)) + '</b>' + josa(describeSpec(d.spec), 'eun') + ' ‘<b>' + esc(stepLabel) + '</b>’ 단계에서 그대로 기다려요. ' + (make ? '만드는 동안' : '채우는 동안') + ' 제조 타이머도 멈춰 있어요.</p>',
     'refill'
   );
   $('#ovRefillTap').onclick = refillTap;
@@ -2250,12 +2328,13 @@ function refillTap() {
   r.i++;
   if (r.i >= S.taps.length) {
     playTone('done');
+    if (S.make) G.stats.mades++;
     $('#rfSteps').innerHTML = refillStepsHtml(r.ing, S.taps.length);
     $('#rfFill').style.width = '100%';
     const tap = $('#ovRefillTap');
     tap.classList.add('done');
     tap.disabled = true;
-    tap.innerHTML = '<b>✅ 가득 채웠어요!</b><small>이제 만들던 음료로 돌아가요</small>';
+    tap.innerHTML = '<b>' + (S.make ? '✅ ' + esc(S.label) + ' 완성!' : '✅ 가득 채웠어요!') + '</b><small>이제 만들던 음료로 돌아가요</small>';
     const back = $('#ovRefillBack');
     back.hidden = false;
     back.onclick = closeRefill;
@@ -2265,7 +2344,7 @@ function refillTap() {
   $('#rfSteps').innerHTML = refillStepsHtml(r.ing, r.i);
   $('#rfFill').style.width = Math.round(100 * r.i / S.taps.length) + '%';
   $('#rfTapLabel').textContent = S.taps[r.i];
-  $('#rfTapCount').textContent = '탭해서 채우기 ' + (r.i + 1) + ' / ' + S.taps.length;
+  $('#rfTapCount').textContent = (S.make ? '순서대로 탭하기 ' : '탭해서 채우기 ') + (r.i + 1) + ' / ' + S.taps.length;
 }
 function closeRefill() {
   const d = G.making && G.making.drink;
@@ -2279,7 +2358,7 @@ function closeRefill() {
   d.paused = false;
   d.resumeAt = performance.now();
   renderMake();
-  setCoach('재료를 채웠어요! ‘' + ingLabel + '’' + josa(ingLabel, 'eul') + ' 눌러 만들던 곳에서 이어 가요.');
+  setCoach((STOCK[r && r.ing] && STOCK[r.ing].make ? '✅ ' + STOCK[r.ing].label + ' 완성! ' : '재료를 채웠어요! ') + '‘' + ingLabel + '’' + josa(ingLabel, 'eul') + ' 눌러 만들던 곳에서 이어 가요.');
   playTone('good');
 }
 function loop() {
@@ -2294,6 +2373,11 @@ function loop() {
   bar.style.width = Math.min(100, ratio * 100) + '%';
   bar.className = 'make-timer-fill' + (ratio > 0.95 ? ' over' : (ratio > 0.7 ? ' warn' : ''));
   $('#makeClock').textContent = (used / 1000).toFixed(1) + 's';
+  if (!G.greet.active && d.greetType && used >= d.greetAt) {
+    const gt = d.greetType;
+    d.greetType = null;
+    showGreet(gt);
+  }
   if (ratio >= 1) handleTimeout();
 }
 function handleTimeout() {
@@ -2315,6 +2399,10 @@ function finishDrink(auto) {
   const d = m && m.drink;
   if (!d || d.done) return;
   d.done = true;
+  /* 아직 뜨지 않은 인사는 다음 잔으로 넘겨서 놓치지 않게 합니다. */
+  if (G.greet && d.greetType) { G.greet.carry = d.greetType; d.greetType = null; }
+  /* 인사 배너가 떠 있는 채로 잔이 끝나면, 다음 잔에서 다시 보여 줍니다. */
+  stashGreet();
   const used = d.elapsed + (d.paused ? 0 : (performance.now() - d.resumeAt));
   const sec = used / 1000;
   const ratio = used / (d.limit * d.limitMul);
@@ -2343,6 +2431,8 @@ function nextDrink() {
 function endCustomerMaking() {
   const m = G.making;
   if (!m) return;
+  /* 배정만 되고 아직 뜨지 않은 인사는 다음 손님 몫으로 남겨 둡니다. */
+  if (G.greet && m.greetSlot && !m.greetSlot.fired) G.greet.types.unshift(m.greetSlot.type);
   G.making = null;
   const next = m.custIdx + 1;
   if (next >= G.customers.length) { startReport(); return; }
@@ -2360,6 +2450,7 @@ function endCustomerMaking() {
 function openInterrupt() {
   const d = G.making && G.making.drink;
   if (!d) return;
+  stashGreet();
   d.paused = true;
   d.elapsed += performance.now() - d.resumeAt;
   d.interrupted = true;
@@ -2414,6 +2505,123 @@ function showInterruptFeedback(order, lines, res) {
 }
 
 /* =========================================================
+   돌발 인사 (제조 중 입·퇴장 인사) — 화면을 덮지 않는 슬림 배너
+   포스나 보충처럼 화면을 덮지 않고, 레시피와 재료 사이에만 잠깐 떠서
+   재료를 누르는 손을 멈추지 않고 그 자리에서 인사 버튼도 누를 수 있습니다.
+   시간이 지나면 실패·패널티 없이 조용히 사라집니다.
+   ========================================================= */
+const GREET = {
+  enter: {
+    msg: '🚪 딸랑! 손님이 들어왔어요',
+    btn: '👋 어서오세요!',
+    done: '👋 어서오세요! (+인사 완료)'
+  },
+  exit: {
+    msg: '🚪 손님이 다 드시고 나가세요',
+    btn: '🙏 감사합니다, 또 뵙겠습니다!',
+    done: '🙏 감사합니다, 또 뵙겠습니다! (+인사 완료)'
+  }
+};
+/* 입장과 퇴장이 골고루 섞이도록 번갈아 배치합니다. */
+function planGreets(n) {
+  const out = [];
+  let t = Math.random() < 0.5 ? 'enter' : 'exit';
+  for (let i = 0; i < n; i++) { out.push(t); t = t === 'enter' ? 'exit' : 'enter'; }
+  return out;
+}
+function clearGreetTimer() {
+  if (G.greet && G.greet.timer) { clearInterval(G.greet.timer); G.greet.timer = null; }
+}
+function hideGreetBanner() {
+  const el = $('#greetBanner');
+  if (!el) return;
+  el.classList.remove('out');
+  el.hidden = true;
+}
+function initGreet() {
+  clearGreetTimer();
+  const cfg = DIFF[G.diff] || DIFF.easy;
+  const n = Array.isArray(cfg.greetCount) ? rnd(cfg.greetCount[0], cfg.greetCount[1]) : 0;
+  G.greet = { types: planGreets(n), shown: 0, done: 0, active: null, timer: null, carry: null };
+  hideGreetBanner();
+}
+/* 이 손님이 인사를 한 번 맡을지 정합니다. 남은 손님이 줄수록 빠짐없이 배정됩니다. */
+function planCustomerGreet(m) {
+  const g = G.greet;
+  if (!g || !g.types.length) return null;
+  const custLeft = Math.max(1, G.customers.length - m.custIdx);
+  if (g.types.length < custLeft && Math.random() > 0.55) return null;
+  return { type: g.types.shift(), drinkIdx: rnd(0, Math.max(0, m.queue.length - 1)), fired: false };
+}
+function takeGreetType(m) {
+  const g = G.greet;
+  if (!g) return null;
+  if (g.carry) { const t = g.carry; g.carry = null; return { type: t, quick: true }; }
+  if (!m.greetSlot || m.greetSlot.drinkIdx !== m.idx || m.greetSlot.fired) return null;
+  m.greetSlot.fired = true;
+  return { type: m.greetSlot.type, quick: false };
+}
+function showGreet(type) {
+  const g = G.greet;
+  const info = GREET[type];
+  if (!g || g.active || !info) return;
+  const secs = Math.max(3, Math.round((DIFF[G.diff].greetWindow || 6000) / 1000));
+  g.active = { type: type, left: secs };
+  g.shown++;
+  G.stats.greetShown++;
+  $('#greetMsg').textContent = info.msg;
+  $('#greetBtn').textContent = info.btn;
+  $('#greetLeft').textContent = secs + '초';
+  const el = $('#greetBanner');
+  el.classList.remove('out');
+  el.hidden = false;
+  playTone('bell');
+  clearGreetTimer();
+  g.timer = setInterval(() => {
+    if (!g.active) { clearGreetTimer(); return; }
+    g.active.left -= 0.25;
+    if (g.active.left <= 0) { expireGreet(); return; }
+    const leftEl = $('#greetLeft');
+    if (leftEl) leftEl.textContent = Math.ceil(g.active.left) + '초';
+  }, 250);
+}
+function expireGreet() {
+  const g = G.greet;
+  if (!g || !g.active) return;
+  clearGreetTimer();
+  g.active = null;
+  hideGreetBanner();     // 시간이 지나면 조용히 사라집니다. 실패나 패널티는 없어요.
+}
+function answerGreet() {
+  const g = G.greet;
+  if (!g || !g.active) return;
+  const info = GREET[g.active.type];
+  clearGreetTimer();
+  g.active = null;
+  g.done++;
+  G.stats.greetDone++;
+  hideGreetBanner();
+  playTone('good');
+  toast(info.done);
+  const d = G.making && G.making.drink;
+  if (d && !d.done) {
+    setCoach('인사도 챙겼어요! ‘' + (d.recipe[d.step] ? d.recipe[d.step].label : '마지막 재료') + '’ 차례를 이어 가요.');
+  }
+}
+/* 보충·돌발 포스가 화면을 덮거나 잔이 끝나면 배너를 잠시 접어 두고 다음 잔에서 다시 보여 줍니다. */
+function stashGreet() {
+  const g = G.greet;
+  if (!g || !g.active) return;
+  clearGreetTimer();
+  const type = g.active.type;
+  g.active = null;
+  g.shown = Math.max(0, g.shown - 1);
+  G.stats.greetShown = Math.max(0, G.stats.greetShown - 1);
+  g.carry = type;
+  hideGreetBanner();
+}
+
+/* =========================================================
    힌트
    ========================================================= */
 function showHint() {
@@ -2457,7 +2665,7 @@ function areaComment(key, val) {
       '빠르기보다 순서가 먼저예요. 오늘 충분히 해냈으니 다음 판에서 조금씩 빨라져요.'
     ],
     attention: [
-      '돌발 손님을 응대하고 만들던 단계로 척 돌아왔어요. 전환의 달인이네요!',
+      '돌발 손님을 응대하고 인사까지 챙긴 뒤 만들던 단계로 척 돌아왔어요. 전환의 달인이네요!',
       '돌발 주문을 잘 처리했어요. 돌아온 뒤 첫 단계만 한 번 더 확인해 봐요.',
       '돌발 손님이 와도 만들던 음료는 멈춰 있어요. 돌아와서 몇 번째 단계였는지만 확인하면 돼요.'
     ]
@@ -2466,6 +2674,8 @@ function areaComment(key, val) {
   return lines[key][idx];
 }
 function startReport() {
+  stashGreet();
+  hideGreetBanner();
   G.making = null;
   const s = G.stats;
   const memAcc = s.memN ? s.memSum / s.memN : 0;
@@ -2476,7 +2686,9 @@ function startReport() {
   const attentionBase = s.intAcc.length
     ? (s.intAcc.reduce((a, b) => a + b, 0) / s.intAcc.length) * 100
     : 70 + 20 * resumeRate;
-  const attention = Math.round(clamp(attentionBase - s.intHints * 7, 5, 100));
+  /* 제때 인사한 만큼 주의력에 작은 가산점 (놓쳤다고 깎지 않아요) */
+  const greetBonus = s.greetShown ? Math.round(8 * (s.greetDone / s.greetShown)) : 0;
+  const attention = Math.round(clamp(attentionBase + greetBonus - s.intHints * 7, 5, 100));
   const overall = Math.round(memory * 0.4 + speed * 0.3 + attention * 0.3);
 
   const avgSec = s.secs.length ? s.secs.reduce((a, b) => a + b, 0) / s.secs.length : 0;
@@ -2502,7 +2714,7 @@ function startReport() {
   const areas = [
     { key: 'memory', ico: '🧠', name: '작업기억', val: memory, desc: '주문과 옵션을 기억해 포스에 담기' },
     { key: 'speed', ico: '⚡', name: '처리속도', val: speed, desc: '제한시간 안에 레시피대로 제조' },
-    { key: 'attention', ico: '🔔', name: '주의력', val: attention, desc: '돌발 주문 응대 후 만들던 잔으로 복귀' }
+    { key: 'attention', ico: '🔔', name: '주의력', val: attention, desc: '돌발 주문·인사 응대 후 만들던 잔으로 복귀' }
   ];
 
   $('#reportGrid').innerHTML = areas.map(a => {
@@ -2533,12 +2745,14 @@ function startReport() {
     '💡 힌트 ' + s.hints + '회'
   ];
   if (s.interrupts) chips.splice(1, 0, '🔔 돌발 ' + s.interrupts + '회 중 ' + s.resumeOk + '회 복귀');
+  if (s.greetShown) chips.push('👋 인사 ' + s.greetDone + '/' + s.greetShown + '회');
   if (tasteMode) {
     chips.length = 0;
     chips.push('⚡ 30초 코스', '⏱ 평균 제조 ' + avgSec.toFixed(1) + '초', '☕ ' + s.drinksDone + '잔 완성');
   }
   if (s.autoFinished) chips.push('🌿 시간 넉넉히 ' + s.autoFinished + '잔');
   if (s.refills) chips.push('🧺 원부재료 보충 ' + s.refills + '회');
+  if (s.mades) chips.push('🥣 부재료 만들기 ' + s.mades + '회');
   $('#reportSummary').innerHTML = chips.map(c => '<span class="sum-chip">' + esc(c) + '</span>').join('');
 
   const lowest = areas.slice().sort((a, b) => a.val - b.val)[0];
@@ -2780,6 +2994,7 @@ function bindEvents() {
     showScreen('start');
   });
   $('#btnShare').addEventListener('click', onShareScore);
+  $('#greetBtn').addEventListener('click', answerGreet);
   $('#btnStats').addEventListener('click', () => openStats('start'));
   $('#btnStatsReport').addEventListener('click', () => openStats('report'));
 }
@@ -2825,7 +3040,13 @@ window.__cafe = {
     text: G.shareText || '',
     feedback: $('#shareFeedback') && !$('#shareFeedback').hidden ? $('#shareFeedback').textContent : '',
     manualShown: !!$('#shareManual') && !$('#shareManual').hidden
-  })
+  }),
+  greet: () => (G.greet ? {
+    shown: G.greet.shown, done: G.greet.done, left: G.greet.types.length,
+    active: G.greet.active ? G.greet.active.type : null,
+    visible: $('#greetBanner') ? !$('#greetBanner').hidden : false,
+    msg: $('#greetMsg') ? $('#greetMsg').textContent : ''
+  } : null)
 };
 </script>
 </body>
