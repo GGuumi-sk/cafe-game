@@ -2168,7 +2168,7 @@ function setupDrink() {
     limitMul: 1,
     limit: limitMs,
     greetType: gtake ? gtake.type : null,
-    greetAt: gtake ? (gtake.quick ? rnd(150, 450) : rnd(600, Math.max(1100, Math.min(2600, Math.round(limitMs * 0.3))))) : 0,
+    greetAt: gtake ? (gtake.quick ? rnd(100, 300) : rnd(700, 1700)) : 0,
     elapsed: 0,
     resumeAt: now,
     interrupted: false,
@@ -2551,7 +2551,9 @@ function planCustomerGreet(m) {
   if (!g || !g.types.length) return null;
   const custLeft = Math.max(1, G.customers.length - m.custIdx);
   if (g.types.length < custLeft && Math.random() > 0.55) return null;
-  return { type: g.types.shift(), drinkIdx: rnd(0, Math.max(0, m.queue.length - 1)), fired: false };
+  /* 마지막 손님 몫은 첫 잔에 배정해 근무가 끝나기 전에 꼭 한 번은 나오게 합니다. */
+  const idx = custLeft <= 1 ? 0 : rnd(0, Math.max(0, m.queue.length - 1));
+  return { type: g.types.shift(), drinkIdx: idx, fired: false };
 }
 function takeGreetType(m) {
   const g = G.greet;
