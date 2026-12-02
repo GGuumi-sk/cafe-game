@@ -277,7 +277,7 @@
   .coach{flex:1 1 auto;font-size:13.5px;line-height:1.55;color:var(--ink2);font-weight:700;background:rgba(255,255,255,.66);border:1px dashed var(--line2);border-radius:13px;padding:11px 12px;min-height:52px;display:flex;align-items:center;word-break:keep-all}
   .coach.pop{animation:coachPop .3s ease}
   @keyframes coachPop{from{transform:scale(.985);background:#FFF4E4}to{transform:none}}
-  .ing-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:auto}
+  .ing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:auto}
   .ing-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:5px 2px;transition:all .1s ease}
   .ing-btn:active{transform:scale(.96);background:#FFF3E2;border-color:var(--caramel)}
   .ing-btn .ib-ico{display:grid;place-items:center;width:22px;height:22px}
@@ -689,7 +689,7 @@
           <ol>
             <li><b>주문 듣기</b> — 손님이 메뉴와 옵션을 말해요. 말풍선이 사라지기 전에 기억해 두세요.</li>
             <li><b>포스 입력</b> — 화면 가득 뜬 포스에 메뉴를 누르고, 온도와 옵션을 골라 담은 뒤 '주문 접수'를 눌러요. 어려우면 힌트를 볼 수 있어요(하 세 번, 중·상 두 번, 점수에 살짝 반영).</li>
-            <li><b>음료 제조</b> — 위에 뜬 레시피 순서대로 재료를 눌러요. 따뜻한 음료는 ‘컵 데우기’부터, ‘뜨거운 물’은 아메리카노·차에 들어가는 재료예요. 순서를 틀려도 괜찮아요, 부드럽게 다시 안내해 드려요.</li>
+            <li><b>음료 제조</b> — 위에 뜬 레시피 순서대로 재료를 눌러요. 따뜻한 우유 음료는 ‘우유 → 스팀(우유 데우기) → 시럽·소스 → 에스프레소’ 순서로 만들고, 따뜻한 아메리카노·차는 ‘컵 데우기’부터 시작해요. ‘뜨거운 물’은 아메리카노·차에 들어가는 재료예요. 순서를 틀려도 괜찮아요, 부드럽게 다시 안내해 드려요.</li>
             <li><b>원부재료 보충</b> — 재료 옆 숫자는 이번 근무에 남은 재고예요. 0이 된 재료가 필요하면 ‘재고 소진’ 안내와 함께 보충 화면이 열려요. 2~3번 탭해 채우면 만들던 단계 그대로 돌아가고, 채우는 동안 타이머는 멈춰요.</li>
             <li><b>돌발 손님</b> — 만들던 도중 카운터에 손님이 오면 주문을 받고, 만들던 단계로 돌아와 마저 완성해요. 받은 주문은 대기열에 들어가 다음 잔으로 만들어져요.</li>
           </ol>
@@ -981,6 +981,7 @@ function weightedPick(list) {
    SVG는 Windows·macOS·iOS·Android 어디서나 같은 모양으로 그려집니다. */
 const ICON = {
   cupwarm: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="10.4" width="10.4" height="8.6" rx="2.8" fill="#FFF4E4" stroke="#8C5622" stroke-width="1.7"/><path d="M16.4 11.9c1.5 0 2.3.9 2.3 2.1s-.8 2.1-2.3 2.1" stroke="#8C5622" stroke-width="1.7" stroke-linecap="round"/><path d="M4.6 21h13.2" stroke="#8C5622" stroke-width="1.7" stroke-linecap="round"/><path d="M9 8.2c-.95-1.15-.95-2.35 0-3.5M12 8.2c-.95-1.15-.95-2.35 0-3.5M15 8.2c-.95-1.15-.95-2.35 0-3.5" stroke="#D08F4C" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  steam:      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.8 10.6h10.4l-1 8.2a2.6 2.6 0 0 1-2.6 2.3h-3.2a2.6 2.6 0 0 1-2.6-2.3z" fill="#FBF3E6" stroke="#8C5622" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 11.6c1.5.3 2.2 1.3 2.2 2.6 0 1.1-.5 2-1.3 2.5" stroke="#8C5622" stroke-width="1.6" stroke-linecap="round"/><path d="M9.4 18.4h5.2" stroke="#D8BE9A" stroke-width="1.2" stroke-linecap="round"/><path d="M10 7.4c-1-1.2-1-2.4 0-3.6M13.8 7.4c-1-1.2-1-2.4 0-3.6" stroke="#D08F4C" stroke-width="1.6" stroke-linecap="round"/></svg>',
   ice:        '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="11" width="8.6" height="8.6" rx="1.8" fill="#E7F3FB" stroke="#5B7EA8" stroke-width="1.7"/><rect x="12.4" y="4.4" width="8" height="8" rx="1.8" fill="#F7FCFF" stroke="#5B7EA8" stroke-width="1.7"/><path d="M5.6 13.4v3.8M8.8 13.4v3.8" stroke="#BFDCEF" stroke-width="1.2" stroke-linecap="round"/><path d="M14.6 6.8v3.2M17.8 6.8v3.2" stroke="#C6E1F2" stroke-width="1.2" stroke-linecap="round"/></svg>',
   hotwater:   '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 10.6h8.8l-.8 7.6a2.8 2.8 0 0 1-2.8 2.5h-1.6a2.8 2.8 0 0 1-2.8-2.5z" fill="#F1F6FB" stroke="#5B7EA8" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6V9.2h6.8v1.4" fill="#E4EEF8" stroke="#5B7EA8" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 9.2V7.4h1.8v1.8" stroke="#5B7EA8" stroke-width="1.6"/><path d="M15 12c2.3.5 3.6 1.9 4.1 4.2" stroke="#5B7EA8" stroke-width="1.8" stroke-linecap="round"/><path d="M6.2 12.6c-1.7.4-2.5 1.3-2.5 2.5 0 1 .5 1.8 1.4 2.3" stroke="#5B7EA8" stroke-width="1.6" stroke-linecap="round"/><path d="M9.6 15.8c1.3 1 2.7 1 4 0" stroke="#8FB7DC" stroke-width="1.5" stroke-linecap="round"/></svg>',
   coldwater:  '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6c3 3.6 5.3 6.2 5.3 9a5.3 5.3 0 0 1-10.6 0c0-2.8 2.3-5.4 5.3-9z" fill="#EFF4FB" stroke="#5B7EA8" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13.2c0 1.3.8 2.3 2 2.6" stroke="#9DBEDD" stroke-width="1.4" stroke-linecap="round"/></svg>',
@@ -999,6 +1000,7 @@ const ICON = {
 
 const ING = {
   cupwarm:    { label: '컵 데우기',   sub: '컵 준비' },
+  steam:      { label: '스팀',       sub: '우유 데우기' },
   ice:        { label: '얼음' },
   hotwater:   { label: '뜨거운 물',   sub: '음료용' },
   coldwater:  { label: '찬물' },
@@ -1014,9 +1016,9 @@ const ING = {
   grapefruit: { label: '자몽청' },
   teabag:     { label: '티백' }
 };
-const ING_ORDER = ['cupwarm', 'ice', 'hotwater', 'coldwater', 'espresso', 'milk', 'oat', 'soy', 'vanilla', 'hazelnut', 'choco', 'whip', 'green', 'grapefruit', 'teabag'];
+const ING_ORDER = ['cupwarm', 'steam', 'ice', 'hotwater', 'coldwater', 'espresso', 'milk', 'oat', 'soy', 'vanilla', 'hazelnut', 'choco', 'whip', 'green', 'grapefruit', 'teabag'];
 
-/* 원부재료 재고 — 물과 컵 데우기는 무한, 나머지 재료는 이번 근무 동안 쓰는 만큼만 있습니다.
+/* 원부재료 재고 — 물과 컵 데우기·우유 스팀은 무한, 나머지 재료는 이번 근무 동안 쓰는 만큼만 있습니다.
    재고가 0이 된 재료가 레시피에 필요하면 보충 미니 인터랙션이 열리고,
    채우는 동안 제조 타이머는 멈춰서 억울하게 시간이 흐르지 않습니다.
    taps: 보충할 때 차례로 누르는 동작(2~3번), refill: 채운 뒤 재고. */
@@ -1040,10 +1042,14 @@ const STOCK = {
   teabag:     { label: '티백',           init: 3, refill: 6, taps: ['티백 상자 꺼내기', '티백 채우기', '상자 닫기'] },
   ice:        { label: '얼음',           init: 2, refill: 10, taps: ['얼음통 꺼내기', '얼음 퍼담기', '얼음통 닫기'] }
 };
+/* 매장에서 직접 만드는 부재료 — 이 셋은 판마다 최소 1회는 만들어 보게 재고를 조정합니다. */
+const MAKE_INGS = ['choco', 'whip', 'grapefruit'];
 
 /* 하 난이도는 초보자가 규칙을 익히는 구간이라 잔 수·옵션·돌발을 최소로 두고,
    주문을 듣는 시간(15초 이상)과 제조 제한시간(30초 이상), 힌트(3회),
-   초기 재고(기본의 4배)를 넉넉히 줘서 시간 압박과 당황을 거의 없앴습니다. */
+   초기 재고(기본의 4배)를 넉넉히 줘서 시간 압박과 당황을 거의 없앴습니다.
+   다만 부재료(초코소스·휘핑크림·자몽청)만은 한 판에 한 번은 직접 만들도록
+   planMakeStock()이 그 판에 쓰이는 1종의 초기 재고를 0~1로 낮춥니다. */
 const DIFF = {
   easy: {
     key: 'easy', label: '하', customers: 2, drinks: [1, 1], customs: [0, 1], simpleCustoms: true,
@@ -1100,6 +1106,7 @@ const G = {
   customers: [],
   custIdx: 0,
   interruptPlan: [],
+  interruptOrders: [],
   stats: blankStats(),
   making: null,
   bubble: null,
@@ -1267,10 +1274,33 @@ function describeSpec(s) {
 function buildRecipe(d) {
   const m = MENU_BY[d.menuId];
   const steps = [];
+  const milkKind = (m.kind === 'latte' || m.kind === 'green' || m.kind === 'choco');
+  const milkIng = d.opts.oat ? 'oat' : (d.opts.soy ? 'soy' : 'milk');
+  const milkLabel = d.opts.oat ? '오트밀크' : (d.opts.soy ? '두유' : '우유');
+  const shots = clamp(m.shots + (d.opts.shotPlus ? 1 : 0) - (d.opts.shotMinus ? 1 : 0), 0, 3);
+
+  /* 따뜻한 우유 음료는 실제 매장 순서를 따릅니다.
+     우유 계량 → 스팀으로 데우기 → 컵에 시럽·소스·파우더 → 에스프레소 → 휘핑.
+     우유가 들어가지 않는 따뜻한 음료(아메리카노·차)는 기존처럼 컵 데우기부터 시작합니다. */
+  if (milkKind && d.temp === 'HOT') {
+    steps.push({ ing: milkIng, label: milkLabel });
+    if (d.opts.mild) steps.push({ ing: milkIng, label: milkLabel + ' 조금 더' });
+    steps.push({ ing: 'steam', label: '우유 스팀' });
+    if (m.kind === 'green') steps.push({ ing: 'green', label: '녹차파우더' });
+    if (m.kind === 'choco') steps.push({ ing: 'choco', label: '초코소스' });
+    if (m.baseVanilla) steps.push({ ing: 'vanilla', label: '바닐라시럽' });
+    if (d.opts.vanilla) steps.push({ ing: 'vanilla', label: '바닐라시럽' });
+    if (d.opts.hazelnut) steps.push({ ing: 'hazelnut', label: '헤이즐넛시럽' });
+    for (let i = 0; i < shots; i++) {
+      steps.push({ ing: 'espresso', label: shots > 1 ? '에스프레소 ' + (i + 1) + '샷' : '에스프레소 1샷' });
+    }
+    if (d.opts.whip) steps.push({ ing: 'whip', label: '휘핑크림' });
+    return steps;
+  }
+
   if (d.temp === 'HOT') steps.push({ ing: 'cupwarm', label: '컵 데우기' });
   if (d.temp === 'ICE') steps.push({ ing: 'ice', label: d.opts.iceLess ? '얼음 적게' : '얼음 담기' });
 
-  let shots = clamp(m.shots + (d.opts.shotPlus ? 1 : 0) - (d.opts.shotMinus ? 1 : 0), 0, 3);
   for (let i = 0; i < shots; i++) {
     steps.push({ ing: 'espresso', label: shots > 1 ? '에스프레소 ' + (i + 1) + '샷' : '에스프레소 1샷' });
   }
@@ -1288,9 +1318,7 @@ function buildRecipe(d) {
   if (m.kind === 'green') steps.push({ ing: 'green', label: '녹차파우더' });
   if (m.kind === 'choco') steps.push({ ing: 'choco', label: '초코소스' });
 
-  if (m.kind === 'latte' || m.kind === 'green' || m.kind === 'choco') {
-    const milkIng = d.opts.oat ? 'oat' : (d.opts.soy ? 'soy' : 'milk');
-    const milkLabel = d.opts.oat ? '오트밀크' : (d.opts.soy ? '두유' : '우유');
+  if (milkKind) {
     steps.push({ ing: milkIng, label: milkLabel });
     if (d.opts.mild) steps.push({ ing: milkIng, label: milkLabel + ' 조금 더' });
   }
@@ -1310,7 +1338,8 @@ function makeLimit(steps) {
    ========================================================= */
 function resetStock() {
   G.stock = {};
-  /* 하 난이도는 초기 재고를 넉넉히(기본의 4배) 줘서 근무 중 보충 없이 끝낼 수 있게 합니다. */
+  /* 기본은 초기 재고를 난이도 배수만큼 넉넉히 채웁니다(하 = 기본의 4배).
+     부재료 만들기 빈도는 주문을 다 만든 뒤 planMakeStock()에서 따로 맞춥니다. */
   const mul = DIFF[G.diff] && DIFF[G.diff].stockMul ? DIFF[G.diff].stockMul : 1;
   Object.keys(STOCK).forEach(k => { G.stock[k] = Math.round(STOCK[k].init * mul); });
   G.stockOn = G.diff !== 'taste';     // 30초 맛보기는 재고 없이 가볍게
@@ -1351,6 +1380,60 @@ function consumeStock(ing) {
       ? '이(가) 다 떨어졌어요 · 필요할 때 새로 만들어요'
       : ' 재고가 다 떨어졌어요 · 필요할 때 채워 와요'));
   }
+}
+
+/* =========================================================
+   부재료 만들기 빈도 조정
+   판마다 최소 1회, 중·상은 1~2회는 직접 만들도록 그 판 주문에 맞춰 재고를 낮춥니다.
+   ========================================================= */
+/* 이번 판 주문(손님·돌발 모두)에서 초코소스·휘핑크림·자몽청이 각각 몇 번 쓰이는지 셉니다. */
+function makeUseCount(drinks) {
+  const use = {};
+  MAKE_INGS.forEach(k => { use[k] = 0; });
+  drinks.forEach(dr => {
+    buildRecipe(dr).forEach(s => { if (use[s.ing] != null) use[s.ing] += 1; });
+  });
+  return use;
+}
+function shiftDrinks() {
+  const out = [];
+  G.customers.forEach(c => { if (c.order && c.order.drinks) c.order.drinks.forEach(d => out.push(d)); });
+  (G.interruptOrders || []).forEach(o => { if (o && o.drinks) o.drinks.forEach(d => out.push(d)); });
+  return out;
+}
+/* 제작형 부재료가 하나도 안 나온 판은 한 잔을 초코라떼로 바꿔,
+   그 판에서 꼭 한 번은 부재료를 만들어 보게 합니다. 주문 문장도 새 메뉴에 맞춰 다시 만듭니다. */
+function ensureMakeDrink() {
+  const pool = G.customers.filter(c => c.order && c.order.drinks && c.order.drinks.length);
+  if (!pool.length) return;
+  const order = (Math.random() < 0.6 ? pool[0] : pick(pool)).order;   // 되도록 이른 주문에서 만나게
+  const drink = pick(order.drinks);
+  const menu = MENU_BY.choco_latte;
+  const avail = availableOpts(menu, drink.temp);
+  const keep = {};
+  Object.keys(drink.opts || {}).forEach(k => { if (avail.indexOf(k) >= 0) keep[k] = true; });
+  drink.menuId = menu.id;
+  drink.opts = keep;
+  order.text = orderText(order.drinks);
+}
+/* 그 판에 실제로 쓰이는 부재료의 초기 재고만 0~1로 낮춥니다.
+   두 번 이상 쓰이는 부재료는 1로 두어 한 번 쓰고 나서 만들게 하고,
+   한 번만 쓰이는 부재료는 0으로 두어 필요한 순간 바로 만들게 합니다.
+   쓰이지 않는 부재료와 일반 원부재료(에스프레소·우유·얼음 등)의 재고는 그대로 둡니다. */
+function planMakeStock() {
+  if (!G.stockOn) return;
+  let use = makeUseCount(shiftDrinks());
+  if (!MAKE_INGS.some(k => use[k] > 0)) {
+    ensureMakeDrink();
+    use = makeUseCount(shiftDrinks());
+  }
+  const used = MAKE_INGS.filter(k => use[k] > 0);   // 초코소스 우선 순서
+  if (!used.length) return;
+  const want = G.diff === 'easy' ? 1 : (G.diff === 'hard' ? 2 : rnd(1, 2));
+  used.slice(0, Math.min(want, used.length)).forEach(k => {
+    G.stock[k] = use[k] >= 2 ? 1 : 0;
+  });
+  renderStock();
 }
 
 /* =========================================================
@@ -1829,6 +1912,9 @@ function startRound() {
     ? rnd(DIFF[G.diff].interrupts[0], DIFF[G.diff].interrupts[1])
     : DIFF[G.diff].interrupts;
   G.interruptPlan = distributeInterrupts(intN, DIFF[G.diff].customers);
+  /* 돌발 주문도 미리 만들어 두고, 부재료 재고 조정이 그 내용까지 보고 판단하게 합니다. */
+  G.interruptOrders = Array.from({ length: intN }, () => generateOrder(G.diff, 'interrupt'));
+  planMakeStock();
   $('#custFace').textContent = pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
   $('#cafeMode').textContent = '주문 듣는 중';
   updateCustChip();
@@ -2271,7 +2357,8 @@ function tapIngredient(ing) {
     }
     const later = d.recipe.slice(d.step).some(s => s.ing === ing);
     if (next && later) setCoach('지금은 ‘' + next.label + '’ 차례예요. 레시피 순서를 천천히 다시 볼까요?');
-    else if (next && ing === 'cupwarm') setCoach('이번 음료는 컵을 데울 필요가 없어요. 레시피를 다시 볼까요?');
+    else if (next && ing === 'cupwarm') setCoach('이번 음료는 컵을 데울 필요가 없어요. 따뜻한 우유 음료는 ‘스팀’으로 우유를 데워요.');
+    else if (next && ing === 'steam') setCoach('스팀은 우유를 데우는 단계예요. 이 음료는 우유가 들어가지 않아 스팀이 필요 없어요.');
     else if (next && ing === 'hotwater') setCoach('뜨거운 물은 아메리카노·차에 넣는 재료예요. 컵을 데울 때는 ‘컵 데우기’를 눌러 주세요.');
     else if (next) setCoach('이번 음료에는 ‘' + (ING[ing] ? ING[ing].label : ing) + '’이(가) 들어가지 않아요. 레시피를 다시 볼까요?');
   }
@@ -2467,7 +2554,9 @@ function openInterrupt() {
   );
   $('#ovCounter').onclick = () => {
     hideOverlay();
-    const order = generateOrder(G.diff, 'interrupt');
+    const order = (G.interruptOrders && G.interruptOrders.length)
+      ? G.interruptOrders.shift()
+      : generateOrder(G.diff, 'interrupt');
     $('#cafeMode').textContent = '돌발 손님 응대';
     $('#custChip').textContent = '돌발 손님';
     $('#custFace').textContent = '🧑‍🦱';
@@ -2927,7 +3016,7 @@ function buildMenuGrid() {
 }
 function buildIngGrid() {
   $('#ingGrid').innerHTML = ING_ORDER.map(k =>
-    '<button class="ing-btn' + (k === 'cupwarm' ? ' prep' : '') + '" data-ing="' + k + '" type="button">' +
+    '<button class="ing-btn' + (k === 'cupwarm' || k === 'steam' ? ' prep' : '') + '" data-ing="' + k + '" type="button">' +
       '<span class="ib-ico">' + (ICON[k] || '') + '</span>' +
       '<span class="ib-label">' + esc(ING[k].label) + '</span>' +
       (ING[k].sub ? '<span class="ib-sub">' + esc(ING[k].sub) + '</span>' : '') +
