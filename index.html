@@ -553,7 +553,7 @@
         </div>
 
         <div class="diff-box">
-          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">음료 1~2잔 · 커스텀 1개 이하 · 돌발 1회</span></div>
+          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">음료 1잔 · 커스텀 0~1개 · 돌발 0~1회</span></div>
           <div class="diff-row" role="radiogroup" aria-label="난이도 선택">
             <button class="diff-btn is-on" data-diff="easy" role="radio" aria-checked="true"><b>하</b><span>천천히 익숙해지기</span></button>
             <button class="diff-btn" data-diff="mid" role="radio" aria-checked="false"><b>중</b><span>한 주문에 1~2잔</span></button>
@@ -587,7 +587,7 @@
           <summary>처음이신가요? 30초 안내</summary>
           <ol>
             <li><b>주문 듣기</b> — 손님이 메뉴와 옵션을 말해요. 말풍선이 사라지기 전에 기억해 두세요.</li>
-            <li><b>포스 입력</b> — 화면 가득 뜬 포스에 메뉴를 누르고, 온도와 옵션을 골라 담은 뒤 '주문 접수'를 눌러요. 어려우면 힌트를 볼 수 있어요(중·상은 두 번, 점수에 살짝 반영).</li>
+            <li><b>포스 입력</b> — 화면 가득 뜬 포스에 메뉴를 누르고, 온도와 옵션을 골라 담은 뒤 '주문 접수'를 눌러요. 어려우면 힌트를 볼 수 있어요(하 세 번, 중·상 두 번, 점수에 살짝 반영).</li>
             <li><b>음료 제조</b> — 위에 뜬 레시피 순서대로 재료를 눌러요. 따뜻한 음료는 ‘컵 데우기’부터, ‘뜨거운 물’은 아메리카노·차에 들어가는 재료예요. 순서를 틀려도 괜찮아요, 부드럽게 다시 안내해 드려요.</li>
             <li><b>원부재료 보충</b> — 재료 옆 숫자는 이번 근무에 남은 재고예요. 0이 된 재료가 필요하면 ‘재고 소진’ 안내와 함께 보충 화면이 열려요. 2~3번 탭해 채우면 만들던 단계 그대로 돌아가고, 채우는 동안 타이머는 멈춰요.</li>
             <li><b>돌발 손님</b> — 만들던 도중 카운터에 손님이 오면 주문을 받고, 만들던 단계로 돌아와 마저 완성해요. 받은 주문은 대기열에 들어가 다음 잔으로 만들어져요.</li>
@@ -667,7 +667,7 @@
     <section id="screen-pos" class="screen">
       <div class="pos-top">
         <div class="pos-title"><span class="chip" id="posChip">주문 접수</span><span class="muted" id="posHintText">기억한 주문을 포스에 담아 주세요</span></div>
-        <button id="btnHint" class="btn ghost tiny-btn">힌트 살짝 보기 (1회)</button>
+        <button id="btnHint" class="btn ghost tiny-btn">힌트 살짝 보기 (3회)</button>
       </div>
       <div class="pos-body">
         <div class="ticket-box">
@@ -724,7 +724,7 @@
           <p class="cmp-line" id="cmpLine"></p>
           <div class="cmp-next" id="cmpNext" hidden>
             <button id="btnTasteNext" class="btn next-taste" type="button">'하' 난이도로 본격 출근하기 →</button>
-            <small>본 난이도는 손님 2명 · 돌발 손님까지 있어요</small>
+            <small>본 난이도는 손님 2명 · 한 주문에 1잔씩이에요</small>
           </div>
         </div>
         <div class="report-grid" id="reportGrid"></div>
@@ -921,29 +921,36 @@ const STOCK = {
   ice:        { label: '얼음',           init: 2, refill: 10, taps: ['얼음통 꺼내기', '얼음 퍼담기', '얼음통 닫기'] }
 };
 
+/* 하 난이도는 초보자가 규칙을 익히는 구간이라 잔 수·옵션·돌발을 최소로 두고,
+   주문을 듣는 시간(15초 이상)과 제조 제한시간(30초 이상), 힌트(3회),
+   초기 재고(기본의 4배)를 넉넉히 줘서 시간 압박과 당황을 거의 없앴습니다. */
 const DIFF = {
   easy: {
-    key: 'easy', label: '하', customers: 2, drinks: [1, 2], customs: [1, 1],
-    displayBase: 6500, displayPerLine: 3000, makeBase: 7000, makePerStep: 3800,
-    interrupts: 1, intDrinks: [1, 1], intCustoms: [1, 1],
-    desc: '음료 1~2잔 · 커스텀 1개 이하 · 돌발 1회'
+    key: 'easy', label: '하', customers: 2, drinks: [1, 1], customs: [0, 1], simpleCustoms: true,
+    displayBase: 16000, displayPerLine: 3000, makeBase: 30000, makePerStep: 5000,
+    interrupts: [0, 1], intDrinks: [1, 1], intCustoms: [0, 0],
+    hints: 3, stockMul: 4,
+    desc: '음료 1잔 · 커스텀 0~1개 · 돌발 0~1회'
   },
   mid: {
     key: 'mid', label: '중', customers: 3, drinks: [1, 2], customs: [1, 2],
     displayBase: 6400, displayPerLine: 3200, makeBase: 7200, makePerStep: 3600,
     interrupts: 1, intDrinks: [1, 1], intCustoms: [1, 1],
+    hints: 2, stockMul: 1,
     desc: '음료 1~2잔 · 커스텀 1~2개 · 돌발 1회'
   },
   hard: {
     key: 'hard', label: '상', customers: 3, drinks: [2, 3], customs: [2, 3],
     displayBase: 5400, displayPerLine: 2800, makeBase: 6400, makePerStep: 3200,
     interrupts: 2, intDrinks: [1, 2], intCustoms: [1, 1],
+    hints: 2, stockMul: 1,
     desc: '음료 2~3잔 · 커스텀 2~3개 · 돌발 2회'
   },
   taste: {
     key: 'taste', label: '맛보기', customers: 1, drinks: [1, 1], customs: [0, 0],
     displayBase: 6000, displayPerLine: 1600, makeBase: 8000, makePerStep: 4200,
     interrupts: 0, intDrinks: [0, 0], intCustoms: [0, 0],
+    hints: 1, stockMul: 0,
     desc: '음료 1잔 · 옵션 없음 · 돌발 없음 · 약 30초'
   }
 };
@@ -1076,10 +1083,15 @@ function defaultTemp(menu) {
   if (menu.kind === 'tea') return Math.random() < 0.5 ? 'HOT' : 'ICE';
   return Math.random() < 0.28 ? 'HOT' : 'ICE';
 }
+/* 커스텀 개수 뽑기 — 0~1개 구간(하 난이도·돌발)은 '가끔 하나' 정도로만 나오게 확률을 낮춥니다. */
+function customTarget(range) {
+  if (range[0] === 0 && range[1] === 1) return Math.random() < 0.6 ? 0 : 1;
+  return rnd(range[0], range[1]);
+}
 function generateOrder(level, kind) {
   const d = DIFF[level];
   const n = kind === 'interrupt' ? rnd(d.intDrinks[0], d.intDrinks[1]) : rnd(d.drinks[0], d.drinks[1]);
-  const target = kind === 'interrupt' ? rnd(d.intCustoms[0], d.intCustoms[1]) : rnd(d.customs[0], d.customs[1]);
+  const target = customTarget(kind === 'interrupt' ? d.intCustoms : d.customs);
   const menus = shuffle(MENUS).slice(0, n);
   const drinks = menus.map(m => ({ menuId: m.id, temp: defaultTemp(m), opts: {} }));
   let guard = 0, placed = 0;
@@ -1091,7 +1103,7 @@ function generateOrder(level, kind) {
     );
     if (!avail.length) continue;
     let pool = avail;
-    if (kind === 'interrupt') {
+    if (kind === 'interrupt' || d.simpleCustoms) {
       const simple = avail.filter(o => SIMPLE_OPTS.indexOf(o) >= 0);
       if (simple.length) pool = simple;
     }
@@ -1172,7 +1184,9 @@ function makeLimit(steps) {
    ========================================================= */
 function resetStock() {
   G.stock = {};
-  Object.keys(STOCK).forEach(k => { G.stock[k] = STOCK[k].init; });
+  /* 하 난이도는 초기 재고를 넉넉히(기본의 4배) 줘서 근무 중 보충 없이 끝낼 수 있게 합니다. */
+  const mul = DIFF[G.diff] && DIFF[G.diff].stockMul ? DIFF[G.diff].stockMul : 1;
+  Object.keys(STOCK).forEach(k => { G.stock[k] = Math.round(STOCK[k].init * mul); });
   G.stockOn = G.diff !== 'taste';     // 30초 맛보기는 재고 없이 가볍게
   G.refill = null;
   renderStock();
@@ -1448,7 +1462,10 @@ function startRound() {
     order: generateOrder(G.diff, 'customer'),
     accepted: null
   }));
-  G.interruptPlan = distributeInterrupts(DIFF[G.diff].interrupts, DIFF[G.diff].customers);
+  const intN = Array.isArray(DIFF[G.diff].interrupts)
+    ? rnd(DIFF[G.diff].interrupts[0], DIFF[G.diff].interrupts[1])
+    : DIFF[G.diff].interrupts;
+  G.interruptPlan = distributeInterrupts(intN, DIFF[G.diff].customers);
   $('#custFace').textContent = pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
   $('#cafeMode').textContent = '주문 듣는 중';
   updateCustChip();
@@ -1540,12 +1557,13 @@ function finishListen() {
    POS
    ========================================================= */
 function openPos(order, mode) {
+  const d = DIFF[G.diff];
   POS.order = order;
   POS.mode = mode;
   POS.lines = [];
   POS.sel = -1;
   POS.locked = false;
-  POS.hintLeft = (G.diff === 'mid' || G.diff === 'hard') ? 2 : 1;
+  POS.hintLeft = d.hints || 1;
   $('#posChip').textContent = mode === 'interrupt' ? '돌발 주문 접수' : '주문 접수';
   $('#posHintText').textContent = mode === 'interrupt'
     ? '카운터 주문을 담아 주세요'
@@ -2235,7 +2253,7 @@ function startReport() {
     attention: '돌발 손님이 오면 한 번 깊게 숨 쉬고, 돌아와서 지금 몇 번째 단계였는지 먼저 확인해 보세요.'
   };
   $('#reportTip').innerHTML = '<b>다음 판을 위한 작은 팁</b>' + esc(tasteMode
-    ? '맛보기는 한 잔만 만드는 짧은 코스예요. 본 난이도에서는 주문이 여러 잔으로 늘어나니, 메뉴 → 온도 → 옵션 순서로 기억해 보세요.'
+    ? '맛보기는 한 잔만 만드는 짧은 코스예요. 본 난이도에서는 손님이 두 명 오고 옵션도 가끔 붙으니, 메뉴 → 온도 → 옵션 순서로 기억해 보세요.'
     : tips[lowest.key]);
   $('#reportSummary').innerHTML += '<span class="sum-chip">오늘의 총점 ' + overall + '점</span>';
 
