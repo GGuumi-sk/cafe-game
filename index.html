@@ -2234,10 +2234,10 @@ function startReport() {
 
   const chips = [
     '⏱ 평균 제조 ' + avgSec.toFixed(1) + '초',
-    '🔔 돌발 ' + s.interrupts + '회 중 ' + s.resumeOk + '회 복귀',
     '☕ ' + s.drinksDone + '잔 완성',
     '💡 힌트 ' + s.hints + '회'
   ];
+  if (s.interrupts) chips.splice(1, 0, '🔔 돌발 ' + s.interrupts + '회 중 ' + s.resumeOk + '회 복귀');
   if (tasteMode) {
     chips.length = 0;
     chips.push('⚡ 30초 코스', '⏱ 평균 제조 ' + avgSec.toFixed(1) + '초', '☕ ' + s.drinksDone + '잔 완성');
