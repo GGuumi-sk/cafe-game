@@ -1717,6 +1717,8 @@ function bindStats() {
   });
 }
 function openStats(from) {
+  statsView.area = 'all';   // 열 때는 늘 전체 기록부터 보여 줌
+  statsView.diff = 'all';
   playTone('pop');
   trackEvent('stats_open', { from: from || G.screen, rounds: statsAllHistory().length });
   renderStats();
