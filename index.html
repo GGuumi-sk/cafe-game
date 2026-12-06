@@ -86,7 +86,7 @@
   .hero h1{font-size:clamp(28px,7.2vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;margin-top:6px}
   .hero h1 .hl{color:var(--caramel3);position:relative}
   .hero h1 .hl::after{content:"";position:absolute;left:2%;right:2%;bottom:-4px;height:8px;background:linear-gradient(90deg,rgba(242,200,121,.65),rgba(242,200,121,.15));border-radius:99px;z-index:-1}
-  .lead{margin-top:10px;color:var(--ink2);font-size:14.5px;line-height:1.7}
+  .lead{margin-top:10px;color:var(--ink2);font-size:14.5px;line-height:1.7;word-break:keep-all}
   .lead b{color:var(--ink);font-weight:800}
   .area-cards{display:grid;grid-template-columns:1fr;gap:9px}
   .area-card{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--shadow-s)}
@@ -125,6 +125,19 @@
   .btn.taste .taste-txt b{font-size:15.5px;font-weight:900;letter-spacing:-.01em}
   .btn.taste .taste-txt small{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.9)}
   .taste-sub{font-size:11px;color:var(--ink3);text-align:center;line-height:1.5}
+  /* 첫 화면 신호: 카운터에 도착한 주문서 한 장 (안내문이 아니라 가게 풍경처럼) */
+  .slip{display:flex;align-items:center;gap:10px;background:#FFFDF7;border:1px dashed #E3C9A6;border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-s);text-align:left}
+  .slip-ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#FFF1DE;display:grid;place-items:center;font-size:17px}
+  .slip-txt{min-width:0;flex:1 1 auto}
+  .slip-txt b{display:block;font-size:13.5px;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+  .slip-txt small{display:block;font-size:11.5px;color:var(--ink2);line-height:1.5;margin-top:1px;word-break:keep-all}
+  .slip-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:var(--mint3);letter-spacing:.06em}
+  .slip-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint2);animation:liveDot 2.6s ease-out infinite}
+  @keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(80,150,110,.45)}70%{box-shadow:0 0 0 7px rgba(80,150,110,0)}100%{box-shadow:0 0 0 0 rgba(80,150,110,0)}}
+  .cta-hint{text-align:center;font-size:12px;color:var(--ink2);line-height:1.5}
+  /* 오픈 버튼에 잔잔히 번지는 불빛 */
+  .btn.primary.start-ready{animation:ctaGlow 3.2s ease-in-out infinite}
+  @keyframes ctaGlow{0%,100%{box-shadow:0 9px 20px rgba(176,114,47,.28)}50%{box-shadow:0 9px 24px rgba(176,114,47,.4),0 0 0 5px rgba(216,154,91,.15)}}
   .safety{color:var(--ink2);font-size:12px;line-height:1.65;text-align:center;background:rgba(255,255,255,.55);border:1px dashed var(--line2);border-radius:14px;padding:10px 12px}
   .safety b{color:var(--ink)}
   details.tips{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:2px 13px}
@@ -626,7 +639,16 @@
         <div class="hero">
           <div class="hero-cup" aria-hidden="true">☕</div>
           <h1>오늘도 오픈!<br><span class="hl">두뇌 카페</span></h1>
-          <p class="lead">카페 알바 하루, 한 판이면 충분해요.<br><b>작업기억 · 처리속도 · 주의력</b>을 가볍게 깨워 보세요.<br>손님 주문 외우고, 돌발 손님까지 넘길 수 있을까요?</p>
+          <p class="lead">카운터에 첫 손님이 서 있어요.<br><b>작업기억 · 처리속도 · 주의력</b>으로 돌아가는 카페 알바, 한&nbsp;판이면 충분해요.<br>주문 한 건, 음료 한 잔부터.</p>
+        </div>
+
+        <div class="slip">
+          <span class="slip-ico" aria-hidden="true">🧾</span>
+          <span class="slip-txt">
+            <b>주문서 1장 도착</b>
+            <small>첫 손님 대기 중<br>한 판 마치면 오늘 기록이 남아요</small>
+          </span>
+          <span class="slip-live" aria-hidden="true">OPEN</span>
         </div>
 
         <div class="today-card" id="todayCard" aria-live="polite">
@@ -658,9 +680,9 @@
         <div class="taste-box">
           <button id="btnTaste" class="btn taste" type="button">
             <span class="taste-ico" aria-hidden="true">⚡</span>
-            <span class="taste-txt"><b>30초 컷 맛보기</b><small>설명 없이 한 잔만 만들고 가기 · 점수도 남겨 드려요</small></span>
+            <span class="taste-txt"><b>30초 컷 맛보기</b><small>주문서 한 장, 한 잔만 내려 보고 가기 · 점수도 남겨 드려요</small></span>
           </button>
-          <p class="taste-sub">처음이라면 여기서 바로 감을 잡아 보세요.</p>
+          <p class="taste-sub">한 잔만 먼저 내려 볼까요? 맛보기 기록도 남아요.</p>
         </div>
 
         <div class="area-cards">
@@ -679,15 +701,16 @@
         </div>
 
         <div class="diff-box">
-          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">음료 1잔 · 커스텀 0~1개 · 돌발 0~1회</span></div>
+          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">손님 2명 · 한 번에 1잔 · 힌트 3회</span></div>
           <div class="diff-row" role="radiogroup" aria-label="난이도 선택">
-            <button class="diff-btn is-on" data-diff="easy" role="radio" aria-checked="true"><b>하</b><span>천천히 익숙해지기</span></button>
+            <button class="diff-btn is-on" data-diff="easy" role="radio" aria-checked="true"><b>하</b><span>첫 출근 코스</span></button>
             <button class="diff-btn" data-diff="mid" role="radio" aria-checked="false"><b>중</b><span>한 주문에 1~2잔</span></button>
             <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false"><b>상</b><span>2~3잔 · 돌발 2회</span></button>
           </div>
         </div>
 
-        <button id="btnStart" class="btn primary big">카페 오픈하기</button>
+        <button id="btnStart" class="btn primary big start-ready">☕ 카페 오픈하기</button>
+        <p class="cta-hint">문을 열면 첫 손님이 들어와요 · 한 판이면 오늘의 미션 결과까지.</p>
 
         <p class="safety">이 게임은 병원 검사나 전문가 상담을 대신하지 않는 <b>일상 두뇌 워밍업 놀이</b>예요. 점수는 오늘의 컨디션을 보는 참고로만 가볍게 봐 주세요. 출근 기록은 이 브라우저에만 저장돼요.</p>
 
@@ -868,7 +891,7 @@
           <p class="cmp-line" id="cmpLine"></p>
           <div class="cmp-next" id="cmpNext" hidden>
             <button id="btnTasteNext" class="btn next-taste" type="button">'하' 난이도로 본격 출근하기 →</button>
-            <small>본 난이도는 손님 2명 · 한 주문에 1잔씩이에요</small>
+            <small>본 난이도는 손님 2명 · 한 번에 1잔 · 힌트 3회예요</small>
           </div>
         </div>
         <div class="report-grid" id="reportGrid"></div>
@@ -1103,7 +1126,7 @@ const DIFF = {
     interrupts: [0, 1], intDrinks: [1, 1], intCustoms: [0, 0],
     greetCount: [0, 1], greetWindow: 7000,
     hints: 3, stockMul: 4,
-    desc: '음료 1잔 · 커스텀 0~1개 · 돌발 0~1회'
+    desc: '손님 2명 · 한 번에 1잔 · 힌트 3회'
   },
   mid: {
     key: 'mid', label: '중', customers: 3, drinks: [1, 2], customs: [1, 2],
@@ -1111,7 +1134,7 @@ const DIFF = {
     interrupts: 1, intDrinks: [1, 1], intCustoms: [1, 1],
     greetCount: [1, 2], greetWindow: 6000,
     hints: 2, stockMul: 1,
-    desc: '음료 1~2잔 · 커스텀 1~2개 · 돌발 1회'
+    desc: '손님 3명 · 한 번에 1~2잔 · 돌발 1회'
   },
   hard: {
     key: 'hard', label: '상', customers: 3, drinks: [2, 3], customs: [2, 3],
@@ -1119,7 +1142,7 @@ const DIFF = {
     interrupts: 2, intDrinks: [1, 2], intCustoms: [1, 1],
     greetCount: [2, 2], greetWindow: 5000,
     hints: 2, stockMul: 1,
-    desc: '음료 2~3잔 · 커스텀 2~3개 · 돌발 2회'
+    desc: '손님 3명 · 한 번에 2~3잔 · 돌발 2회'
   },
   taste: {
     key: 'taste', label: '맛보기', customers: 1, drinks: [1, 1], customs: [0, 0],
@@ -1691,9 +1714,9 @@ function renderStartStatus() {
     } else if (Number(rec.best.taste) > 0) {
       sub = '맛보기 최고 ' + rec.best.taste + '점 · 이제 본 난이도에 도전!';
     } else if (rec.days.length) {
-      sub = '이 난이도 기록은 아직 없어요';
+      sub = '이 난이도 첫 기록, 지금 남겨 볼까요?';
     } else {
-      sub = '기록은 이 브라우저에만 저장돼요';
+      sub = '첫 판을 마치면 오늘의 최고 기록이 남아요';
     }
     $('#todayBest').textContent = sub;
   }
@@ -2938,7 +2961,7 @@ function startReport() {
   $('#cmpLine').innerHTML = cmpLine;
   $('#cmpNext').hidden = !tasteMode;
   $('#btnAgain').textContent = tasteMode ? '⚡ 맛보기 한 번 더' : '같은 난이도로 다시 도전';
-  $('#btnChange').textContent = tasteMode ? '난이도 골라서 본격 출근' : '난이도 바꾸기';
+  $('#btnChange').textContent = tasteMode ? '난이도 골라서 본격 출근' : '다른 난이도로 출근하기';
   const statsSub = $('#btnStatsReport') && $('#btnStatsReport').querySelector('small');
   if (statsSub) {
     statsSub.textContent = tasteMode
