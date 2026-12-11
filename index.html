@@ -358,6 +358,55 @@
   .btn.refill-tap.make small{color:#9A7048}
   .btn[hidden]{display:none}
 
+  /* ---------- 부재료 암산 미션 (난이도 상) ---------- */
+  .overlay-card.math{max-width:440px;padding:16px 15px 14px}
+  .mm-head{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;font-weight:900;letter-spacing:-.02em;color:#7A421C;line-height:1.25;margin-bottom:9px}
+  .mm-badge{font-size:10.5px;font-weight:900;color:#8A4E22;background:#FBE9D4;border:1px solid #E3B683;border-radius:999px;padding:3px 9px;letter-spacing:0}
+  .mm-panel{background:#FFF6E8;border:1px solid #EBC79A;border-radius:14px;padding:8px 11px;text-align:left;margin-bottom:8px}
+  .mm-panel-t{font-size:10.5px;font-weight:900;color:#A9705A;letter-spacing:.02em;margin-bottom:3px}
+  .mm-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+  .mm-row b{font-size:13.5px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+  .mm-row + .mm-row{border-top:1px dashed #EED9BC;margin-top:3px;padding-top:3px}
+  .mm-sum{font-size:11px;font-weight:800;color:#8A6A4A;margin-top:4px}
+  .mm-mission{background:linear-gradient(180deg,#FBE9D4,#F6DCBE);border:1.5px solid #E3B683;border-radius:14px;padding:7px 11px 8px;margin-bottom:10px;text-align:left}
+  .mm-mission-t{font-size:10.5px;font-weight:900;color:#A9705A;letter-spacing:.02em}
+  .mm-mission b{display:block;font-size:16.5px;font-weight:900;color:#7A421C;letter-spacing:-.02em;line-height:1.3;margin-top:1px}
+  .mm-mission small{display:block;font-size:11px;font-weight:800;color:#9A7048;margin-top:2px}
+  .mm-step{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--caramel3);margin:0 0 4px;text-align:left}
+  .mm-step .n{width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:var(--caramel);color:#fff;font-size:10.5px;display:grid;place-items:center}
+  #mmStep1Head[hidden]{display:none}
+  .mm-q{font-size:12.5px;line-height:1.55;color:var(--ink2);text-align:left;margin:0 0 7px;word-break:keep-all}
+  .mm-q b{color:var(--ink)}
+  .mm-opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .mm-opt{width:100%;padding:10px 8px;border-radius:12px;background:#fff;border:1.5px solid var(--line2);font-size:13px;font-weight:900;color:var(--ink);line-height:1.35;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .mm-opt:active{transform:scale(.99)}
+  .mm-opt.wrong{border-color:#E3A28C;background:#FDECE5;color:#A9705A;animation:shake .28s ease}
+  .mm-opt.correct{border-color:#CFE8D8;background:#EAF6EE;color:var(--mint3)}
+  .mm-opt:disabled{opacity:.5}
+  .mm-picked{font-size:12.5px;font-weight:900;color:var(--mint3);background:#EAF6EE;border:1px solid #CFE8D8;border-radius:11px;padding:9px 10px;line-height:1.45;word-break:keep-all}
+  .mm-scale{display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border:1.5px dashed #E3B683;border-radius:14px;padding:7px 10px 6px;margin:1px 0 8px}
+  .mm-scale-t{font-size:10.5px;font-weight:900;color:#A9705A;letter-spacing:.02em}
+  .mm-scale b{font-size:30px;font-weight:900;letter-spacing:-.03em;color:#7A421C;font-variant-numeric:tabular-nums;line-height:1.05}
+  .mm-scale small{font-size:14px;font-weight:900;color:#A9705A;margin-left:2px}
+  .mm-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mm-pad{padding:11px 0;border-radius:11px;background:#fff;border:1.5px solid var(--line2);font-size:13px;font-weight:900;color:var(--caramel3);font-variant-numeric:tabular-nums}
+  .mm-pad.minus{background:#FFFCF7;border-color:#F0DCC9;color:#A9705A}
+  .mm-pad:active{transform:scale(.97)}
+  .mm-pad:disabled{opacity:.35}
+  .mm-reset{width:100%;margin-top:6px;padding:7px;font-size:11.5px;font-weight:800;color:var(--ink3);background:none;border:1px dashed var(--line2);border-radius:10px}
+  .mm-reset:disabled{opacity:.4}
+  .btn.mm-check{margin-top:8px;font-size:15px;padding:12px}
+  .mm-fb{font-size:12px;line-height:1.55;font-weight:800;border-radius:11px;padding:8px 10px;margin-top:7px;text-align:left;word-break:keep-all}
+  .mm-fb.warn{color:#A9705A;background:#FDECE5;border:1px solid #F3D6C8}
+  .mm-fb.good{color:var(--mint3);background:#EAF6EE;border:1px solid #CFE8D8}
+  .mm-fb[hidden]{display:none}
+  .mm-done{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:10px;padding:11px 10px;background:linear-gradient(180deg,#EAF6EE,#DCEFE3);border:1px solid #CFE8D8;border-radius:15px}
+  .mm-done[hidden]{display:none}
+  .mm-done-ico{font-size:24px;line-height:1}
+  .mm-done-t{font-size:15px;font-weight:900;color:var(--mint3);letter-spacing:-.01em}
+  .mm-done-s{font-size:11.5px;font-weight:800;color:#4E7A60;line-height:1.5;word-break:keep-all;text-align:center}
+  .mm-done .btn{width:100%;margin-top:4px}
+
   /* ---------- report ---------- */
   #screen-report{overflow-y:auto;overflow-x:hidden}
   .report-wrap{display:flex;flex-direction:column;gap:13px;max-width:860px;width:100%;margin:0 auto;padding:2px}
@@ -739,6 +788,7 @@
             <li><b>포스 입력</b> — 화면 가득 뜬 포스에 메뉴를 누르고, 온도와 옵션을 골라 담은 뒤 '주문 접수'를 눌러요. 어려우면 힌트를 볼 수 있어요(하 세 번, 중·상 두 번, 점수에 살짝 반영).</li>
             <li><b>음료 제조</b> — 위에 뜬 레시피 순서대로 재료를 눌러요. 따뜻한 우유 음료는 ‘우유 → 스팀(우유 데우기) → 시럽·소스 → 에스프레소’ 순서로 만들고, 따뜻한 아메리카노·차는 ‘컵 데우기’부터 시작해요. ‘뜨거운 물’은 아메리카노·차에 들어가는 재료예요. 순서를 틀려도 괜찮아요, 부드럽게 다시 안내해 드려요.</li>
             <li><b>원부재료 보충</b> — 재료 옆 숫자는 이번 근무에 남은 재고예요. 0이 된 재료가 필요하면 ‘재고 소진’ 안내와 함께 보충 화면이 열려요. 2~3번 탭해 채우면 만들던 단계 그대로 돌아가고, 채우는 동안 타이머는 멈춰요.</li>
+            <li><b>부재료 만들기 (난이도 상)</b> — 초코소스·휘핑크림·자몽청을 만들 때는 오늘의 배합(반배합·1.5배합·2배합)이 걸려요. 기본 레시피를 보고 알맞은 재료 양을 고른 뒤, 두 재료를 합친 총 g을 +500·+100·+50·+10 버튼으로 맞추면 완성돼요. 제한시간은 없어요.</li>
             <li><b>돌발 손님</b> — 만들던 도중 카운터에 손님이 오면 주문을 받고, 만들던 단계로 돌아와 마저 완성해요. 받은 주문은 대기열에 들어가 다음 잔으로 만들어져요.</li>
           </ol>
         </details>
@@ -2435,6 +2485,224 @@ function tapIngredient(ing) {
 let rafId = null;
 
 /* =========================================================
+   부재료 암산 미션 — 난이도 상
+   부재료(초코소스·휘핑크림·자몽청)를 만들 때, 기본 레시피에 오늘의 배합을
+   적용해 1단계는 재료 양을 선택지에서 고르고, 2단계는 완성 총 용량을
+   +/− 버튼으로 맞춥니다. 제한시간은 없고 그동안 제조 타이머는 멈춰 있습니다.
+   ========================================================= */
+const MM_RECIPES = {
+  choco: [
+    { parts: [{ n: '초콜릿 파우더', g: 660 }, { n: '물', g: 1000, water: true }] },
+    { parts: [{ n: '초콜릿 파우더', g: 480 }, { n: '물', g: 800, water: true }] }
+  ],
+  whip: [
+    { parts: [{ n: '생크림', g: 500 }, { n: '설탕', g: 40 }] },
+    { parts: [{ n: '생크림', g: 600 }, { n: '설탕', g: 60 }] }
+  ],
+  grapefruit: [
+    { parts: [{ n: '자몽 과육', g: 400 }, { n: '설탕', g: 200 }] },
+    { parts: [{ n: '자몽 과육', g: 500 }, { n: '설탕', g: 200 }] }
+  ]
+};
+const MM_MULS = [
+  { v: 0.5, name: '반배합', desc: '기본 레시피의 절반' },
+  { v: 1.5, name: '1.5배합', desc: '기본 레시피의 한 배 반' },
+  { v: 2,   name: '2배합',   desc: '기본 레시피의 두 배' }
+];
+let mmLastMul = null;
+
+/* 모든 배합 결과가 10g 단위가 되도록 맞춥니다(2단계 +10g/−10g 버튼으로 딱 맞출 수 있게). */
+function mmRound(g) { return Math.max(10, Math.round(g / 10) * 10); }
+function mmPartText(p, g) {
+  return esc(p.n) + ' ' + (p.water ? g + 'mL (' + g + 'g)' : g + 'g');
+}
+function mmPairText(parts, grams) {
+  return parts.map((p, i) => mmPartText(p, grams[i])).join(' + ');
+}
+function mmAmountText(p) {
+  if (p.water) return p.g >= 1000 ? (p.g / 1000) + 'L (' + p.g + 'g)' : p.g + 'mL (' + p.g + 'g)';
+  return p.g + 'g';
+}
+/* 오늘의 배합 문제 한 세트를 만듭니다. 배합 배수와 기본 레시피는 매번 달라집니다. */
+function mmBuild(ing) {
+  const sets = MM_RECIPES[ing] || MM_RECIPES.choco;
+  const set = pick(sets);
+  const pool = MM_MULS.filter(m => m.v !== mmLastMul);
+  const mul = pick(pool.length ? pool : MM_MULS);
+  mmLastMul = mul.v;
+  const base = set.parts.map(p => p.g);
+  const correct = base.map(g => mmRound(g * mul.v));
+  const total = correct.reduce((a, b) => a + b, 0);
+  /* 헷갈리기 쉬운 오답: 한쪽 재료만 배합하기, 배수를 반대로 쓰기, 한 번 더 줄이기 */
+  const alts = [
+    [base[0], correct[1]],
+    [correct[0], base[1]],
+    base.map(g => mmRound(g * (mul.v === 0.5 ? 2 : 0.5))),
+    base.map(g => mmRound(g * (mul.v * 0.5))),
+    base.map(g => mmRound(g * (mul.v === 2 ? 1.5 : 2)))
+  ];
+  const opts = [correct];
+  alts.forEach(c => {
+    if (c.some(g => !(g > 0))) return;
+    if (opts.some(o => o[0] === c[0] && o[1] === c[1])) return;
+    opts.push(c);
+  });
+  /* 정답은 항상 넣고, 오답 후보 중 셋을 골라 섞습니다. */
+  const choices = [correct].concat(shuffle(opts.slice(1)).slice(0, 3));
+  return { set: set, mul: mul, base: base, correct: correct, total: total, opts: shuffle(choices) };
+}
+/* 2단계에서 쓰는 +/− 용량 버튼 */
+function mmPadHtml() {
+  const plus = [500, 100, 50, 10].map(v => '<button class="mm-pad" type="button" data-add="' + v + '">+' + v + 'g</button>').join('');
+  const minus = [500, 100, 50, 10].map(v => '<button class="mm-pad minus" type="button" data-add="-' + v + '">−' + v + 'g</button>').join('');
+  return '<div class="mm-pads" id="mmPads">' + plus + minus + '</div>' +
+         '<button class="mm-reset" type="button" id="mmReset">0g부터 다시 맞추기</button>';
+}
+function mmMissionHtml(ing, m, stepLabel) {
+  const d = G.making && G.making.drink;
+  const S = STOCK[ing];
+  const baseTotal = m.base.reduce((a, b) => a + b, 0);
+  const hasWater = m.set.parts.some(p => p.water);
+  return '<div class="mm-head">' + (S.emoji || '🥣') + ' ' + esc(S.label) + ' 만들기' +
+      '<span class="mm-badge">암산 미션 · 난이도 상</span></div>' +
+    '<div class="mm-panel">' +
+      '<div class="mm-panel-t">기본 레시피 (1회분)</div>' +
+      m.set.parts.map(p => '<div class="mm-row"><span>' + esc(p.n) + '</span><b>' + mmAmountText(p) + '</b></div>').join('') +
+      '<div class="mm-sum">한 번에 합치면 ' + baseTotal + 'g</div>' +
+    '</div>' +
+    '<div class="mm-mission">' +
+      '<div class="mm-mission-t">오늘의 미션</div>' +
+      '<b>' + esc(m.mul.name) + '(' + m.mul.v + '배)으로 만들기</b>' +
+      '<small>' + esc(m.mul.desc) + ' · 제한시간 없이 천천히 계산해요</small>' +
+    '</div>' +
+    '<div class="mm-step"><span class="n">1</span>재료 계량</div>' +
+    '<div id="mmStep1Head">' +
+      '<p class="mm-q">이번 배합에 맞는 재료 양을 골라 주세요.</p>' +
+    '</div>' +
+    '<div class="mm-opts" id="mmOpts">' +
+      m.opts.map((o, i) => '<button class="mm-opt" type="button" data-i="' + i + '">' + mmPairText(m.set.parts, o) + '</button>').join('') +
+    '</div>' +
+    '<div class="mm-fb" id="mmFb" hidden></div>' +
+    '<div id="mmStep2" hidden>' +
+      '<div class="mm-step" style="margin-top:12px"><span class="n">2</span>완성 용량 맞추기</div>' +
+      '<p class="mm-q">방금 계량한 재료를 <b>모두 합치면 몇 g</b>이 될까요? ' + (hasWater ? '(1L = 1000g)' : '(단위는 모두 g)') + '</p>' +
+      '<div class="mm-scale"><span class="mm-scale-t">지금 맞춘 용량</span><div><b id="mmVal">0</b><small>g</small></div></div>' +
+      '<div class="mm-fb" id="mmFb2" hidden></div>' +
+      mmPadHtml() +
+      '<button class="btn primary mm-check" id="mmCheck" type="button">이 용량으로 마무리</button>' +
+    '</div>' +
+    '<div class="mm-done" id="mmDone" hidden></div>' +
+    '<p class="ov-quiet">만들던 <b>' + esc(describeSpec(d.spec)) + '</b>' + josa(describeSpec(d.spec), 'eun') + ' ‘<b>' + esc(stepLabel) + '</b>’ 단계에서 그대로 기다려요. 만드는 동안 제조 타이머도 멈춰 있어요.</p>';
+}
+function openMathMission(ing, stepLabel) {
+  const d = G.making && G.making.drink;
+  if (!d || !STOCK[ing]) return;
+  const m = mmBuild(ing);
+  G.refill = { ing: ing, i: 0, mm: m, phase: 1, val: 0, miss1: 0, miss2: 0, done: false };
+  playTone('bell');
+  showOverlay(mmMissionHtml(ing, m, stepLabel), 'math');
+  $$('#mmOpts .mm-opt').forEach(btn => { btn.onclick = () => mmPick(btn, Number(btn.dataset.i)); });
+  $$('#mmPads .mm-pad').forEach(btn => { btn.onclick = () => mmAdd(Number(btn.dataset.add)); });
+  $('#mmReset').onclick = () => { G.refill.val = 0; mmShowVal(); };
+  $('#mmCheck').onclick = mmCheck;
+  mmShowVal();
+}
+function mmShowVal() {
+  const r = G.refill;
+  const el = $('#mmVal');
+  if (!r || !el) return;
+  el.textContent = String(r.val);
+  $$('#mmPads .mm-pad.minus').forEach(b => { b.disabled = r.val <= 0 || r.done; });
+}
+function mmPick(btn, i) {
+  const r = G.refill;
+  if (!r || !r.mm || r.done || r.phase !== 1) return;
+  const m = r.mm;
+  const got = m.opts[i];
+  if (!got) return;
+  if (got[0] === m.correct[0] && got[1] === m.correct[1]) {
+    playTone('good');
+    r.phase = 2;
+    const opts = $('#mmOpts');
+    if (opts) opts.outerHTML = '<div class="mm-picked" id="mmPicked">✓ ' + mmPairText(m.set.parts, m.correct) + ' 넣기</div>';
+    const s1head = $('#mmStep1Head');
+    if (s1head) s1head.hidden = true;
+    const fb = $('#mmFb');
+    if (fb) { fb.hidden = false; fb.className = 'mm-fb good'; fb.textContent = '계량 맞았어요. 이제 합친 무게를 맞춰 볼까요?'; }
+    const s2 = $('#mmStep2');
+    if (s2) {
+      s2.hidden = false;
+      setTimeout(() => { try { s2.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 60);
+    }
+    r.val = 0;
+    mmShowVal();
+    return;
+  }
+  r.miss1++;
+  playTone('soft');
+  btn.classList.remove('wrong');
+  void btn.offsetWidth;
+  btn.classList.add('wrong');
+  const fb = $('#mmFb');
+  if (fb) {
+    fb.hidden = false;
+    fb.className = 'mm-fb warn';
+    fb.textContent = '비율을 다시 한 번 계산해 볼까요? 기본 레시피 두 재료에 같은 배합을 똑같이 적용해 주세요.';
+  }
+}
+function mmAdd(v) {
+  const r = G.refill;
+  if (!r || !r.mm || r.done || r.phase !== 2) return;
+  r.val = Math.max(0, Math.min(9999, r.val + v));
+  playTone('pop');
+  mmShowVal();
+}
+function mmCheck() {
+  const r = G.refill;
+  if (!r || !r.mm || r.done || r.phase !== 2) return;
+  const m = r.mm;
+  if (r.val === m.total) { mmFinish(); return; }
+  r.miss2++;
+  playTone('soft');
+  const fb = $('#mmFb2');
+  if (!fb) return;
+  fb.hidden = false;
+  fb.className = 'mm-fb warn';
+  const dir = r.val > m.total ? '지금은 목표보다 조금 많아요.' : '지금은 목표보다 조금 적어요.';
+  const tip = r.miss2 >= 2
+    ? '힌트: ' + m.set.parts.map((p, i) => p.n + ' ' + m.correct[i] + 'g').join(' + ') + ' — 이 둘을 더해 보세요.'
+    : '두 재료의 무게를 다시 더해 볼까요?';
+  fb.textContent = dir + ' ' + tip;
+  try { fb.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+}
+function mmFinish() {
+  const r = G.refill;
+  if (!r || !r.mm || r.done) return;
+  const S = STOCK[r.ing];
+  r.done = true;
+  G.stats.mades++;
+  playTone('done');
+  const fb = $('#mmFb2');
+  if (fb) fb.hidden = true;
+  const pads = $('#mmPads');
+  if (pads) pads.style.display = 'none';
+  const rst = $('#mmReset');
+  if (rst) rst.style.display = 'none';
+  const chk = $('#mmCheck');
+  if (chk) chk.style.display = 'none';
+  const box = $('#mmDone');
+  if (box) {
+    box.hidden = false;
+    box.innerHTML = '<div class="mm-done-ico">' + (S.emoji || '🥣') + '</div>' +
+      '<div class="mm-done-t">' + esc(S.label) + ' ' + r.mm.total + 'g 완성!</div>' +
+      '<div class="mm-done-s">계량한 재료 그대로 ‘' + esc(S.label) + '’' + josa(S.label, 'eul') + ' 채워 통에 담아 두었어요.</div>' +
+      '<button class="btn primary big" id="mmBack" type="button">만들던 음료로 돌아가기</button>';
+    $('#mmBack').onclick = closeRefill;
+    setTimeout(() => { try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 60);
+  }
+}
+
+/* =========================================================
    원부재료 보충 (재고 0 → 채워 오기 → 하던 단계로 복귀)
    ========================================================= */
 function refillStepsHtml(ing, i) {
@@ -2454,11 +2722,13 @@ function openRefill(ing) {
     d.elapsed += performance.now() - d.resumeAt;
   }
   G.stats.refills++;
-  G.refill = { ing: ing, i: 0 };
   const S = STOCK[ing];
   const make = !!S.make;
   const verb = make ? '만들기' : '채우기';
   const stepLabel = d.recipe[d.step] ? d.recipe[d.step].label : '마지막 재료';
+  /* 난이도 상에서는 부재료를 만들 때 배합 암산 미션으로 이어집니다. */
+  if (make && G.diff === 'hard') { openMathMission(ing, stepLabel); return; }
+  G.refill = { ing: ing, i: 0 };
   playTone(make ? 'bell' : 'soft');
   showOverlay(
     '<div class="ov-head' + (make ? ' make' : '') + '">' + (make ? (S.emoji || '🥣') + ' 부재료 만들기 돌발' : '원부재료 재고 소진') + '</div>' +
@@ -3176,7 +3446,18 @@ window.__cafe = {
   pos: () => POS,
   stock: () => Object.assign({}, G.stock),
   stockOn: () => G.stockOn,
-  refill: () => (G.refill ? { ing: G.refill.ing, i: G.refill.i } : null),
+  refill: () => (G.refill ? {
+    ing: G.refill.ing, i: G.refill.i,
+    phase: G.refill.phase || null,
+    val: typeof G.refill.val === 'number' ? G.refill.val : null,
+    done: !!G.refill.done,
+    mm: G.refill.mm ? {
+      mul: G.refill.mm.mul.v,
+      total: G.refill.mm.total,
+      correct: G.refill.mm.correct.slice(),
+      opts: G.refill.mm.opts.map(o => o.slice())
+    } : null
+  } : null),
   recipe: () => {
     const m = G.making;
     if (!m || !m.drink || m.drink.done) return null;
