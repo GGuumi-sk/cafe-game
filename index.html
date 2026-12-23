@@ -631,6 +631,7 @@
   .ib-x:hover{background:#FFE7C8}
   .ib-steps{font-size:12px;line-height:1.65;color:var(--ink2);background:#FFF6EA;border-radius:11px;padding:8px 10px}
   .ib-steps b{color:var(--ink);font-weight:800}
+  .ib-alt{font-size:10px;font-weight:600;color:var(--ink3);margin:0 1px;white-space:nowrap}
   .ib-share{display:inline-grid;place-items:center;width:17px;height:17px;vertical-align:-3px;margin:0 2px;border-radius:5px;background:#fff;border:1px solid var(--line2);font-size:10px;font-weight:900;line-height:1;color:var(--caramel3)}
   .ib-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .btn.install-go{flex:1 1 auto;padding:10px 13px;font-size:13.5px;border-radius:12px;background:linear-gradient(180deg,#D89A5B,#B0722F);color:#fff;box-shadow:0 7px 16px rgba(176,114,47,.24)}
@@ -2159,9 +2160,9 @@ function renderInstallBanner() {
     steps = '아래 버튼을 누르면 폰 바탕에 카페 아이콘이 생겨요.';
     canPrompt = true;
   } else if (isAndroidDevice()) {
-    steps = 'Chrome 오른쪽 위 <b>⋮</b> 메뉴 → <b>‘홈 화면에 추가’</b>(또는 ‘앱 설치’)를 누르면 돼요.';
+    steps = 'Chrome 오른쪽 위 <b>⋮</b> 메뉴 → <b>‘홈 화면에 추가’</b><span class="ib-alt">(기기에 따라 ‘앱 설치’)</span>를 누르면 돼요.';
   } else {
-    steps = '주소창 오른쪽의 <b>설치 아이콘</b>이나 브라우저 메뉴 → <b>‘앱으로 설치’ / ‘홈 화면에 추가’</b>를 고르면 돼요.';
+    steps = '주소창 오른쪽 <b>아이콘</b> 또는 브라우저 메뉴 → <b>‘홈 화면에 추가’</b>를 누르면 돼요.';
   }
   if (stepsEl) stepsEl.innerHTML = steps;
   if (go) go.hidden = !canPrompt;
