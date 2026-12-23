@@ -15,7 +15,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF3E2">
-<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="두뇌 카페">
 <title>오늘도 오픈! 두뇌 카페 · 카페 알바로 인지기능 연습</title>
 <meta name="description" content="카페 알바 한 판으로 작업기억·처리속도·주의력을 가볍게 연습하는 일상 두뇌 워밍업 놀이. 난이도 하·중·상, 회원가입 없이 무료로 바로 플레이할 수 있습니다.">
 <link rel="canonical" href="https://gguumi-sk.github.io/cafe-game/">
@@ -547,6 +555,90 @@
     .st-sum{grid-template-columns:repeat(4,1fr)}
   }
 
+  /* ---------- 매장 등급 · 단골 손님 도감 ---------- */
+  .rank-card{display:flex;align-items:stretch;gap:10px;background:linear-gradient(180deg,#FFF8EC,#FDEFD9);border:1px solid var(--line2);border-radius:18px;padding:11px 12px;box-shadow:var(--shadow-s);word-break:keep-all}
+  .rk-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .rk-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rk-name{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+  .rk-ico{width:28px;height:28px;flex:0 0 28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:#FFF1DE;border:1px solid var(--line);line-height:1}
+  .rk-plays{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--caramel2);background:#FFF1DE;border:1px solid #F2D9B7;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .rk-bar{height:8px;border-radius:99px;background:#F1E1CC;overflow:hidden;border:1px solid #E7D2B6}
+  .rk-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#E5B877,#C98A4B);transition:width .5s ease}
+  .rk-next{font-size:11.5px;color:var(--ink2);font-weight:700;line-height:1.45}
+  .rk-book{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:78px;padding:8px 4px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-s);font-size:17px;line-height:1.05;color:var(--ink);transition:background .15s ease,border-color .15s ease}
+  .rk-book:hover{background:#FFFAF2;border-color:var(--caramel)}
+  .rk-book:focus-visible{outline:3px solid rgba(201,138,75,.55);outline-offset:2px}
+  .rk-book-txt{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:900;color:var(--ink2);white-space:nowrap;line-height:1.25}
+  .rk-book-txt small{font-size:10.5px;font-weight:900;color:var(--caramel2)}
+
+  /* 결과 화면 매장 등급 · 새 단골 카드 */
+  .report-career{display:flex;flex-direction:column;gap:8px}
+  .rc-card{background:linear-gradient(180deg,#FFF8EC,#FFFDF9);border:1px solid var(--line2);border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow-s);word-break:keep-all}
+  .rc-top{display:flex;align-items:center;gap:8px}
+  .rc-top .rk-ico{width:32px;height:32px;flex-basis:32px;font-size:17px;border-radius:10px}
+  .rc-name{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.3}
+  .rc-name b{font-size:14px;font-weight:900;letter-spacing:-.02em}
+  .rc-name small{font-size:11px;color:var(--ink2);font-weight:700}
+  .rc-book-btn{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--caramel3);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .rc-book-btn:hover{background:#FFF3E2;border-color:var(--caramel)}
+  .rc-promo{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#FFF3C4,#FFF8EC);border:1px solid #F0D58A;border-radius:13px;padding:8px 10px;font-size:12.5px;font-weight:900;color:#8C5622}
+  .rc-promo span{font-size:17px;line-height:1}
+  .rc-promo b{font-weight:900}
+  .rc-new{display:flex;gap:9px;align-items:flex-start;background:#FFFDF9;border:1px dashed var(--line2);border-radius:13px;padding:9px 10px}
+  .rc-new-ico{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;font-size:19px;border:1.5px solid rgba(140,86,34,.16);line-height:1}
+  .rc-new-txt{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:11.5px;line-height:1.45}
+  .rc-new-tag{font-size:10px;font-weight:900;color:var(--mint3)}
+  .rc-new-txt b{font-size:13px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+  .rc-new-txt b small{font-size:10.5px;color:var(--ink2);font-weight:800;margin-left:4px}
+  .rc-new-order{font-size:11px;font-weight:800;color:var(--caramel3);background:#FFF3E2;border-radius:8px;padding:2px 6px;align-self:flex-start}
+  .rc-new-txt em{font-style:normal;color:var(--ink2);font-size:11px}
+
+  /* 단골 손님 도감(모달) */
+  .overlay-card.book{max-width:600px;max-height:92vh;text-align:left;padding:16px 14px 13px}
+  .bk-sum{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+  .bk-sum-chip{font-size:11px;font-weight:800;color:var(--ink2);background:#FFF6EA;border:1px solid var(--line);border-radius:999px;padding:4px 9px;line-height:1.3;white-space:nowrap}
+  .bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bk-card{position:relative;background:#FFFDF9;border:1px solid var(--line);border-radius:15px;padding:12px 8px 9px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;word-break:keep-all;overflow:hidden}
+  .bk-card.is-open{border-color:var(--line2);box-shadow:var(--shadow-s)}
+  .bk-card.is-locked{background:#FBF6EE}
+  .bk-no{position:absolute;left:8px;top:6px;font-size:9.5px;font-weight:900;color:var(--ink3);letter-spacing:.04em}
+  .bk-face{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1;border:2px solid rgba(140,86,34,.16);background:var(--bk,#FFF0DA);margin-top:2px}
+  .bk-face.locked{background:#F0E7D9;border-color:#E4D8C6}
+  .bk-sil{display:block;line-height:1;filter:brightness(0) opacity(.3)}
+  .bk-name{font-size:13px;font-weight:900;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+  .bk-name small{display:block;font-size:10px;font-weight:800;color:var(--ink2);margin-top:1px}
+  .bk-card.is-locked .bk-name{color:var(--ink3);letter-spacing:.08em}
+  .bk-card.is-locked .bk-name small{letter-spacing:0;color:var(--ink3)}
+  .bk-order{display:inline-block;font-size:10px;font-weight:800;color:var(--caramel3);background:#FFF3E2;border:1px solid #F2D9B7;border-radius:10px;padding:3px 7px;line-height:1.4}
+  .bk-line{font-size:10.5px;color:var(--ink2);line-height:1.5;margin:0}
+  .bk-hint{font-size:10px;font-weight:800;color:var(--ink3);line-height:1.45;margin-top:1px}
+  .bk-note{font-size:10.5px;color:var(--ink3);line-height:1.6;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2);word-break:keep-all}
+  .bk-note b{color:var(--ink2)}
+  @media (min-width:520px){
+    .bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+
+  /* 홈 화면에 추가 안내 배너 */
+  .install-banner{background:#FFFDF9;border:1px solid var(--line2);border-radius:16px;padding:11px 12px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:8px;word-break:keep-all}
+  .install-banner[hidden]{display:none}
+  .ib-top{display:flex;align-items:center;gap:10px}
+  .ib-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;overflow:hidden;box-shadow:0 4px 10px rgba(96,64,38,.18);border:1px solid var(--line);background:#FFF3E2}
+  .ib-ico img{width:100%;height:100%;display:block}
+  .ib-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.3}
+  .ib-txt b{font-size:13.5px;font-weight:900;letter-spacing:-.01em}
+  .ib-txt small{font-size:11px;color:var(--ink2);font-weight:700}
+  .ib-x{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#FFF3E2;border:1px solid var(--line);color:var(--ink2);font-size:11px;font-weight:900;display:grid;place-items:center}
+  .ib-x:hover{background:#FFE7C8}
+  .ib-steps{font-size:12px;line-height:1.65;color:var(--ink2);background:#FFF6EA;border-radius:11px;padding:8px 10px}
+  .ib-steps b{color:var(--ink);font-weight:800}
+  .ib-share{display:inline-grid;place-items:center;width:17px;height:17px;vertical-align:-3px;margin:0 2px;border-radius:5px;background:#fff;border:1px solid var(--line2);font-size:10px;font-weight:900;line-height:1;color:var(--caramel3)}
+  .ib-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn.install-go{flex:1 1 auto;padding:10px 13px;font-size:13.5px;border-radius:12px;background:linear-gradient(180deg,#D89A5B,#B0722F);color:#fff;box-shadow:0 7px 16px rgba(176,114,47,.24)}
+  .btn.install-go[hidden]{display:none}
+  .ib-dismiss{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3);margin-left:auto}
+  .ib-dismiss button{font-size:11px;font-weight:800;color:var(--ink2);padding:4px 5px;border-radius:7px;text-decoration:underline;text-underline-offset:2px}
+  .ib-dismiss button:hover{color:var(--caramel3);background:#FFF0DA}
+
   /* ---------- overlay / toast ---------- */
   .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(59,42,32,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   .overlay[hidden]{display:none}
@@ -719,6 +811,9 @@
             <span class="tm-done" id="missionDone" hidden>🏅 오늘의 미션 달성!</span>
           </div>
         </div>
+
+        <!-- 매장 등급 · 단골 손님 도감 -->
+        <section class="rank-card" id="rankCard" aria-label="매장 등급과 단골 손님 도감"></section>
 
         <button id="btnStats" class="btn stats-link" type="button">
           <span class="sl-ico" aria-hidden="true">📊</span>
@@ -947,6 +1042,7 @@
             <small>본 난이도는 손님 2명 · 한 번에 1잔 · 힌트 3회예요</small>
           </div>
         </div>
+        <div class="report-career" id="reportCareer"></div>
         <div class="report-grid" id="reportGrid"></div>
         <button id="btnStatsReport" class="btn stats-link" type="button">
           <span class="sl-ico" aria-hidden="true">📊</span>
@@ -963,6 +1059,27 @@
         <div class="report-actions">
           <button id="btnAgain" class="btn primary big">같은 난이도로 다시 도전</button>
           <button id="btnChange" class="btn ghost big">난이도 바꾸기</button>
+        </div>
+
+        <!-- 홈 화면에 추가 안내 (앱 모드로 열려 있거나 오늘/다시 보지 않기를 고르면 숨김) -->
+        <div class="install-banner" id="installBanner" hidden>
+          <div class="ib-top">
+            <span class="ib-ico" aria-hidden="true"><img src="icons/apple-touch-icon.png" alt="" width="42" height="42"></span>
+            <div class="ib-txt">
+              <b>두뇌 카페를 홈 화면에 두기</b>
+              <small>주소를 찾지 않고 한 번에 오픈!</small>
+            </div>
+            <button class="ib-x" id="installClose" type="button" aria-label="오늘은 안 볼게요">✕</button>
+          </div>
+          <div class="ib-steps" id="installSteps"></div>
+          <div class="ib-actions">
+            <button class="btn install-go" id="installGo" type="button" hidden>홈 화면에 추가</button>
+            <div class="ib-dismiss">
+              <button type="button" id="installToday">오늘은 그만 보기</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" id="installNever">다시 보지 않기</button>
+            </div>
+          </div>
         </div>
 
         <!-- 사내외교실록 연결: 하루 훈련을 마친 이용자에게 결과 화면 하단에서 건네는 카드 -->
@@ -1230,6 +1347,7 @@ const G = {
   soundOn: true,
   customers: [],
   custIdx: 0,
+  regulars: [],
   interruptPlan: [],
   interruptOrders: [],
   stats: blankStats(),
@@ -1678,7 +1796,7 @@ const MISSIONS = [
 function missionFor(ymd) { return MISSIONS[(ymdWeekday(ymd) + 6) % 7] || MISSIONS[0]; }
 
 function emptyRecord() {
-  return { days: [], last: null, lastTaste: null, best: {}, missions: {}, plays: 0, lastYmd: '', history: [] };
+  return { days: [], last: null, lastTaste: null, best: {}, missions: {}, plays: 0, lastYmd: '', rank: 0, regulars: [], history: [] };
 }
 function cleanHistory(list) {
   if (!Array.isArray(list)) return [];
@@ -1707,6 +1825,8 @@ function loadRecord() {
       missions: (o.missions && typeof o.missions === 'object') ? o.missions : {},
       plays: Number(o.plays) || 0,
       lastYmd: typeof o.lastYmd === 'string' ? o.lastYmd : '',
+      rank: clamp(Number(o.rank) || 0, 0, 3),
+      regulars: Array.isArray(o.regulars) ? o.regulars.filter(x => typeof x === 'string').slice(0, 20) : [],
       history: cleanHistory(o.history)
     };
   } catch (e) { return base; }
@@ -1795,6 +1915,303 @@ function renderStartStatus() {
       $('#statsBtnSub').textContent = '한 판 마치면 여기에 성장 그래프가 그려져요';
     }
   }
+
+  /* 매장 등급 · 단골 손님 도감 카드 */
+  const rcEl = $('#rankCard');
+  if (rcEl) rcEl.innerHTML = rankCardHTML(rec, streak);
+}
+
+/* =========================================================
+   매장 등급 · 단골 손님 도감 (누적 판수·연속 출근으로 열려요)
+   ========================================================= */
+const RANKS = [
+  { id: 'rookie',  name: '수습생', ico: '🌱', bg: '#EAF6EE', plays: 0,  streak: 0 },
+  { id: 'staff',   name: '알바생', ico: '☕', bg: '#FFF0DA', plays: 3,  streak: 2 },
+  { id: 'manager', name: '매니저', ico: '📋', bg: '#FDECE5', plays: 10, streak: 4 },
+  { id: 'boss',    name: '점장',   ico: '👑', bg: '#FFF3C4', plays: 25, streak: 7 }
+];
+const REGULARS = [
+  { id: 'dohyun', name: '도현', role: '연습장 대학생', emoji: '🧑‍🎓', color: '#F2D9B7', plays: 0, streak: 0,
+    order: '아이스 아메리카노 · 기본 2샷', line: '“오늘도 이 자리, 비어 있어서 좋아요.”' },
+  { id: 'momo', name: '모모', role: '그림쟁이', emoji: '🎨', color: '#F7D8CF', plays: 2, streak: 0,
+    order: '따뜻한 카페라떼 · 연하게', line: '“컵 위에 라떼아트 한 점 그려 주세요!”' },
+  { id: 'sora', name: '소라', role: '새벽 러너', emoji: '🏃‍♀️', color: '#D9EBD9', plays: 3, streak: 2,
+    order: '자몽에이드 · 얼음 적게', line: '“달리고 나면 상큼한 한 잔이 최고예요!”' },
+  { id: 'yuna', name: '윤아', role: '육아 전사', emoji: '🍼', color: '#FBE3C8', plays: 5, streak: 0,
+    order: '아이스 바닐라라떼 · 휘핑크림 올리고', line: '“오늘은 나만의 5분, 여기서 채워요.”' },
+  { id: 'park', name: '박 반장', role: '야간 경비', emoji: '🧓', color: '#DDE6F1', plays: 8, streak: 3,
+    order: '따뜻한 아메리카노 · 샷 추가', line: '“밤샘엔 역시 샷 추가가 진리지.”' },
+  { id: 'kai', name: '카이', role: '재택 개발자', emoji: '💻', color: '#E3E1F4', plays: 12, streak: 0,
+    order: '아이스 카페라떼 · 오트밀크 · 샷 추가', line: '“배포 전엔 카페인이 필수예요.”' },
+  { id: 'jeongwon', name: '정원', role: '밤샘 작가', emoji: '✍️', color: '#F4E4C8', plays: 18, streak: 5,
+    order: '따뜻한 캐모마일 · 뜨거운 물 가득', line: '“원고가 잘 풀리는 날은 이 집에서 시작해요.”' },
+  { id: 'malsoon', name: '말순 할머니', role: '원조 단골', emoji: '👵', color: '#EFD8E0', plays: 25, streak: 7,
+    order: '따뜻한 초코라떼 · 휘핑크림 올리고', line: '“이 집은 십 년째 같은 맛이라 참 좋아.”' }
+];
+const REG_BY = Object.fromEntries(REGULARS.map(r => [r.id, r]));
+
+function regularUnlocked(r, plays, streak) {
+  if (r.plays <= 0 && r.streak <= 0) return true;
+  return (r.plays > 0 && plays >= r.plays) || (r.streak > 0 && streak >= r.streak);
+}
+function unlockedRegularIds(rec, streak) {
+  const plays = Math.max(0, Number(rec && rec.plays) || 0);
+  const out = new Set(Array.isArray(rec && rec.regulars) ? rec.regulars : []);
+  REGULARS.forEach(r => { if (regularUnlocked(r, plays, streak)) out.add(r.id); });
+  return out;
+}
+function regularConditionText(r) {
+  const bits = [];
+  if (r.plays > 0) bits.push('누적 ' + r.plays + '판');
+  if (r.streak > 0) bits.push('연속 ' + r.streak + '일');
+  return bits.join(' 또는 ') || '첫 출근과 함께';
+}
+function rankIndexFor(plays, streak) {
+  let idx = 0;
+  for (let i = 1; i < RANKS.length; i++) {
+    if (plays >= RANKS[i].plays || streak >= RANKS[i].streak) idx = i;
+  }
+  return idx;
+}
+function currentRankIndex(rec, streak) {
+  const stored = clamp(Number(rec && rec.rank) || 0, 0, RANKS.length - 1);
+  return Math.max(stored, rankIndexFor(Math.max(0, Number(rec && rec.plays) || 0), streak));
+}
+function rankProgress(rec, streak) {
+  const idx = currentRankIndex(rec, streak);
+  const cur = RANKS[idx];
+  const plays = Math.max(0, Number(rec && rec.plays) || 0);
+  if (idx >= RANKS.length - 1) {
+    return { idx: idx, cur: cur, next: null, pct: 100, plays: plays, nextText: '최고 등급 달성 · 카페의 주인공!' };
+  }
+  const nx = RANKS[idx + 1];
+  const pct = Math.round(clamp(Math.max(plays / nx.plays, nx.streak ? streak / nx.streak : 0), 0, 1) * 100);
+  const remainPlays = Math.max(0, nx.plays - plays);
+  const remainStreak = Math.max(0, nx.streak - streak);
+  let nextText = nx.name + '까지 ' + remainPlays + '판';
+  if (nx.streak > 0) nextText += ' · 연속 ' + remainStreak + '일';
+  return { idx: idx, cur: cur, next: nx, pct: pct, plays: plays, nextText: nextText, remainPlays: remainPlays, remainStreak: remainStreak };
+}
+function rankCardHTML(rec, streak) {
+  const rp = rankProgress(rec, streak);
+  const openCount = unlockedRegularIds(rec, streak).size;
+  return '<div class="rk-main">' +
+      '<div class="rk-top">' +
+        '<span class="rk-name"><span class="rk-ico" style="background:' + rp.cur.bg + '" aria-hidden="true">' + rp.cur.ico + '</span><b>' + esc(rp.cur.name) + '</b></span>' +
+        '<span class="rk-plays">누적 ' + rp.plays + '판</span>' +
+      '</div>' +
+      '<div class="rk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + rp.pct + '" aria-label="다음 등급까지"><div class="rk-fill" style="width:' + rp.pct + '%"></div></div>' +
+      '<div class="rk-next">' + esc(rp.nextText) + '</div>' +
+    '</div>' +
+    '<button class="rk-book js-open-book" type="button" aria-label="단골 손님 도감 열기">' +
+      '<span aria-hidden="true">📖</span>' +
+      '<span class="rk-book-txt">단골 도감<small>' + openCount + ' / ' + REGULARS.length + '</small></span>' +
+    '</button>';
+}
+function renderBook() {
+  const rec = loadRecord();
+  const streak = calcStreak(rec.days, kstToday());
+  const open = unlockedRegularIds(rec, streak);
+  const rp = rankProgress(rec, streak);
+  const count = REGULARS.filter(r => open.has(r.id)).length;
+  let html = '<div class="st-head">' +
+    '<span class="st-ico" aria-hidden="true">📖</span>' +
+    '<div class="st-htxt"><h2>단골 손님 도감</h2><p>익숙한 얼굴이 하나씩 늘어나요</p></div>' +
+    '<button class="st-close" id="bookClose" type="button" aria-label="단골 손님 도감 닫기">✕</button>' +
+    '</div>' +
+    '<div class="bk-sum">' +
+      '<span class="bk-sum-chip">' + rp.cur.ico + ' ' + esc(rp.cur.name) + '</span>' +
+      '<span class="bk-sum-chip">누적 ' + rp.plays + '판</span>' +
+      '<span class="bk-sum-chip">' + (streak >= 1 ? '🔥 연속 ' + streak + '일' : '연속 출근 0일') + '</span>' +
+      '<span class="bk-sum-chip">📖 ' + count + ' / ' + REGULARS.length + '명 만남</span>' +
+    '</div>' +
+    '<div class="bk-grid">' +
+    REGULARS.map((r, i) => {
+      const has = open.has(r.id);
+      const no = String(i + 1).padStart(2, '0');
+      if (!has) {
+        return '<div class="bk-card is-locked">' +
+          '<span class="bk-no">' + no + '</span>' +
+          '<div class="bk-face locked" aria-hidden="true"><span class="bk-sil">' + r.emoji + '</span></div>' +
+          '<div class="bk-name">???<small>아직 만나지 못한 손님</small></div>' +
+          '<div class="bk-hint">🔒 ' + esc(regularConditionText(r)) + '</div>' +
+        '</div>';
+      }
+      return '<div class="bk-card is-open" style="--bk:' + r.color + '">' +
+        '<span class="bk-no">' + no + '</span>' +
+        '<div class="bk-face" aria-hidden="true">' + r.emoji + '</div>' +
+        '<div class="bk-name">' + esc(r.name) + '<small>' + esc(r.role) + '</small></div>' +
+        '<div class="bk-order">스페셜 주문 · ' + esc(r.order) + '</div>' +
+        '<p class="bk-line">' + esc(r.line) + '</p>' +
+      '</div>';
+    }).join('') +
+    '</div>' +
+    '<p class="bk-note">단골 손님은 정규 근무를 마칠 때마다 쌓이는 <b>누적 판수</b>나 <b>연속 출근 일수</b>에 따라 한 명씩 도감에 들어와요. 한 번 만난 손님은 계속 도감에 남고, 해금된 단골은 근무 중 카운터에도 인사하러 와요. 기록은 이 브라우저에만 저장돼요.</p>' +
+    '<div class="st-actions"><button class="btn ghost" id="bookClose2" type="button">닫기</button></div>';
+
+  overlayCard.className = 'overlay-card stats book';
+  overlayCard.innerHTML = html;
+  overlay.hidden = false;
+  overlay.setAttribute('aria-hidden', 'false');
+  const close = () => { playTone('pop'); hideOverlay(); };
+  const c1 = $('#bookClose'), c2 = $('#bookClose2');
+  if (c1) c1.onclick = close;
+  if (c2) c2.onclick = close;
+}
+function openBook(from) {
+  playTone('pop');
+  const rec = loadRecord();
+  const st = calcStreak(rec.days, kstToday());
+  trackEvent('regular_book_open', { from: from || G.screen, unlocked: unlockedRegularIds(rec, st).size });
+  renderBook();
+}
+function reportCareerHTML(rec, streak, info) {
+  const rp = rankProgress(rec, streak);
+  const openCount = unlockedRegularIds(rec, streak).size;
+  let html = '<div class="rc-card">' +
+    '<div class="rc-top">' +
+      '<span class="rk-ico" style="background:' + rp.cur.bg + '" aria-hidden="true">' + rp.cur.ico + '</span>' +
+      '<span class="rc-name"><b>내 매장 등급 · ' + esc(rp.cur.name) + '</b><small>' + esc(rp.nextText) + '</small></span>' +
+      '<button class="rc-book-btn js-open-book" type="button">📖 도감 ' + openCount + '/' + REGULARS.length + '</button>' +
+    '</div>' +
+    '<div class="rk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + rp.pct + '" aria-label="다음 등급까지"><div class="rk-fill" style="width:' + rp.pct + '%"></div></div>';
+  if (info && info.promoted) {
+    html += '<div class="rc-promo"><span aria-hidden="true">🎉</span><div>승급! ' + esc(RANKS[info.fromRank].name) + ' → <b>' + esc(RANKS[rp.idx].name) + '</b></div></div>';
+  }
+  if (info && info.fresh && info.fresh.length) {
+    html += info.fresh.map(r =>
+      '<div class="rc-new">' +
+        '<span class="rc-new-ico" style="background:' + r.color + '" aria-hidden="true">' + r.emoji + '</span>' +
+        '<div class="rc-new-txt">' +
+          '<span class="rc-new-tag">🎉 오늘 새로 만난 단골</span>' +
+          '<b>' + esc(r.name) + '<small>' + esc(r.role) + '</small></b>' +
+          '<span class="rc-new-order">스페셜 주문 · ' + esc(r.order) + '</span>' +
+          '<em>' + esc(r.line) + '</em>' +
+        '</div>' +
+      '</div>').join('');
+  }
+  html += '</div>';
+  return html;
+}
+function regularForCustomer(idx) {
+  return (G.regulars && G.regulars[idx]) || null;
+}
+function faceForCustomer(idx) {
+  const reg = regularForCustomer(idx);
+  if (reg) return reg.emoji;
+  return pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
+}
+
+/* =========================================================
+   홈 화면에 추가 안내 (manifest + 설치 배너)
+   ========================================================= */
+const INSTALL_KEY = 'braincafe_install_v1';
+let deferredInstall = null;
+
+function isStandaloneMode() {
+  try {
+    if (navigator.standalone === true) return true;
+    if (window.matchMedia) {
+      if (window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia('(display-mode: fullscreen)').matches) return true;
+      if (window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+    }
+  } catch (e) { /* 지원하지 않는 브라우저는 일반 모드로 봅니다 */ }
+  return false;
+}
+function loadInstallMemo() {
+  try {
+    const o = JSON.parse(window.localStorage.getItem(INSTALL_KEY) || 'null');
+    return (o && typeof o === 'object') ? o : {};
+  } catch (e) { return {}; }
+}
+function saveInstallMemo(o) {
+  try { window.localStorage.setItem(INSTALL_KEY, JSON.stringify(o)); } catch (e) { /* 저장 못 해도 배너만 숨깁니다 */ }
+}
+function installBannerHidden() {
+  if (isStandaloneMode()) return true;
+  const m = loadInstallMemo();
+  if (m.perm) return true;
+  if (m.until && m.until >= kstToday()) return true;
+  return false;
+}
+function isIOSDevice() {
+  const ua = navigator.userAgent || '';
+  if (/iphone|ipad|ipod/i.test(ua)) return true;
+  return /macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+}
+function isAndroidDevice() { return /android/i.test(navigator.userAgent || ''); }
+function androidPromptAvailable() {
+  return !!(deferredInstall && typeof deferredInstall.prompt === 'function');
+}
+function renderInstallBanner() {
+  const el = $('#installBanner');
+  if (!el) return;
+  if (installBannerHidden()) { el.hidden = true; return; }
+  el.hidden = false;
+  const stepsEl = $('#installSteps');
+  const go = $('#installGo');
+  let steps = '';
+  let canPrompt = false;
+  if (isIOSDevice()) {
+    steps = 'Safari 아래 <b>공유</b> 버튼 <span class="ib-share" aria-hidden="true">↑</span> → <b>‘홈 화면에 추가’</b> → <b>‘추가’</b>를 누르면 돼요.';
+  } else if (androidPromptAvailable()) {
+    steps = '아래 버튼을 누르면 폰 바탕에 카페 아이콘이 생겨요.';
+    canPrompt = true;
+  } else if (isAndroidDevice()) {
+    steps = 'Chrome 오른쪽 위 <b>⋮</b> 메뉴 → <b>‘홈 화면에 추가’</b>(또는 ‘앱 설치’)를 누르면 돼요.';
+  } else {
+    steps = '주소창 오른쪽의 <b>설치 아이콘</b>이나 브라우저 메뉴 → <b>‘앱으로 설치’ / ‘홈 화면에 추가’</b>를 고르면 돼요.';
+  }
+  if (stepsEl) stepsEl.innerHTML = steps;
+  if (go) go.hidden = !canPrompt;
+}
+function dismissInstall(kind) {
+  if (kind === 'never') saveInstallMemo({ perm: true });
+  else saveInstallMemo({ until: kstToday() });
+  trackEvent('app_install_dismiss', eventParams({ kind: kind }));
+  const b = $('#installBanner');
+  if (b) b.hidden = true;
+}
+function bindInstallBanner() {
+  const el = $('#installBanner');
+  if (!el) return;
+  const x = $('#installClose'), todayBtn = $('#installToday'), neverBtn = $('#installNever'), go = $('#installGo');
+  if (x) x.addEventListener('click', () => dismissInstall('today'));
+  if (todayBtn) todayBtn.addEventListener('click', () => dismissInstall('today'));
+  if (neverBtn) neverBtn.addEventListener('click', () => dismissInstall('never'));
+  if (go) go.addEventListener('click', () => {
+    if (!deferredInstall) return;
+    trackEvent('app_install_click', eventParams({ platform: isIOSDevice() ? 'ios' : (isAndroidDevice() ? 'android' : 'other') }));
+    const promptEvent = deferredInstall;
+    deferredInstall = null;
+    try {
+      promptEvent.prompt();
+      if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
+        promptEvent.userChoice.then(choice => {
+          if (choice && choice.outcome === 'accepted') {
+            saveInstallMemo({ perm: true });
+            const b = $('#installBanner');
+            if (b) b.hidden = true;
+          } else {
+            renderInstallBanner();
+          }
+        }).catch(() => {});
+      }
+    } catch (e) { renderInstallBanner(); }
+  });
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (G.screen === 'report') renderInstallBanner();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstall = null;
+    saveInstallMemo({ perm: true });
+    const b = $('#installBanner');
+    if (b) b.hidden = true;
+    trackEvent('app_installed', eventParams({}));
+  });
 }
 
 /* =========================================================
@@ -2040,7 +2457,13 @@ function startRound() {
   /* 돌발 주문도 미리 만들어 두고, 부재료 재고 조정이 그 내용까지 보고 판단하게 합니다. */
   G.interruptOrders = Array.from({ length: intN }, () => generateOrder(G.diff, 'interrupt'));
   planMakeStock();
-  $('#custFace').textContent = pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
+  /* 해금된 단골 손님이 근무 중 카운터에 인사하러 와요 (주문 내용·판정은 그대로) */
+  const recReg = loadRecord();
+  const streakReg = calcStreak(recReg.days, kstToday());
+  const regularPool = Array.from(unlockedRegularIds(recReg, streakReg)).map(id => REG_BY[id]).filter(Boolean);
+  G.regulars = (G.diff === 'taste' ? [] : shuffle(regularPool)).slice(0, G.customers.length);
+  while (G.regulars.length < G.customers.length) G.regulars.push(null);
+  $('#custFace').textContent = faceForCustomer(0);
   $('#cafeMode').textContent = '주문 듣는 중';
   updateCustChip();
   showScreen('cafe');
@@ -2063,7 +2486,8 @@ function showBubble(order, mode) {
   const bubbleEl = $('#bubble');
   bubbleEl.classList.remove('hide');
   $('#bubbleLines').innerHTML = '';
-  $('#bubbleName').textContent = mode === 'interrupt' ? '돌발 손님' : '손님';
+  const regCust = mode === 'interrupt' ? null : regularForCustomer(G.custIdx);
+  $('#bubbleName').textContent = mode === 'interrupt' ? '돌발 손님' : (regCust ? '단골 · ' + regCust.name : '손님');
   $('#btnHeard').disabled = true;
   $('#listenNote').textContent = '말풍선은 잠시 뒤 저절로 사라져요';
   $('#listenCount').textContent = '';
@@ -2405,7 +2829,8 @@ function setupDrink() {
       rs.textContent = '';
     }
   }
-  $('#makeCust').textContent = '손님 ' + (m.custIdx + 1);
+  const regMake = regularForCustomer(m.custIdx);
+  $('#makeCust').textContent = regMake ? '단골 · ' + regMake.name : '손님 ' + (m.custIdx + 1);
   $('#makeBar').style.width = '0%';
   $('#makeBar').className = 'make-timer-fill';
   $('#makeClock').textContent = '0.0s';
@@ -2868,7 +3293,7 @@ function endCustomerMaking() {
   const next = m.custIdx + 1;
   if (next >= G.customers.length) { startReport(); return; }
   G.custIdx = next;
-  $('#custFace').textContent = pick(['🧑', '👩', '🧔', '👧', '🧓', '👨‍🦰', '👩‍🦱']);
+  $('#custFace').textContent = faceForCustomer(next);
   $('#cafeMode').textContent = '주문 듣는 중';
   updateCustChip();
   showScreen('cafe');
@@ -3145,6 +3570,10 @@ function startReport() {
   const prevBest = Number(rec.best[G.diff]) || 0;
   const isBest = overall > prevBest;
   const streak = calcStreak(rec.days, today);
+  /* 이번 판 전의 등급·도감 상태 (승급·새 단골 판별용) */
+  const playsBefore = Math.max(0, Number(rec.plays) || 0);
+  const rankBefore = Math.max(clamp(Number(rec.rank) || 0, 0, RANKS.length - 1), rankIndexFor(playsBefore, streak));
+  const openBefore = unlockedRegularIds({ plays: playsBefore, regulars: rec.regulars }, streak);
 
   const areas = [
     { key: 'memory', ico: '🧠', name: '작업기억', val: memory, desc: '주문과 옵션을 기억해 포스에 담기' },
@@ -3263,6 +3692,14 @@ function startReport() {
   if (missionCleared) rec.missions[today] = true;
   rec.plays = (Number(rec.plays) || 0) + 1;
   rec.lastYmd = today;
+  /* 매장 등급·단골 손님 도감 — 오른 등급과 만난 단골은 그대로 남습니다 */
+  const openAfter = unlockedRegularIds(rec, streak);
+  const freshRegulars = REGULARS.filter(r => openAfter.has(r.id) && !openBefore.has(r.id));
+  /* 지금까지 열린 단골은 모두 기록에 남겨, 연속 출근이 끊겨도 다시 잠기지 않습니다 */
+  rec.regulars = Array.from(openAfter);
+  const rankAfter = Math.max(clamp(Number(rec.rank) || 0, 0, RANKS.length - 1), rankIndexFor(rec.plays, streak));
+  const promoted = rankAfter > rankBefore;
+  if (rankAfter > (Number(rec.rank) || 0)) rec.rank = rankAfter;
   const mk = Object.keys(rec.missions).sort();
   if (mk.length > 60) mk.slice(0, mk.length - 60).forEach(k => { delete rec.missions[k]; });
   saveRecord(rec);
@@ -3272,6 +3709,11 @@ function startReport() {
     mission_cleared: missionCleared ? 'yes' : 'no',
     mode: tasteMode ? 'taste' : 'full'
   }));
+  if (promoted) trackEvent('rank_up', eventParams({ rank: RANKS[rankAfter].name, plays: rec.plays }));
+  freshRegulars.forEach(r => trackEvent('regular_unlock', eventParams({ regular: r.name, plays: rec.plays })));
+  const careerEl = $('#reportCareer');
+  if (careerEl) careerEl.innerHTML = reportCareerHTML(rec, streak, { promoted: promoted, fromRank: rankBefore, fresh: freshRegulars });
+  renderInstallBanner();
 
   const shareBits = [
     '☕ 오늘도 오픈! 두뇌 카페 (' + (tasteMode ? '30초 맛보기' : '난이도: ' + DIFF[G.diff].label) + ')',
@@ -3290,6 +3732,8 @@ function startReport() {
 
   showScreen('report');
   playTone('win');
+  if (promoted) toast('🎉 승급! 이제 ' + RANKS[rankAfter].name + ' 등급이에요');
+  else if (freshRegulars.length) toast('🎉 새 단골 등장! 도감에서 ' + freshRegulars[0].name + josa(freshRegulars[0].name, 'eul') + ' 만나 보세요');
 }
 
 /* =========================================================
@@ -3432,6 +3876,11 @@ function bindEvents() {
   $('#greetBtn').addEventListener('click', answerGreet);
   $('#btnStats').addEventListener('click', () => openStats('start'));
   $('#btnStatsReport').addEventListener('click', () => openStats('report'));
+  /* 단골 손님 도감 버튼(시작 화면 · 결과 화면에서 새로 그려지는 버튼도 한 곳에서 받습니다) */
+  document.addEventListener('click', e => {
+    const b = e.target.closest ? e.target.closest('.js-open-book') : null;
+    if (b) { e.preventDefault(); openBook(G.screen); }
+  });
 }
 
 /* =========================================================
@@ -3440,9 +3889,17 @@ function bindEvents() {
 buildMenuGrid();
 buildIngGrid();
 bindEvents();
+bindInstallBanner();
 updateDiffUI();
 showScreen('start');
 rafId = requestAnimationFrame(loop);
+
+/* 홈 화면 추가(설치형 웹앱) — 서비스 워커는 네트워크를 그대로 쓰는 최소 버전 */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* 설치 안내는 서비스 워커 없이도 동작 */ }
+  });
+}
 
 /* 테스트/디버그용 읽기 전용 상태 */
 window.__cafe = {
@@ -3482,6 +3939,24 @@ window.__cafe = {
   record: () => loadRecord(),
   mission: () => ({ date: kstToday(), name: missionFor(kstToday()).name }),
   streak: () => calcStreak(loadRecord().days, kstToday()),
+  rank: () => {
+    const rec = loadRecord();
+    const st = calcStreak(rec.days, kstToday());
+    const rp = rankProgress(rec, st);
+    return { idx: rp.idx, name: rp.cur.name, pct: rp.pct, nextText: rp.nextText, plays: rp.plays, streak: st };
+  },
+  book: () => {
+    const rec = loadRecord();
+    const st = calcStreak(rec.days, kstToday());
+    const open = unlockedRegularIds(rec, st);
+    return { open: Array.from(open), count: open.size };
+  },
+  install: () => ({
+    standalone: isStandaloneMode(),
+    hidden: $('#installBanner') ? $('#installBanner').hidden : null,
+    steps: $('#installSteps') ? $('#installSteps').textContent : '',
+    prompt: androidPromptAvailable()
+  }),
   share: () => ({
     text: G.shareText || '',
     feedback: $('#shareFeedback') && !$('#shareFeedback').hidden ? $('#shareFeedback').textContent : '',
