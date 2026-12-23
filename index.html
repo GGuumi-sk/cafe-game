@@ -784,6 +784,26 @@
           <p class="lead">카운터에 첫 손님이 서 있어요.<br><b>작업기억 · 처리속도 · 주의력</b>으로 돌아가는 카페 알바, 한&nbsp;판이면 충분해요.<br>주문 한 건, 음료 한 잔부터.</p>
         </div>
 
+        <div class="diff-box">
+          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">손님 2명 · 한 번에 1잔 · 힌트 3회</span></div>
+          <div class="diff-row" role="radiogroup" aria-label="난이도 선택">
+            <button class="diff-btn is-on" data-diff="easy" role="radio" aria-checked="true"><b>하</b><span>첫 출근 코스</span></button>
+            <button class="diff-btn" data-diff="mid" role="radio" aria-checked="false"><b>중</b><span>한 주문에 1~2잔</span></button>
+            <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false"><b>상</b><span>2~3잔 · 돌발 2회</span></button>
+          </div>
+        </div>
+
+        <button id="btnStart" class="btn primary big start-ready">☕ 카페 오픈하기</button>
+        <p class="cta-hint">문을 열면 첫 손님이 들어와요 · 한 판이면 오늘의 미션 결과까지.</p>
+
+        <div class="taste-box">
+          <button id="btnTaste" class="btn taste" type="button">
+            <span class="taste-ico" aria-hidden="true">⚡</span>
+            <span class="taste-txt"><b>30초 컷 맛보기</b><small>주문서 한 장, 한 잔만 내려 보고 가기 · 점수도 남겨 드려요</small></span>
+          </button>
+          <p class="taste-sub">한 잔만 먼저 내려 볼까요? 맛보기 기록도 남아요.</p>
+        </div>
+
         <div class="slip">
           <span class="slip-ico" aria-hidden="true">🧾</span>
           <span class="slip-txt">
@@ -822,14 +842,6 @@
           <span class="sl-arrow" aria-hidden="true">›</span>
         </button>
 
-        <div class="taste-box">
-          <button id="btnTaste" class="btn taste" type="button">
-            <span class="taste-ico" aria-hidden="true">⚡</span>
-            <span class="taste-txt"><b>30초 컷 맛보기</b><small>주문서 한 장, 한 잔만 내려 보고 가기 · 점수도 남겨 드려요</small></span>
-          </button>
-          <p class="taste-sub">한 잔만 먼저 내려 볼까요? 맛보기 기록도 남아요.</p>
-        </div>
-
         <div class="area-cards">
           <div class="area-card">
             <span class="ac-ico">🧠</span>
@@ -844,18 +856,6 @@
             <div><b>주의력</b><p>돌발 주문·손님 인사에 응대하며 만들던 잔으로 복귀</p><p class="ac-gain">끊긴 주의를 다시 모으는 주의력을 훈련해요</p></div>
           </div>
         </div>
-
-        <div class="diff-box">
-          <div class="sec-title"><span>오늘의 난이도</span><span class="muted" id="diffHint">손님 2명 · 한 번에 1잔 · 힌트 3회</span></div>
-          <div class="diff-row" role="radiogroup" aria-label="난이도 선택">
-            <button class="diff-btn is-on" data-diff="easy" role="radio" aria-checked="true"><b>하</b><span>첫 출근 코스</span></button>
-            <button class="diff-btn" data-diff="mid" role="radio" aria-checked="false"><b>중</b><span>한 주문에 1~2잔</span></button>
-            <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false"><b>상</b><span>2~3잔 · 돌발 2회</span></button>
-          </div>
-        </div>
-
-        <button id="btnStart" class="btn primary big start-ready">☕ 카페 오픈하기</button>
-        <p class="cta-hint">문을 열면 첫 손님이 들어와요 · 한 판이면 오늘의 미션 결과까지.</p>
 
         <p class="safety">이 게임은 병원 검사나 전문가 상담을 대신하지 않는 <b>일상 두뇌 워밍업 놀이</b>예요. 점수는 오늘의 컨디션을 보는 참고로만 가볍게 봐 주세요. 출근 기록은 이 브라우저에만 저장돼요.</p>
 
