@@ -2155,7 +2155,7 @@ function renderInstallBanner() {
   let steps = '';
   let canPrompt = false;
   if (isIOSDevice()) {
-    steps = 'Safari 아래 <b>공유</b> 버튼 <span class="ib-share" aria-hidden="true">↑</span> → <b>‘홈 화면에 추가’</b> → <b>‘추가’</b>를 누르면 돼요.';
+    steps = 'Safari <b>공유</b> 버튼 <span class="ib-share" aria-hidden="true">↑</span>(안 보이면 주소창 옆 <b>≡</b>·<b>•••</b> → <b>공유</b>) → <b>더 보기</b> → <b>‘홈 화면에 추가’</b> → <b>‘추가’</b>를 누르면 돼요.';
   } else if (androidPromptAvailable()) {
     steps = '아래 버튼을 누르면 폰 바탕에 카페 아이콘이 생겨요.';
     canPrompt = true;
